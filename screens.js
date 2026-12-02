@@ -1263,7 +1263,7 @@
       back: 'modem-plug',
       code: '1_037',
       name: '等待數據機啟動 3½ 分鐘',
-      description: '未偵測到 WAN：插回電源後等數據機啟動 3½ 分鐘，燈可能會閃，倒數只供參考，Continue 隨時可按，到 1_140',
+      description: '未偵測到 WAN：插回電源後等數據機啟動 3½ 分鐘，燈可能會閃，倒數只供參考；按鈕「我已等候三分半鐘」隨時可按，到 1_140',
       theme: 'light',
       render: () => waitPage({
         title: 'Wait for the modem to start.',
@@ -1273,6 +1273,7 @@
         mode: 'starting',
         next: 'setup-ssid',
         why: 'waitStart',
+        button: '我已等候三分半鐘',
       }),
       mount: el => { MODEM_FLOW = 'wan'; return startCountdown(el, 210); },
     },
