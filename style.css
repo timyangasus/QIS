@@ -1514,6 +1514,9 @@ button {
 .modem-mini-tag.is-brand { fill: var(--brand); }
 .modem-mini-dash { stroke: #b7c0cc; stroke-width: 1.5; stroke-dasharray: 3 3; }
 
+/* 1_034 / 1_037: longer self-confirm labels, so a smaller size than the usual 22px */
+.btn-brand.wait-continue { font-size: 18px; }
+
 /* ── 1_120 安裝歡迎頁 ── */
 .navbar-guide .navbar-title-bold { font-weight: 600; }
 
