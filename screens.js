@@ -454,7 +454,6 @@
   function startCountdown(el, totalSec) {
     const timeEl = el.querySelector('.wait-time');
     const fill = el.querySelector('.wait-progress .progress-fill');
-    const btn = el.querySelector('.wait-continue');
     const fmt = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
     const t0 = performance.now();
     let raf;
@@ -465,14 +464,14 @@
       timeEl.textContent = fmt(Math.ceil(totalSec * (1 - p)));
       fill.style.width = `${Math.max(3, p * 100)}%`;
       if (p < 1) raf = requestAnimationFrame(tick);
-      else { btn.classList.remove('is-waiting'); el.querySelector('.wait-card').classList.add('is-done'); }
+      else el.querySelector('.wait-card').classList.add('is-done');
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }
 
-  // `button` set: the user says when the time is up, so it is never greyed out (the timer is only a guide)
-  function waitPage({ title, label, totalSec, hint, mode, next, why, button }) {
+  // The timer is only a guide: the user says when the time is up, so the button is never greyed out
+  function waitPage({ title, label, totalSec, hint, mode, next, why, button = 'Continue' }) {
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -492,9 +491,7 @@
         </div>
         <h2 class="guide-title">${title}</h2>
         <p class="modem-why">${MODEM_WHY[why]}</p>
-        ${button
-          ? `<button class="btn-brand wait-continue" data-go="${next}" data-label="${button}">${button}</button>`
-          : `<button class="btn-brand wait-continue is-waiting" data-go="${next}" data-label="Continue">Continue</button>`}
+        <button class="btn-brand wait-continue" data-go="${next}" data-label="${button}">${button}</button>
       </div>`;
   }
 
@@ -1266,7 +1263,7 @@
       back: 'modem-plug',
       code: '1_037',
       name: '等待數據機啟動 3½ 分鐘',
-      description: '未偵測到 WAN：插回電源後等數據機啟動 3½ 分鐘，燈可能會閃，Continue 倒數中灰色（demo 時也可按），倒數結束變藍，按 Continue 到 1_140',
+      description: '未偵測到 WAN：插回電源後等數據機啟動 3½ 分鐘，燈可能會閃，倒數只供參考，Continue 隨時可按，到 1_140',
       theme: 'light',
       render: () => waitPage({
         title: 'Wait for the modem to start.',
