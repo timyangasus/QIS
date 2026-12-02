@@ -186,11 +186,12 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.3b 未偵測到 WAN：`1_034` / `1_037` 等待數據機 `modem-wait-off` / `modem-wait-start`
 - 來源：使用者提供的參考圖。版型沿用 Setup Guide（導覽列 ‹ 返回、Setup Guide、?）。
 - 流程：1_120 Get Started → DEMO 判斷 WAN 選 **2 沒有偵測到 WAN、要不到 IP、US SKU** → 1_033 拔電 → **1_034 等 3 分鐘** → 1_036 插回 → **1_037 等 3½ 分鐘** → 倒數結束按 Continue 直接到 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
-- 插圖區放一張淺灰圓角卡片：上方藍色小字（WAIT 3 MINUTES / WAIT AT LEAST 3½ MINUTES）、68 pt 藍色粗體倒數（3:00 / 3:30）、藍色進度條、灰色提示（Continue unlocks when the timer ends. / Blinking lights? Keep waiting.）、小數據機圖。
+- 插圖區放一張淺灰圓角卡片：上方藍色小字（WAIT 3 MINUTES / WAIT AT LEAST 3½ MINUTES）、68 pt 藍色粗體倒數（3:00 / 3:30）、藍色進度條、灰色提示（Already off for 3 minutes? You can go on. / Blinking lights? Keep waiting.）、小數據機圖。
   - 1_034：燈全滅、插頭拔在旁邊，標籤 POWER OFF。
   - 1_037：電源線插著，燈號綠色閃爍，標籤 STARTING UP / LIGHTS MAY BLINK。
 - 標題 Keep the modem unplugged. / Wait for the modem to start.
-- **Continue 一開始是灰色不能按，倒數到 0:00 才亮起**（倒數數字和進度條同時變綠）。
+- **1_034 不強迫等滿**：倒數照跑、只當參考（真正的斷電時間從 1_033 拔插頭就開始算，不一定是進這頁才開始），下方按鈕改成「**我已斷線三分鐘**」，一開始就是藍色、隨時可按，直接到 1_036；想等滿的人可以看倒數，到 0:00 數字和進度條變綠。
+- **1_037 Continue 一開始是灰色，倒數到 0:00 才亮起**（倒數數字和進度條同時變綠）。
 - **DEMO 倒數**：從 3:00／3:30 開始，前 10 秒照真實時間倒數，之後剩下的時間在 3 秒內跑完，方便展示倒數結束時 Continue 從灰色變藍色。Continue 倒數中是灰色，但為了 demo 灰色時也能直接按，不用等倒數結束；倒數結束變藍色。
 
 - **為什麼要做這一步（只在 WAN 流程顯示）**：從 1_120 判斷 2（沒有偵測到 WAN、要不到 IP、US SKU）進來時，使用者在 1_030 後可能已經重啟過一次數據機，為了避免「怎麼又要做」的疑問，1_033／1_034／1_036／1_037 的標題下方多一段 15 pt 灰字說明（`.modem-why`）。從 1_030 進來的設定流程不顯示。
@@ -566,7 +567,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_020 | 選擇系列裝置 `series` | 選要設定的產品系列（無線路由器 / ZenWiFi / Lyra） |
 | 1_030 | 選擇 ZenWiFi 裝置 `series-zenwifi` | 從清單中點選要設定的 ZenWiFi 型號 |
 | 1_033 | 拔掉數據機電源 `modem-unplug` | 重新啟動數據機（1/2）：只拔數據機的電源線，等所有燈都熄滅，不要按 Reset |
-| 1_034 | 等待 3 分鐘（拔電）`modem-wait-off` | 未偵測到 WAN：數據機保持拔電 3 分鐘，Continue 倒數中是灰色、倒數結束變藍色，但為了 demo 灰色時也能按（前 10 秒正常、之後加速） |
+| 1_034 | 等待 3 分鐘（拔電）`modem-wait-off` | 未偵測到 WAN：數據機保持拔電 3 分鐘，倒數只供參考（前 10 秒正常、之後加速）；按鈕「我已斷線三分鐘」隨時可按，直接到 1_036 |
 | 1_036 | 插回數據機電源 `modem-plug` | 重新啟動數據機（2/2）：把電源線插回數據機，燈號重新亮起後再繼續 |
 | 1_037 | 等待數據機啟動 3½ 分鐘 `modem-wait-start` | 未偵測到 WAN：插回電源後等 3½ 分鐘，Continue 倒數中是灰色、倒數結束變藍色，但為了 demo 灰色時也能按（前 10 秒正常、之後加速），按 Continue 到 1_140 |
 | 1_040 | 燈號顯示頁 `led-check` | 請使用者看路由器的燈，從呼吸綠燈變成恆亮藍燈才能開始設定 |

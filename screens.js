@@ -471,7 +471,8 @@
     return () => cancelAnimationFrame(raf);
   }
 
-  function waitPage({ title, label, totalSec, hint, mode, next, why }) {
+  // `button` set: the user says when the time is up, so it is never greyed out (the timer is only a guide)
+  function waitPage({ title, label, totalSec, hint, mode, next, why, button }) {
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -491,7 +492,9 @@
         </div>
         <h2 class="guide-title">${title}</h2>
         <p class="modem-why">${MODEM_WHY[why]}</p>
-        <button class="btn-brand wait-continue is-waiting" data-go="${next}" data-label="Continue">Continue</button>
+        ${button
+          ? `<button class="btn-brand wait-continue" data-go="${next}" data-label="${button}">${button}</button>`
+          : `<button class="btn-brand wait-continue is-waiting" data-go="${next}" data-label="Continue">Continue</button>`}
       </div>`;
   }
 
@@ -1244,16 +1247,17 @@
       back: 'modem-unplug',
       code: '1_034',
       name: '等待 3 分鐘（拔電）',
-      description: '未偵測到 WAN：數據機保持拔電 3 分鐘，Continue 倒數中灰色（demo 時也可按），倒數結束變藍',
+      description: '未偵測到 WAN：數據機保持拔電 3 分鐘，倒數只供參考；按鈕「我已斷線三分鐘」隨時可按，直接到 1_036',
       theme: 'light',
       render: () => waitPage({
         title: 'Keep the modem unplugged.',
         label: 'WAIT 3 MINUTES',
         totalSec: 180,
-        hint: 'Continue unlocks when the timer ends.',
+        hint: 'Already off for 3 minutes? You can go on.',
         mode: 'off',
         next: 'modem-plug',
         why: 'waitOff',
+        button: '我已斷線三分鐘',
       }),
       mount: el => { MODEM_FLOW = 'wan'; return startCountdown(el, 180); },
     },
