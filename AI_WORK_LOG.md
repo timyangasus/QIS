@@ -137,7 +137,7 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
 - **傳統作業預估工時**：約 6 小時（估算依據：需求文件解讀與流程討論 1h、Figma 兩頁設計與圖示 1.5h、前端新增兩頁與次數判斷 2h、多次落入情境測試 0.5h、規格文件更新 1h；以一位 UX 設計師加一位前端工程師的一般作業流程估算）
 - **相關連結**：
   - Issue：無
-  - Commit：見下一筆 commit（「Add phone IP mismatch error pages for the QR entry」）
+  - Commit：[d1c5991](https://github.com/timyangasus/QIS/commit/d1c5991)
   - Figma：無（來源為使用者提供的 HTML 流程文件）
 - **完成狀態**：已完成 QR Code 入口；手動連線入口彈窗版待手動連線頁完成後補上
 - **Release 狀態**：未 Release（互動原型階段）
