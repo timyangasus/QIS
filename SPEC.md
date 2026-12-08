@@ -261,7 +261,23 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - Figma node：`711:107`
 - **淺色頁面**；導覽列：‹ 返回（→ 1_060）+ 標題「Detecting」（藍色）
 - 畫面中間：「Searching for ASUS router...」17 pt 藍色（`--btn`），下方 40 pt 是轉圈圖示。
-- **約 2 秒後自動跳到 `guide-1` 1_080**。用「取代」的方式換頁，所以在設定指南按返回不會再回到這頁（避免又自動跳走）。
+- **約 2 秒後跳出 DEMO 判斷 `ip`「1_070 偵測結果？」**：正常 → `guide-1` 1_080；手機 IP mismatch → 依落入次數到 1_071 / 1_072 或直接繼續（見 5.7a）。都用「取代」的方式換頁，所以下一頁按返回不會再回到這頁（避免又跳出判斷）。
+
+### 5.7a `1_071` / `1_072` 手機 IP mismatch（QR 入口）`ip-error-1` / `ip-error-2`
+- 來源：使用者提供的《QIS 增加IP錯誤error handle》（Phone IP Mismatch 錯誤處理改版）：原本單一頁訊息太複雜，拆成兩頁、依落入次數逐步提示，畫面上不顯示 SSID、IP。
+- 情境：手機已連上路由器 Wi‑Fi、偵測到 infoserver，但 HTTP getinfo API 失敗，檢查手機 IP 和路由器不在同一網段（mismatch）。
+- **這次只做 QR Code 入口的整頁版**；手動連線入口的彈窗版（Got it，疊在手動連線 Wi‑Fi 頁上）等手動連線頁做好再補。
+- 落入次數（`IP_MISMATCH`）：每選一次 IP mismatch 加 1。
+
+| 落入次數 | 結果 |
+|---|---|
+| 第 1 次 | **1_071 Page A**：Turn your phone’s Wi‑Fi off, then turn it back on and reconnect to your router. |
+| 第 2 次 | **1_072 Page B**：編號條列 ① Re-plug the cable from your upstream device’s LAN port to this router’s WAN port. ② Turn your phone’s Wi‑Fi off and on. |
+| 第 3 次以上 | 不顯示錯誤頁，直接到 `guide-1` 1_080 接續 QIS 流程 |
+
+- 版型（`ipErrorPage()`，淺色、同 Setup Guide）：導覽列 ‹ 返回 + 「Setup Guide」（沒有 ?）；圖示（淺藍圓底＋藍色 Wi‑Fi 線條＋紅色 ! 小圓章，原稿是 emoji 示意）；藍色標題 **Something went wrong**；說明或條列；藍色膠囊 **Try Again**；下方文字連結 **Report an Issue**。
+- Try Again 和 ‹ 返回都回 `qr-scan` 1_060，讓使用者重新掃描，**不會自動重跑檢查**；Report an Issue → `feedback-consent` 1_345（同意後到 1_350 回報）。
+- 計數範圍（單次 QIS session 或 App 生命週期、手動與 QR 是否合併、重新進入是否歸零）**待 RD 確認**；原型先用「回到 1_010（含 RESET）就歸零」。
 
 ### 5.8 `1_080`–`1_110` 設定指南 `guide-1`～`guide-4`
 - Figma node：`802:285`、`802:266`、`802:246`、`802:221`
@@ -533,12 +549,13 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 | # | 名稱 | 在哪一頁觸發 | 問題 | 選項 → 頁面 |
 |---|---|---|---|---|
-| 0 | `wan` | 1_120 按 Get Started | WAN 偵測結果？ | 1 正常 → `wan-detecting` 1_130；2 沒有偵測到 WAN、要不到 IP、US SKU → `modem-wait-off` 1_034 E1（見 5.3b）；3 沒有偵測到 WAN → `wan-type` 1_125 |
-| 1 | `wanDetect` | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
-| 2 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
-| 3 | `nodeCount` | 接在 `internet` 後面（Yes、No 都會問） | node 台數？ | 有網路：0 台 → `internet-live` 1_210；≥ 1 台 · 節點優化中（藍線）/ 連線品質待優化（黃線）/ 節點沒有回應（灰線）→ `internet-live-mesh` 1_220（Trouble shooting 看這個狀態）。沒網路：0 台 → 判斷 `mobile`；≥ 1 台 → `node-status` 1_300 |
-| 4 | `mobile` | 燈號頁 1_310／1_320／1_330 按 Next（沒網路），或 node 台數選 0 台 | Mobile 行動網路？ | Yes → `summary` 1_230（Next → 1_340）；No → `summary` 1_230（Finish → 1_360） |
-| 5 | `diagnosis` | 1_370 點「連線檢查」 | 網路診斷結果？ | 7 種情境（都正常／不穩／有錯誤／錯誤＋不穩／DNS 異常／Ping 不穩＋DNS 異常／Ping 異常＋DNS 異常），選完在 1_370 重新診斷 |
+| 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出 | 1_070 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次 `ip-error-2` 1_072、第 3 次起 `guide-1` 1_080（見 5.7a） |
+| 1 | `wan` | 1_120 按 Get Started | WAN 偵測結果？ | 1 正常 → `wan-detecting` 1_130；2 沒有偵測到 WAN、要不到 IP、US SKU → `modem-wait-off` 1_034 E1（見 5.3b）；3 沒有偵測到 WAN → `wan-type` 1_125 |
+| 2 | `wanDetect` | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
+| 3 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
+| 4 | `nodeCount` | 接在 `internet` 後面（Yes、No 都會問） | node 台數？ | 有網路：0 台 → `internet-live` 1_210；≥ 1 台 · 節點優化中（藍線）/ 連線品質待優化（黃線）/ 節點沒有回應（灰線）→ `internet-live-mesh` 1_220（Trouble shooting 看這個狀態）。沒網路：0 台 → 判斷 `mobile`；≥ 1 台 → `node-status` 1_300 |
+| 5 | `mobile` | 燈號頁 1_310／1_320／1_330 按 Next（沒網路），或 node 台數選 0 台 | Mobile 行動網路？ | Yes → `summary` 1_230（Next → 1_340）；No → `summary` 1_230（Finish → 1_360） |
+| 6 | `diagnosis` | 1_370 點「連線檢查」 | 網路診斷結果？ | 7 種情境（都正常／不穩／有錯誤／錯誤＋不穩／DNS 異常／Ping 不穩＋DNS 異常／Ping 異常＋DNS 異常），選完在 1_370 重新診斷 |
 
 - 正式 App 會自動偵測，不會有這個面板；它只是讓展示時可以切換不同情況。
 
@@ -564,7 +581,9 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_056 | LED Guide `led-guide` | 1_050 的 ? → LED Guide：路由器正面燈號顏色代表的狀態 |
 | 1_057 | Setup Guide 6/6 `setup-guide-6` | 準備節點：放在 3 公尺內，開機等呼吸綠燈變恆亮藍燈（動畫輪播），Done 回 1_050 |
 | 1_060 | 啟用相機掃描 `qr-scan` | 把相機對準路由器上的 QR Code，掃到後系統詢問是否加入路由器的 Wi-Fi |
-| 1_070 | 偵測路由器 `detecting` | 加入路由器的 Wi-Fi 後，App 正在搜尋 ASUS 路由器（約 2 秒後自動跳下一頁） |
+| 1_070 | 偵測路由器 `detecting` | 加入路由器的 Wi-Fi 後，App 正在搜尋 ASUS 路由器（約 2 秒後跳出判斷：正常／手機 IP mismatch） |
+| 1_071 | IP 錯誤 Page A `ip-error-1` | 手機 IP mismatch 第 1 次（QR 入口整頁）：手機 Wi‑Fi 關掉再開、重新連上路由器；Try Again 回 1_060 |
+| 1_072 | IP 錯誤 Page B `ip-error-2` | 手機 IP mismatch 第 2 次（QR 入口整頁）：重插網路線（上層 LAN → 本機 WAN）＋手機 Wi‑Fi 重開；Try Again 回 1_060 |
 | 1_080 | 設定指南 1/4 `guide-1` | 擺放位置：AiMesh 裝置要放在空曠處、平坦堅硬的表面上 |
 | 1_090 | 設定指南 2/4 `guide-2` | 保持距離：AiMesh 裝置之間距離 3 公尺以內 |
 | 1_100 | 設定指南 3/4 `guide-3` | 避免干擾：遠離使用 2.4GHz 頻段的家電和裝置 |

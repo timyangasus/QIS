@@ -1340,6 +1340,10 @@ button {
 .step-actions .btn-brand { margin: 0; }
 .step-actions:has(.guide-link) { padding-bottom: 34px; }
 
+/* ── 1_071 / 1_072 手機 IP mismatch（QR 入口整頁）── */
+.ip-error-icon { margin: 96px 0 30px; }
+.ip-error-steps li { cursor: default; }
+
 /* ── Setup Guide 節點頁：圖片輪播對應條列 ── */
 .unplug-carousel { display: block; height: 290px; margin-top: 30px; }
 

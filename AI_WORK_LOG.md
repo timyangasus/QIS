@@ -113,3 +113,31 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：無
 - **完成狀態**：已完成（原型已更新並 push）
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-08｜新增手機 IP mismatch 錯誤處理（QR Code 入口）
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：依《QIS 增加IP錯誤error handle》改版：手機連上路由器 Wi‑Fi 後 getinfo 失敗且手機 IP 與路由器不在同一網段時，原本單一頁訊息過於複雜，改為依落入次數分兩頁逐步提示，並不再顯示 SSID / IP。本次先做 QR Code 入口的整頁版。
+- **完成項目**：
+  - 1_070 Detecting 轉 2 秒後跳出 DEMO 判斷「正常／手機 IP mismatch」，累計落入次數。
+  - 第 1 次 → 新增 1_071 Page A（手機 Wi‑Fi 關掉再開、重新連線）；第 2 次 → 新增 1_072 Page B（① 重插網路線 上層 LAN → 本機 WAN ② 手機 Wi‑Fi 重開）；第 3 次起直接進 1_080 接續流程。
+  - 兩頁同 Setup Guide 淺色版型：Wi‑Fi 錯誤圖示、Something went wrong、Try Again（回 1_060 重新掃描，不自動重跑）、Report an Issue（接 1_345 → 1_350）。
+  - 回到 1_010（含 RESET）次數歸零；DEMO 判斷編號順延。
+  - SPEC.md 新增 5.7a，更新 5.7、流程判斷表與頁碼表。
+- **UE Flow 與互動原型成果**：1_060 掃描 → 1_070 → 正常：1_080；IP mismatch：第 1 次 1_071 → Try Again 回 1_060 → 1_070 → 第 2 次 1_072 → 回 1_060 → 第 3 次起 1_080。可在 `QIS_index.html` 操作。
+- **AI 協助的工作內容**：
+  - 解讀錯誤處理文件，說明觸發條件（IP 不同網段，不是抓不到 IP）與兩種入口差異。
+  - 提出在原型中的觸發位置、頁碼、風格與計數做法，供使用者決定（決定先做 QR 入口）。
+  - 實作頁面、判斷與計數，繪製錯誤圖示。
+  - 在瀏覽器預覽以腳本跑過第 1／2／3 次、歸零與正常路徑，確認按鈕去向與主控台無錯誤。
+  - 更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 6 小時（估算依據：需求文件解讀與流程討論 1h、Figma 兩頁設計與圖示 1.5h、前端新增兩頁與次數判斷 2h、多次落入情境測試 0.5h、規格文件更新 1h；以一位 UX 設計師加一位前端工程師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：見下一筆 commit（「Add phone IP mismatch error pages for the QR entry」）
+  - Figma：無（來源為使用者提供的 HTML 流程文件）
+- **完成狀態**：已完成 QR Code 入口；手動連線入口彈窗版待手動連線頁完成後補上
+- **Release 狀態**：未 Release（互動原型階段）

@@ -358,6 +358,40 @@
   const FB_CLEAR = '<span class="fb-clear" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="8.5"/><path d="M7 7l6 6M13 7l-6 6" stroke-linecap="round"/></svg></span>';
 
 
+  // 1_070 → phone IP mismatch: how many times this run fell into it. 1st → Page A 1_071,
+  // 2nd → Page B 1_072, 3rd and later → carry on with setup. Cleared on 1_010 (also by RESET)
+  let IP_MISMATCH = 0;
+  const ipMismatch = () => {
+    IP_MISMATCH += 1;
+    location.replace(`#${IP_MISMATCH === 1 ? 'ip-error-1' : IP_MISMATCH === 2 ? 'ip-error-2' : 'guide-1'}`);
+  };
+  const IP_ERROR_ICON = `
+    <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+      <circle cx="60" cy="60" r="60" fill="#e6f1fd"/>
+      <g fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round">
+        <path d="M30 54 a42 42 0 0 1 60 0"/><path d="M40 65 a28 28 0 0 1 40 0"/><path d="M50 76 a14 14 0 0 1 20 0"/>
+      </g>
+      <circle cx="60" cy="87" r="5" fill="var(--brand)"/>
+      <circle cx="88" cy="86" r="14" fill="#e5413b" stroke="#fff" stroke-width="3"/>
+      <path d="M88 78 v9" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="88" cy="93" r="2.2" fill="#fff"/>
+    </svg>`;
+  // QR entry: full page (Setup Guide). Try Again / Back → 1_060 to scan again; nothing re-runs by itself
+  const ipErrorPage = body => `
+    <header class="navbar navbar-guide">
+      <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
+      <h1 class="navbar-title">Setup Guide</h1>
+    </header>
+
+    <div class="guide-body">
+      <div class="ip-error-icon">${IP_ERROR_ICON}</div>
+      <h2 class="guide-title">Something went wrong</h2>
+      ${body}
+      <div class="step-actions">
+        <button class="btn-brand" data-go="qr-scan" data-label="Try Again">Try Again</button>
+        <button class="guide-link" data-go="feedback-consent" data-label="Report an Issue">Report an Issue</button>
+      </div>
+    </div>`;
+
   // 1_125 Auto Detect → No: the "can't detect WAN" alert pops up over 1_125 (opening 1_125 first
   // when picked again from the demo bar on another page)
   let WAN_ALERT_PENDING = false;
@@ -721,6 +755,7 @@
     {
       id: 'opening',
       code: '1_010',
+      mount: () => { IP_MISMATCH = 0; },
       name: '啟動頁',
       description: '啟動頁：打開 App 的第一個畫面，選擇「設定新網路」或「管理已連接的路由器」',
       figmaNode: '711:109',
@@ -1180,11 +1215,34 @@
           <span class="ios-spinner" role="progressbar" aria-label="搜尋中">${'<i></i>'.repeat(8)}</span>
         </div>
       `,
-      // Router "found" after ~2s; replace so Back from the guide skips this screen
+      // After ~2s the demo asks how the router check went (normal / phone IP mismatch);
+      // each next page replaces this one so Back skips it
       mount: () => {
-        const timer = setTimeout(() => location.replace('#guide-1'), 2000);
+        const timer = setTimeout(() => window.QIS_decide('ip'), 2000);
         return () => clearTimeout(timer);
       },
+    },
+    {
+      id: 'ip-error-1',
+      back: 'qr-scan',
+      code: '1_071',
+      name: 'IP 錯誤 Page A（第 1 次）',
+      description: '手機 IP mismatch 第 1 次（QR 入口整頁）：請手機 Wi‑Fi 關掉再開、重新連上路由器；Try Again 回 1_060 重新掃描',
+      theme: 'light',
+      render: () => ipErrorPage('<p class="guide-desc ip-error-desc">Turn your phone’s Wi‑Fi off, then turn it back on and reconnect to your router.</p>'),
+    },
+    {
+      id: 'ip-error-2',
+      back: 'qr-scan',
+      code: '1_072',
+      name: 'IP 錯誤 Page B（第 2 次）',
+      description: '手機 IP mismatch 第 2 次（QR 入口整頁）：① 重插網路線（上層裝置 LAN → 本機 WAN）② 手機 Wi‑Fi 關掉再開；Try Again 回 1_060 重新掃描',
+      theme: 'light',
+      render: () => ipErrorPage(`
+        <ol class="unplug-steps ip-error-steps">
+          <li class="on">Re-plug the cable from your upstream device’s LAN port to this router’s WAN port.</li>
+          <li class="on">Turn your phone’s Wi‑Fi off and on.</li>
+        </ol>`),
     },
     ...[
       {
@@ -2076,8 +2134,18 @@
 
   // Demo-only branch points; see app.js (data-decide="<name>")
   window.QIS_DECISIONS = {
-    wan: {
+    // 1_070: phone joined the router's Wi-Fi, getinfo failed → is the phone IP mismatched?
+    ip: {
       index: 0,
+      label: '路由器偵測',
+      title: '1_070 偵測結果？',
+      options: [
+        { label: '正常 · 找到路由器', short: '正常', value: 'ok', action: () => location.replace('#guide-1') },
+        { label: '手機 IP mismatch（第 1 次 → Page A、第 2 次 → Page B、第 3 次起直接繼續）', short: 'IP mismatch', value: 'mismatch', action: ipMismatch },
+      ],
+    },
+    wan: {
+      index: 1,
       label: 'WAN',
       title: 'WAN 偵測結果？',
       options: [
@@ -2087,7 +2155,7 @@
       ],
     },
     wanDetect: {
-      index: 1,
+      index: 2,
       label: 'Auto Detect',
       title: 'Auto Detect：這次有偵測到 WAN 嗎？',
       options: [
@@ -2097,7 +2165,7 @@
     },
     // After AiMesh (1_200). Picked again from the demo bar, each one also replays the step it decides
     internet: {
-      index: 2,
+      index: 3,
       label: 'Internet',
       title: 'Internet Connected?（link internet = 2 & ping 通 internet）',
       options: [
@@ -2106,7 +2174,7 @@
       ],
     },
     nodeCount: {
-      index: 3,
+      index: 4,
       label: '節點台數',
       title: 'node 台數？',
       options: [
@@ -2117,7 +2185,7 @@
       ],
     },
     mobile: {
-      index: 4,
+      index: 5,
       label: '行動網路',
       title: 'Mobile 行動網路？',
       options: [
@@ -2126,7 +2194,7 @@
       ],
     },
     diagnosis: {
-      index: 5,
+      index: 6,
       label: '診斷',
       title: '網路診斷結果？',
       options: [
