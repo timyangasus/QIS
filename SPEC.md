@@ -175,13 +175,16 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - **待確認**：Figma 截圖最下面還有第 6 排，被畫面切掉了，看不到型號名稱。
 
 ### 5.3a 設定步驟 `1_033` / `1_035` / `1_036` / `1_040`：一步一頁 `modem-unplug` / `modem-connect` / `modem-plug` / `led-check`
-- 來源：使用者提供的原型《QIS pre-setup prototype》（Setup flow），頁面結構和英文文字照原型；原型的插圖是 placeholder，這裡改用和 Setup Guide 同一套重畫的扁平 inline SVG 動畫（沒有背景圓圈）。
+- 來源：使用者提供的原型《QIS pre-setup prototype》（Setup flow），頁面結構和英文文字照原型；**插圖也照原型**（`PRE` 系列 inline SVG，300 × 270，CSS 循環動畫：插頭拉出／推入、網路線虛線流動、光環擴散）。
 - 流程：1_030 點型號 → **1_033 → 1_035 → 1_036 → 1_040** → 1_050。一步一頁，不倒數、不擋。
-- 共用版型（`setupStep()`）：導覽列 ‹ 返回、標題「Setup Guide」、右邊 ? 說明（→ `help`，待提供）；導覽列下方灰色小字步驟指示「**n of 4**」；插圖（寬 340 pt，進頁播一次動畫，**點插圖可重播**）；藍色標題；灰色說明；藍色膠囊按鈕。按鈕文字是完成後的狀態（照原型）。
+- 共用版型（`setupStep()`）：導覽列 ‹ 返回、標題「Setup Guide」、右邊 ? 說明（→ `help`，待提供）；導覽列下方灰色小字步驟指示「**n of 4**」；插圖（寬 311 pt，循環播放，點插圖可從頭重播）；藍色標題；灰色說明；藍色膠囊按鈕。按鈕文字是完成後的狀態（照原型）。
 
-| 頁碼 | 步驟 | 標題 | 說明 | 插圖動畫 | 按鈕 |
+| 頁碼 | 步驟 | 標題 | 說明 | 插圖（原型） | 按鈕 |
 |---|---|---|---|---|---|
-| 1_033 | 1 of 4 | Unplug your cable or DSL modem. | Disconnect your old router and all other devices from the modem. Then unplug its power cable. / Backup battery inside? Remove it too. | 數據機插在牆上插座：黃色箭頭淡入往左推兩下，插頭拔出、電線跟著彎；接著數據機電池槽裡的備用電池（外框＋黃色 ⚡，不畫電量格）箭頭推兩下後滑出、淡出 | Modem is unplugged → 1_035 |
+| 1_033 | 1 of 4 | Unplug your cable or DSL modem. | Disconnect your old router and all other devices from the modem. Then unplug its power cable. / Backup battery inside? Remove it too. | S1：淺藍雙圓光暈、黑色數據機（四顆燈熄滅）、牆上插座，插頭來回拉出插座 | Modem is unplugged → 1_035 |
+| 1_035 | 2 of 4 | Connect your router to the modem. | Use a network cable from your router’s WAN port to the modem’s LAN port. | P2：光暈、左邊數據機、右邊 ASUS 路由器，藍色虛線網路線從 LAN 流向 WAN | Cable connected → 1_036 |
+| 1_036 | 3 of 4 | Plug the modem back in. | Reconnect the power cable and wait until the modem is ready. | S34：插頭推進插座，藍色光環三圈往外擴散，最後淡藍底圓穩定出現（6 秒循環） | Modem is ready → 1_040 |
+| 1_040 | 4 of 4 | Power on your router and check the LED light. | 燈號說明（沿用原本 1_040 的樣式）：綠色呼吸色塊 **Breathing Green** / Your router is starting up. Please wait until the light becomes solid. → 虛線箭頭 → 藍色色塊 **Solid Blue** / Ready for setup. | LIGHT：ASUS 路由器，燈條藍色（靜態） | The light is solid blue → 1_050；下方文字連結 It is not solid blue light. → `led-not-blue`（待提供） |
 
 - 原本 1_040 的勾選框「I confirm it is solid blue light on the router.」和 Next 拿掉，改成照原型的單一按鈕。
 - 「先插回數據機、等它就緒，再開路由器」：照原型的順序，取代原本「兩台同時開電」。
@@ -189,12 +192,12 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.3b 未偵測到 WAN：`1_034` E1 / `1_037` E2 `modem-wait-off` / `modem-wait-start`
 - 來源：使用者提供的原型《QIS pre-setup prototype》（Error handle），從原本 4 頁（1_033 → 1_034 → 1_036 → 1_037）**合併成 2 頁**；拔電、插回的說明直接寫在等待頁上。
 - 流程：1_120 Get Started → DEMO 判斷 WAN 選 **2 沒有偵測到 WAN、要不到 IP、US SKU** → **1_034 E1（拔電等 3 分鐘）** → **1_037 E2（插回等 3½ 分鐘）** → 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
-- 版型（`waitPage()`）：導覽列同 Setup Guide；步驟指示「Step 1 of 2 / Step 2 of 2」；淺灰圓角卡片：藍色小字（WAIT 3 MINUTES / WAIT 3½ MINUTES）、68 pt 藍色粗體倒數（3:00 / 3:30）、藍色進度條、灰色提示、小數據機圖；下面是標題、說明和按鈕。
+- 版型（`waitPage()`）：導覽列同 Setup Guide；步驟指示「Step 1 of 2 / Step 2 of 2」；**原型插圖**；插圖下方一行參考用倒數（20 pt 藍色粗體 3:00 / 3:30 ＋細進度條）；下面是標題、說明和按鈕。
 
-| 頁碼 | 步驟 | 標題 | 說明 | 卡片 | 按鈕 |
+| 頁碼 | 步驟 | 標題 | 說明 | 插圖（原型） | 按鈕 |
 |---|---|---|---|---|---|
-| 1_034 E1 | Step 1 of 2 | No Internet from modem | Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes. 下面一行小字：This takes about 7 minutes in total. | 提示 Unplug the modem’s power cable.；數據機燈全滅、插頭拔在旁邊，標籤 POWER OFF | **Off for 3 minutes** → 1_037 |
-| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem is now reconnecting. Please wait 3 minutes 30 seconds. | 提示 Blinking lights? Keep waiting.；電源線插著、燈號綠色閃爍，標籤 STARTING UP / LIGHTS MAY BLINK | **Waited 3½ minutes** → 1_140 |
+| 1_034 E1 | Step 1 of 2 | No Internet from modem | Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes. 下面一行小字：This takes about 7 minutes in total. | S1（插頭拉出）播 3.5 秒後換成 S2（插頭拔在旁邊、POWER OFF） | **Off for 3 minutes** → 1_037 |
+| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem is now reconnecting. Please wait 3 minutes 30 seconds. | S34（插回、光環擴散） | **Waited 3½ minutes** → 1_140 |
 
 - **不強迫等待**：原型的按鈕是「Continue in 2:59」倒數完才能按，這裡**不照做**——倒數照跑、只當參考，按鈕一進頁就是藍色、隨時可按；到 0:00 數字和進度條變綠。按鈕字級同其他頁（22 pt）。
 - **DEMO 倒數**：從 3:00／3:30 開始，前 10 秒照真實時間倒數，之後剩下的時間在 3 秒內跑完，方便展示倒數結束時數字和進度條變綠。
@@ -217,7 +220,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.5a `1_050` 的 ? 說明：選單、Setup Guide `1_051`–`1_055`、`1_057`、LED Guide `1_056`
 - Figma node：`1867:942`（選單）、`1891:1333`（Setup Guide 5 頁 + LED Guide；原稿是 App 截圖）。LED Guide 插圖從原稿裁成小 JPG（`led-guide-device.jpg`）；Setup Guide 插圖已改成和設定步驟同風格的 inline SVG（原本的 `sg-*.jpg` 已刪除）。
 - **? 選單**：iOS action sheet，畫面（含狀態列）變暗，從下往上滑出。上方一組：Setup Guide → 1_051、LED Guide → 1_056；下方獨立的 Cancel（粗體）。按 Cancel 或暗色區域關閉。
-- **Setup Guide**：和設定步驟 1_033 / 1_035 / 1_036 / 1_040 同一套版型和插畫（`setupStep(n, next, true)`），導覽列 ‹ 返回 + Setup Guide，沒有 ?；步驟頁一樣有「n of 4」。插圖比 1_080 系列小一點：步驟圖寬 340 pt，1_051 四樣物品各 96 pt。
+- **Setup Guide**：和設定步驟 1_033 / 1_035 / 1_036 / 1_040 同一套版型和原型插圖（`setupStep(n, next, true)`），導覽列 ‹ 返回 + Setup Guide，沒有 ?；步驟頁一樣有「n of 4」。步驟圖寬 311 pt，1_051 四樣物品各 96 pt。
 
 | 頁碼 | 標題 | 內容 | 按鈕 |
 |---|---|---|---|
