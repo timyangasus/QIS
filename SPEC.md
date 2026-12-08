@@ -282,7 +282,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - 來源：使用者提供的《QIS 增加IP錯誤error handle》（Phone IP Mismatch 錯誤處理改版）：原本單一頁訊息太複雜，拆成兩頁、依落入次數逐步提示，畫面上不顯示 SSID、IP。
 - 情境：手機已連上路由器 Wi‑Fi、偵測到 infoserver，但 HTTP getinfo API 失敗，檢查手機 IP 和路由器不在同一網段（mismatch）。
 - QR Code 入口用**整頁版**（本節）；手動連線入口用**彈窗版**（疊在 1_065 上，見 5.6a）。
-- 落入次數（`IP_MISMATCH`）：每選一次 IP mismatch 加 1。
+- 落入次數（`IP_MISMATCH.qr` / `.manual`）：每選一次 IP mismatch 加 1，**QR 入口和手動入口分開計算**——對使用者來說是兩種不同的連線方式，不知道背後是同一個問題，所以換入口後從 Page A 重新開始。例：手動錯 3 次後改用 QR，QR 第 1 次錯 → 1_071 Page A。
 
 | 落入次數 | 結果 |
 |---|---|
@@ -294,7 +294,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - 一直失敗就一直循環，**不會放行到 1_080**；任何一次成功（判斷「正常」）就照常進 1_080，不受次數影響。
 - **規格變更紀錄**：① 原本第 3 次起直接放行到 1_080，但放行後 getinfo 仍會失敗、後面步驟會出錯，改成循環、不放行。② 原本第 1、2 次回 1_060、第 3 次起才回 1_050，改成一律回 1_050，規則較簡單，也同時兼顧 QR 和手動兩種連線方式。
 - Report an Issue → `feedback-consent` 1_345 → 同意 → 1_350 → **發送後回到原本的 1_071 / 1_072**（用取代的方式；該頁的 ‹ 返回一樣回 1_050）。
-- 計數範圍（單次 QIS session 或 App 生命週期、手動與 QR 是否合併、重新進入是否歸零）**待 RD 確認**；原型先用「手動與 QR **合併計數**、回到 1_010（含 RESET）就歸零」。
+- 手動與 QR **分開計數**（使用者決定）。兩者回到 1_010（含 RESET）都歸零；計數的生命週期（單次 QIS session 或 App 生命週期、重新進入是否歸零）**待 RD 確認**。
 
 ### 5.8 `1_080`–`1_110` 設定指南 `guide-1`～`guide-4`
 - Figma node：`802:285`、`802:266`、`802:246`、`802:221`

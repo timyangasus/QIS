@@ -362,14 +362,15 @@
   // 2nd and later → Page B 1_072. Both send Try Again / ‹ back to 1_050, where the user picks
   // QR scan or manual Wi‑Fi again; setup never carries on with a bad IP, a good result goes on as usual.
   // Cleared on 1_010 (also by RESET)
-  let IP_MISMATCH = 0;
+  // Counted per entry (QR / manual): to the user they are two different ways in, so switching
+  // entry starts again from Page A
+  const IP_MISMATCH = { qr: 0, manual: 0 };
   // Manual Wi‑Fi entry 1_065 sets this while it shows: there the error is a popup over the page
-  // (Got it → stay and reconnect) instead of a full page. Same count as the QR entry (scope 待 RD)
+  // (Got it → stay and reconnect) instead of a full page. Counted apart from the QR entry
   let manualIpAlert = null;
   const ipMismatch = () => {
-    IP_MISMATCH += 1;
-    if (manualIpAlert) return manualIpAlert(IP_MISMATCH === 1 ? 'a' : 'b');
-    location.replace(`#${IP_MISMATCH === 1 ? 'ip-error-1' : 'ip-error-2'}`);
+    if (manualIpAlert) return manualIpAlert(++IP_MISMATCH.manual === 1 ? 'a' : 'b');
+    location.replace(`#${++IP_MISMATCH.qr === 1 ? 'ip-error-1' : 'ip-error-2'}`);
   };
   const IP_ERROR_TEXT = {
     a: '<p>Turn your phone’s Wi‑Fi off, then turn it back on and reconnect to your router.</p>',
@@ -917,7 +918,7 @@
     {
       id: 'opening',
       code: '1_010',
-      mount: () => { IP_MISMATCH = 0; FEEDBACK_RETURN = null; },
+      mount: () => { IP_MISMATCH.qr = 0; IP_MISMATCH.manual = 0; FEEDBACK_RETURN = null; },
       name: '啟動頁',
       description: '啟動頁：打開 App 的第一個畫面，選擇「設定新網路」或「管理已連接的路由器」',
       figmaNode: '711:109',
