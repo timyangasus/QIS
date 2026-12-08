@@ -1091,6 +1091,7 @@
         step: 'Step 1 of 2',
         title: 'No Internet from modem',
         art: pptArt(PPT_ART.unplug),
+        desc: 'Unplug your modem and keep it off for 3 minutes. It needs time without power to forget the old router.',
         next: 'modem-wait-start',
         button: 'Off for 3 minutes',
       }),
