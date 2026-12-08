@@ -200,7 +200,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖（簡報） | 按鈕 |
 |---|---|---|---|---|---|
 | 1_034 E1 | Step 1 of 2 | No Internet from your modem | We couldn’t detect an Internet connection from your modem. Unplug its power cable, then disconnect the Ethernet cable between the modem and your router. Wait 3 minutes. | `unplugTimer`：同 1_033 拔插頭動畫，之後跳出「3:00 min」計時圈（藍色弧線持續轉） | **Off for 3 minutes** → 1_037 |
-| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem needs a longer break to recognize your new router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes. | `plugTimer`：同 1_036 插回動畫（燈號亮 → 綠勾），之後跳出「3:30 min」計時圈 | **Modem is ready** → 1_140 |
+| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem needs a longer break to recognize your router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes. | `plugTimer`：同 1_036 插回動畫（燈號亮 → 綠勾），之後跳出「3:30 min」計時圈 | **Modem is ready** → 1_140 |
 
 - **不倒數、不擋**：原型的按鈕是「Continue in 2:59」倒數完才能按，這裡**不照做**——頁面上沒有倒數，等待時間寫在說明文字裡，由使用者自己確認；按鈕一進頁就是藍色、隨時可按。按鈕字級同其他頁（22 pt）。
 
