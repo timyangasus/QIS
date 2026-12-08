@@ -1292,8 +1292,35 @@ button {
   color: #9aa3b2;
 }
 
-.guide-illust.step-illust { height: 270px; align-items: flex-end; cursor: pointer; }
-.step-illust svg { width: 340px; max-width: 100%; height: auto; }
+.guide-illust.step-illust { height: 280px; align-items: center; cursor: pointer; }
+.step-illust svg { width: 311px; max-width: 100%; height: auto; }
+
+/* Prototype illustrations: looping plug / cable / power-on motion */
+.pre-pull { animation: pre-plug 1.6s ease-in-out infinite alternate; }
+.pre-flow { stroke-dasharray: 10 8; animation: pre-flow 1s linear infinite; }
+.pre-plugin { animation: pre-plugin 6s ease-out infinite; }
+.pre-ring { opacity: 0; transform-origin: 105px 135px; }
+.pre-r1 { animation: pre-r1 6s linear infinite; }
+.pre-r2 { animation: pre-r2 6s linear infinite; }
+.pre-r3 { animation: pre-r3 6s linear infinite; }
+.pre-calm { opacity: 0; animation: pre-calm 6s ease-in-out infinite; }
+.pre-stage1 { animation: pre-hide .3s 3.5s forwards; }
+.pre-stage2 { opacity: 0; animation: pre-show .3s 3.5s forwards; }
+
+@keyframes pre-plug { from { transform: translateX(-26px); } to { transform: translateX(0); } }
+@keyframes pre-flow { to { stroke-dashoffset: -18; } }
+@keyframes pre-plugin { 0% { transform: translateX(-26px); } 16%, 100% { transform: translateX(0); } }
+@keyframes pre-r1 { 0%, 16% { opacity: 0; transform: scale(.45); } 17% { opacity: .9; transform: scale(.45); } 42%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes pre-r2 { 0%, 30% { opacity: 0; transform: scale(.45); } 31% { opacity: .9; transform: scale(.45); } 56%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes pre-r3 { 0%, 44% { opacity: 0; transform: scale(.45); } 45% { opacity: .9; transform: scale(.45); } 70%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes pre-calm { 0%, 62% { opacity: 0; } 72%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pre-hide { to { opacity: 0; } }
+@keyframes pre-show { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pre-pull, .pre-flow, .pre-plugin, .pre-ring, .pre-calm { animation: none; }
+  .pre-calm { opacity: 1; }
+}
 
 .step-illust + .guide-title { margin-top: 12px; }
 
@@ -1391,43 +1418,26 @@ button {
 
 .unplug-steps li.on::before { background: var(--brand); }
 
-/* ── 1_034 / 1_037 未偵測到 WAN：等待數據機（倒數，DEMO 加速） ── */
-.guide-illust.wait-illust { align-items: flex-start; }
-
-.wait-card {
-  width: 380px;
-  margin-top: 14px;
-  padding: 22px 24px 10px;
-  border-radius: 22px;
-  background: #f6f8fb;
-  border: 1px solid #e6eaf0;
+/* ── 1_034 E1 / 1_037 E2 未偵測到 WAN：參考用倒數（DEMO 加速），不擋按鈕 ── */
+.wait-timer {
+  width: 240px;
+  margin: 4px 0 14px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-}
-
-.wait-label {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
-  color: var(--brand);
+  gap: 12px;
 }
 
 .wait-time {
-  margin-top: 2px;
-  font-size: 68px;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -1px;
+  font-size: 20px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--brand);
 }
 
 .progress.wait-progress {
-  width: 100%;
-  height: 8px;
-  margin-top: 12px;
-  border-radius: 4px;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
   background: #dde6f2;
 }
 
@@ -1435,9 +1445,13 @@ button {
 .wait-progress .progress-fill {
   animation: none;
   width: 3%;
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--brand);
 }
+
+/* Timer finished: turns green */
+.wait-timer.is-done .wait-time { color: #1f9d55; }
+.wait-timer.is-done .wait-progress .progress-fill { background: #2fb866; }
 
 .wait-note {
   width: 327px;
@@ -1445,39 +1459,6 @@ button {
   font-size: 14px;
   color: #9aa3b2;
 }
-
-.wait-hint {
-  margin-top: 10px;
-  font-size: 13px;
-  color: #5b6573;
-}
-
-/* Timer finished: turns green */
-.wait-card.is-done .wait-time { color: #1f9d55; }
-.wait-card.is-done .wait-progress .progress-fill { background: #2fb866; }
-
-.modem-mini {
-  display: block;
-  margin-top: 8px;
-  width: 240px;
-  height: auto;
-}
-
-.modem-mini-name { font-size: 6.5px; font-weight: 600; letter-spacing: 1.2px; fill: #e6e9ed; }
-.modem-mini-label { font-size: 5.5px; fill: #b7bec7; }
-.modem-mini-led { fill: #4a525d; }
-
-/* Starting up: lights blink green at different rhythms */
-.modem-mini-led.is-blink { animation: modem-mini-blink 0.9s steps(1, end) calc(var(--i) * -0.27s) infinite; }
-
-@keyframes modem-mini-blink {
-  0% { fill: #34d86f; }
-  50% { fill: #4a525d; }
-}
-
-.modem-mini-tag { font-size: 10px; font-weight: 700; letter-spacing: .8px; fill: #5b6573; }
-.modem-mini-tag.is-brand { fill: var(--brand); }
-.modem-mini-dash { stroke: #b7c0cc; stroke-width: 1.5; stroke-dasharray: 3 3; }
 
 /* ── 1_120 安裝歡迎頁 ── */
 .navbar-guide .navbar-title-bold { font-weight: 600; }

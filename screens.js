@@ -396,42 +396,8 @@
     location.hash = 'wan-type';
   }
 
-  // Small modem for the wait pages: 'off' = unplugged, all lights off; 'starting' = lights blinking
-  function modemMini(mode) {
-    const starting = mode === 'starting';
-    const leds = ['POWER', 'DS', 'US', 'ONLINE'].map((name, i) => {
-      const y = 48 + i * 15;
-      return `
-        <text x="22" y="${y + 2.5}" text-anchor="end" class="modem-mini-label">${name}</text>
-        <circle cx="31" cy="${y}" r="3.2" class="modem-mini-led${starting ? ' is-blink' : ''}" style="--i:${i}"/>`;
-    }).join('');
-    return `
-      <svg class="modem-mini" viewBox="0 0 240 150" width="240" height="150" aria-hidden="true">
-        <ellipse cx="28" cy="140" rx="44" ry="5" fill="#e4e7ec"/>
-        <rect x="2" y="10" width="54" height="128" rx="11" fill="#2b323b"/>
-        <rect x="4" y="12" width="50" height="4" rx="2" fill="#3a434e"/>
-        <rect x="10" y="22" width="38" height="108" rx="7" fill="#353d47"/>
-        <text x="29" y="36" text-anchor="middle" class="modem-mini-name">MODEM</text>
-        ${leds}
-        ${starting ? `
-          <path d="M56 120 C80 140 110 140 124 128" fill="none" stroke="#6f7780" stroke-width="4" stroke-linecap="round"/>
-        ` : `
-          <path d="M56 120 C80 146 150 146 176 126" fill="none" stroke="#6f7780" stroke-width="4" stroke-linecap="round"/>
-          <g transform="translate(196 122) rotate(-12)">
-            <rect x="-22" y="-7" width="18" height="14" rx="3" fill="#3a4452"/>
-            <rect x="-5" y="-5" width="5" height="10" rx="1.5" fill="#5b6573"/>
-            <rect x="0" y="-4" width="9" height="2.2" rx="1" fill="#a3abb5"/>
-            <rect x="0" y="1.8" width="9" height="2.2" rx="1" fill="#a3abb5"/>
-          </g>
-        `}
-        <text x="${starting ? 172 : 150}" y="${starting ? 66 : 56}" text-anchor="middle" class="modem-mini-tag${starting ? '' : ' is-off'}">${starting ? 'STARTING UP' : 'POWER OFF'}</text>
-        <line x1="${starting ? 126 : 112}" x2="${starting ? 218 : 188}" y1="${starting ? 73 : 63}" y2="${starting ? 73 : 63}" class="modem-mini-dash"/>
-        ${starting ? '<text x="172" y="88" text-anchor="middle" class="modem-mini-tag is-brand">LIGHTS MAY BLINK</text>' : ''}
-      </svg>`;
-  }
-
   // Wait page countdown. Demo: the first 10 s tick in real time, then the rest runs down in 3 s
-  // so the grey → blue Continue can be shown without waiting minutes
+  // so the timer turning green can be shown without waiting minutes
   const REAL_SEC = 10;
   const FAST_MS = 3000;
   function startCountdown(el, totalSec) {
@@ -447,14 +413,14 @@
       timeEl.textContent = fmt(Math.ceil(totalSec * (1 - p)));
       fill.style.width = `${Math.max(3, p * 100)}%`;
       if (p < 1) raf = requestAnimationFrame(tick);
-      else el.querySelector('.wait-card').classList.add('is-done');
+      else el.querySelector('.wait-timer').classList.add('is-done');
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }
 
   // The timer is only a guide: the user says when the time is up, so the button is never greyed out
-  function waitPage({ step, title, label, totalSec, hint, mode, desc, note, next, button }) {
+  function waitPage({ step, art, title, totalSec, desc, note, next, button }) {
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -464,14 +430,10 @@
 
       <div class="guide-body">
         <p class="step-count">${step}</p>
-        <div class="guide-illust wait-illust">
-          <div class="wait-card">
-            <p class="wait-label">${label}</p>
-            <p class="wait-time">${Math.floor(totalSec / 60)}:${String(totalSec % 60).padStart(2, '0')}</p>
-            <div class="progress wait-progress"><div class="progress-fill"></div></div>
-            <p class="wait-hint">${hint}</p>
-            ${modemMini(mode)}
-          </div>
+        <div class="guide-illust step-illust">${art}</div>
+        <div class="wait-timer">
+          <span class="wait-time">${Math.floor(totalSec / 60)}:${String(totalSec % 60).padStart(2, '0')}</span>
+          <div class="progress wait-progress"><div class="progress-fill"></div></div>
         </div>
         <h2 class="guide-title">${title}</h2>
         <p class="guide-desc">${desc}</p>
@@ -480,70 +442,28 @@
       </div>`;
   }
 
-  // Setup steps 1–4: flat illustrations in the 1_080–1_110 guide style (no background circle)
-  // Each is its own <svg> with SMIL timed from 0; tapping it swaps in a fresh copy so it replays from the start
-  const UNPLUG_OUTLET = (x, y) => `
-    <g transform="translate(${x} ${y})">
-      <rect x="0" y="0" width="46" height="66" rx="9" fill="#f4f5f7" stroke="#d5d9de" stroke-width="2"/>
-      <rect x="12" y="20" width="5" height="12" rx="2" fill="#b9bfc7"/>
-      <rect x="29" y="20" width="5" height="12" rx="2" fill="#b9bfc7"/>
-      <circle cx="23" cy="46" r="4" fill="#b9bfc7"/>
-    </g>`;
-  const UNPLUG_FLOOR = '<rect x="26" y="300" width="370" height="8" rx="4" fill="#ececef"/>';
-  // 1_033 step 1: plug starts in the wall; the arrow fades in and nudges left twice, then the plug pulls out.
-  // Then the same for the backup battery (⚡, not charge bars): arrow nudges, battery slides out of its bay and fades
-  const PLUG_IN = 316, PLUG_OUT = 286;
-  const plugCord = x => `M205 276 C 236 276 238 296 262 296 C 290 296 ${x - 14} 238 ${x} 238`;
-  const UNPLUG_ILLUST =
-    `<svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      ${UNPLUG_FLOOR}
-      <rect x="208" y="98" width="20" height="200" rx="8" fill="#e6e8ec"/>
-      <rect x="128" y="88" width="90" height="212" rx="14" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      <rect x="146" y="114" width="18" height="16" rx="3" fill="#c9ced5"/>
-      <rect x="146" y="138" width="18" height="16" rx="3" fill="#f5c84c"/>
-      <rect x="146" y="160" width="18" height="16" rx="3" fill="#f5c84c"/>
-      <rect x="146" y="182" width="18" height="16" rx="3" fill="#f5c84c"/>
-      <rect x="146" y="204" width="18" height="16" rx="3" fill="#3aa0e0"/>
-      <rect x="140" y="240" width="46" height="26" rx="4" fill="#f2f3f5" stroke="#c9ced5" stroke-width="2" stroke-dasharray="4 3"/>
-      <circle cx="198" cy="276" r="7" fill="#e4e6ea" stroke="#c4c9d0" stroke-width="2"/>
-      <path d="${plugCord(PLUG_IN)}" fill="none" stroke="#c4c9d0" stroke-width="4" stroke-linecap="round">
-        <animate attributeName="d" from="${plugCord(PLUG_IN)}" to="${plugCord(PLUG_OUT)}" begin="1.9s" dur=".6s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-      </path>
-      <g transform="translate(${PLUG_IN} 238)">
-        <animateTransform attributeName="transform" type="translate" from="${PLUG_IN} 238" to="${PLUG_OUT} 238" begin="1.9s" dur=".6s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-        <rect x="0" y="-13" width="30" height="26" rx="6" fill="#d3d7dd"/>
-        <rect x="30" y="-8" width="11" height="4" rx="1.5" fill="#a9b0b9"/>
-        <rect x="30" y="4" width="11" height="4" rx="1.5" fill="#a9b0b9"/>
-      </g>
-      ${UNPLUG_OUTLET(346, 205)}
-      <g opacity="0">
-        <animate attributeName="opacity" from="0" to="1" begin=".2s" dur=".3s" fill="freeze"/>
-        <animate attributeName="opacity" from="1" to="0" begin="1.7s" dur=".3s" fill="freeze"/>
-        <g transform="translate(338 186)">
-          <animateTransform attributeName="transform" type="translate" values="338 186;326 186;338 186;326 186;338 186" begin=".5s" dur="1.1s" fill="freeze"/>
-          <path d="M0 0 H-34" stroke="#f5c84c" stroke-width="7" stroke-linecap="round"/>
-          <path d="M-26 -11 L-40 0 L-26 11" fill="none" stroke="#f5c84c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-      <g transform="translate(142 241)">
-        <animateTransform attributeName="transform" type="translate" from="142 241" to="58 241" begin="4.4s" dur=".6s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-        <animate attributeName="opacity" from="1" to="0" begin="5s" dur=".4s" fill="freeze"/>
-        <rect x="0" y="0" width="38" height="24" rx="4" fill="#fff" stroke="#9aa2ac" stroke-width="2.5"/>
-        <rect x="38" y="7" width="4" height="10" rx="1.5" fill="#9aa2ac"/>
-        <path d="M21 3 L12 13.5 H18.5 L16 21 L26 10 H19.5 Z" fill="#f5c84c"/>
-      </g>
-      <g opacity="0">
-        <animate attributeName="opacity" from="0" to="1" begin="2.7s" dur=".3s" fill="freeze"/>
-        <animate attributeName="opacity" from="1" to="0" begin="4.2s" dur=".3s" fill="freeze"/>
-        <g transform="translate(122 214)">
-          <animateTransform attributeName="transform" type="translate" values="122 214;110 214;122 214;110 214;122 214" begin="3s" dur="1.1s" fill="freeze"/>
-          <path d="M0 0 H-34" stroke="#f5c84c" stroke-width="7" stroke-linecap="round"/>
-          <path d="M-26 -11 L-40 0 L-26 11" fill="none" stroke="#f5c84c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>`;
+  // Setup steps 1–4 and E1 / E2: illustrations from the QIS pre-setup prototype (300 × 270, looping CSS animation)
+  const PRE_HALO = '<circle cx="150" cy="130" r="115" fill="#e6f1fd"/><circle cx="150" cy="130" r="82" fill="#d6e9fc"/>';
+  const PRE_MODEM = (x, led = () => 'fill="#555d69"') => `<rect x="${x}" y="50" width="70" height="170" rx="10" fill="#2b323d"/><text x="${x + 35}" y="76" fill="#fff" font-size="11" text-anchor="middle" letter-spacing="2">MODEM</text>` +
+    [0, 1, 2, 3].map(i => `<circle cx="${x + 35}" cy="${100 + i * 26}" r="4" ${led(i)}/>`).join('');
+  const PRE_ROUTER = (x, color) => `<rect x="${x}" y="80" width="100" height="130" rx="12" fill="#fff" stroke="#8b93a1" stroke-width="2"/><text x="${x + 50}" y="188" fill="#a8adb8" font-size="12" text-anchor="middle" font-weight="700">ASUS</text><rect x="${x + 36}" y="198" width="28" height="5" rx="2" fill="${color}"/>`;
+  const PRE_OUTLET = '<rect x="220" y="85" width="62" height="70" rx="12" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><path d="M243 108v14M259 108v14" stroke="#555" stroke-width="4"/><circle cx="251" cy="138" r="3" fill="#555"/>';
+  const PRE_PLUG = (cls, cord) => `<g class="${cls}"><path d="${cord}" fill="none" stroke="#6b7280" stroke-width="6"/><rect x="186" y="112" width="26" height="20" rx="4" fill="#2b323d"/><path d="M212 117h9M212 127h9" stroke="#6b7280" stroke-width="3"/></g>`;
+  const PRE = {
+    S1: PRE_HALO + PRE_MODEM(45) + PRE_OUTLET + PRE_PLUG('pre-pull', 'M95 215C130 270 150 140 188 122'),
+    S2: PRE_MODEM(45) + '<path d="M95 218C130 265 190 220 225 205" fill="none" stroke="#6b7280" stroke-width="5"/><rect x="225" y="196" width="24" height="18" rx="4" fill="#2b323d"/><text x="215" y="120" text-anchor="middle" font-size="14" fill="#666" font-weight="700">POWER OFF</text>',
+    S34: '<circle class="pre-calm" cx="105" cy="135" r="100" fill="#cfe5fc"/>' +
+      [1, 2, 3].map(n => `<circle class="pre-ring pre-r${n}" cx="105" cy="135" r="100" fill="none" stroke="#57a0f2" stroke-width="3"/>`).join('') +
+      PRE_MODEM(70) + PRE_OUTLET + PRE_PLUG('pre-plugin', 'M120 215C150 270 160 140 188 122'),
+    P2: PRE_HALO + PRE_MODEM(35) + PRE_ROUTER(180, '#c9cfdb') + '<path class="pre-flow" d="M105 190C140 250 160 250 205 210" fill="none" stroke="#006ce1" stroke-width="5"/><text x="95" y="246" font-size="12" fill="#006ce1" font-weight="700" text-anchor="middle">LAN</text><text x="222" y="236" font-size="12" fill="#006ce1" font-weight="700" text-anchor="middle">WAN</text>',
+    LIGHT: PRE_ROUTER(100, '#00aaff'),
+  };
+  const preArt = svg => `<svg viewBox="0 0 300 270" width="300" height="270" aria-hidden="true">${svg}</svg>`;
+  // E1: the plug pulls out on a loop, then after 3.5 s it switches to the unplugged "POWER OFF" picture
+  const PRE_E1 = preArt(`<g class="pre-stage1">${PRE.S1}</g><g class="pre-stage2">${PRE.S2}</g>`);
 
-  // 1_036 step pictures, same flat style as 1_033: ZenWiFi router on the left, modem on the right
+  // Setup Guide node page: ZenWiFi cubes, floor line and the push-in power plug
+  const UNPLUG_FLOOR = '<rect x="26" y="300" width="370" height="8" rx="4" fill="#ececef"/>';
   const PLUGIN_ROUTER = (ledOn) => `
       <rect x="40" y="124" width="172" height="156" rx="20" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
       <rect x="48" y="130" width="156" height="14" rx="7" fill="#f2f3f5"/>
@@ -553,21 +473,6 @@
       <rect x="120" y="248" width="14" height="12" rx="2" fill="#f5c84c"/>
       <rect x="140" y="248" width="14" height="12" rx="2" fill="#f5c84c"/>
       <rect x="166" y="247" width="16" height="14" rx="2" fill="#3aa0e0"/>`;
-  const PLUGIN_MODEM = (leds) => `
-      <rect x="352" y="98" width="16" height="202" rx="7" fill="#e6e8ec"/>
-      <rect x="290" y="88" width="66" height="212" rx="13" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      <rect x="304" y="106" width="16" height="13" rx="2.5" fill="#c9ced5"/>
-      <rect x="304" y="126" width="16" height="13" rx="2.5" fill="#f5c84c"/>
-      <rect x="304" y="146" width="16" height="13" rx="2.5" fill="#f5c84c"/>
-      <rect x="304" y="166" width="16" height="13" rx="2.5" fill="#f5c84c"/>
-      <rect x="304" y="186" width="16" height="13" rx="2.5" fill="#3aa0e0"/>
-      <circle cx="312" cy="270" r="7" fill="#fff" stroke="#b9bfc7" stroke-width="2"/>
-      ${[0, 1, 2, 3].map(i => `<circle cx="338" cy="${112 + i * 14}" r="3.5" fill="#d0d4da">${leds ? leds(i) : ''}</circle>`).join('')}`;
-  // Modem LAN (3rd yellow port) → router WAN (blue), under the floor line
-  const PLUGIN_CABLE = 'M304 172 H274 Q264 172 264 182 V286 Q264 296 254 296 H184 Q174 296 174 286 V266';
-  const PLUGIN_HEADS = `
-      <rect x="292" y="167" width="14" height="10" rx="2" fill="#1f86d6"/>
-      <rect x="169" y="264" width="10" height="12" rx="2" fill="#1f86d6"/>`;
   // Power plug pointing up at a power jack: starts 40 below, nudge arrow beside it, pushes in at 1.5 s
   const PLUGIN_POWER_PLUG = (x, y) => `
     <g transform="translate(${x} ${y + 40})">
@@ -586,74 +491,6 @@
         <path d="M-10 -22 L0 -34 L10 -22" fill="none" stroke="#f5c84c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </g>`;
-  // Little yellow flash at a jack the moment the plug goes in
-  const PLUGIN_SPARK = (x, y) => `
-    <g transform="translate(${x} ${y})" opacity="0" stroke="#f5c84c" stroke-width="3" stroke-linecap="round">
-      <animate attributeName="opacity" values="0;1;0" begin="2s" dur=".5s" fill="freeze"/>
-      <path d="M-12 -12 L-18 -18 M12 -12 L18 -18 M0 -15 V-23 M-15 0 H-23 M15 0 H23"/>
-    </g>`;
-  // Step 2: the cable draws itself from the modem's LAN port to the router's WAN port
-  const CABLE_ILLUST = `
-    <svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      ${UNPLUG_FLOOR}
-      ${PLUGIN_ROUTER()}
-      ${PLUGIN_MODEM()}
-      <path d="${PLUGIN_CABLE}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#1f86d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <animate attributeName="stroke-dashoffset" from="1" to="0" begin=".5s" dur="1.4s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-      </path>
-      <g opacity="0"><set attributeName="opacity" to="1" begin=".5s" fill="freeze"/><rect x="292" y="167" width="14" height="10" rx="2" fill="#1f86d6"/></g>
-      <g opacity="0"><set attributeName="opacity" to="1" begin="1.9s" fill="freeze"/><rect x="169" y="264" width="10" height="12" rx="2" fill="#1f86d6"/></g>
-    </svg>`;
-  const STEP_GLOW = '<defs><filter id="step-glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>';
-  const MODEM_SOLID = () => '<set attributeName="fill" to="#3ccf3a" begin="0s" fill="freeze"/>';
-  // Step 3: only the modem is plugged back in; its lights come on one by one, blink while it starts, then stay solid
-  const MODEM_POWER_ILLUST = `
-    <svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      ${STEP_GLOW}
-      ${UNPLUG_FLOOR}
-      ${PLUGIN_ROUTER()}
-      ${PLUGIN_MODEM()}
-      <path d="${PLUGIN_CABLE}" fill="none" stroke="#1f86d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      ${PLUGIN_HEADS}
-      ${PLUGIN_POWER_PLUG(312, 275)}
-      ${PLUGIN_SPARK(312, 270)}
-      ${[0, 1, 2, 3].map(i => {
-        const at = 2.1 + i * 0.25, y = 112 + i * 14, dur = `${0.7 + i * 0.15}s`;
-        return `
-      <circle cx="338" cy="${y}" r="10" fill="#5ee250" opacity="0" filter="url(#step-glow)">
-        <animate attributeName="opacity" values="0;.8;.2;.8" dur="${dur}" begin="${at}s" end="4.4s" repeatCount="indefinite"/>
-        <set attributeName="opacity" to=".55" begin="4.4s" fill="freeze"/>
-      </circle>
-      <circle cx="338" cy="${y}" r="4.5" fill="#d0d4da">
-        <set attributeName="fill" to="#3ccf3a" begin="${at}s" fill="freeze"/>
-        <animate attributeName="opacity" values="1;.35;1" dur="${dur}" begin="${at}s" end="4.4s" repeatCount="indefinite"/>
-      </circle>`;
-      }).join('')}
-    </svg>`;
-  // Step 4: modem already on; the router is plugged in, breathes green while starting up, then turns solid blue
-  const ROUTER_POWER_ILLUST = `
-    <svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      ${STEP_GLOW}
-      ${UNPLUG_FLOOR}
-      ${PLUGIN_ROUTER()}
-      ${PLUGIN_MODEM(MODEM_SOLID)}
-      <path d="${PLUGIN_CABLE}" fill="none" stroke="#1f86d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      ${PLUGIN_HEADS}
-      <path d="M312 297 V340" stroke="#aab1ba" stroke-width="4" stroke-linecap="round"/>
-      <rect x="301" y="275" width="22" height="24" rx="6" fill="#d3d7dd"/>
-      ${PLUGIN_POWER_PLUG(106, 259)}
-      ${PLUGIN_SPARK(106, 254)}
-      <ellipse cx="126" cy="202" rx="26" ry="9" fill="#5ee250" opacity="0" filter="url(#step-glow)">
-        <animate attributeName="opacity" values=".9;.15;.9" dur="1.2s" begin="2.1s" end="4.5s" repeatCount="indefinite"/>
-        <set attributeName="fill" to="#3aa0e0" begin="4.5s" fill="freeze"/>
-        <set attributeName="opacity" to=".75" begin="4.5s" fill="freeze"/>
-      </ellipse>
-      <rect x="110" y="199" width="32" height="6" rx="3" fill="#d0d4da">
-        <set attributeName="fill" to="#5ee250" begin="2.1s" fill="freeze"/>
-        <animate attributeName="opacity" values="1;.25;1" dur="1.2s" begin="2.1s" end="4.5s" repeatCount="indefinite"/>
-        <set attributeName="fill" to="#3aa0e0" begin="4.5s" fill="freeze"/>
-      </rect>
-    </svg>`;
 
   // Setup Guide node page: router (left, solid blue) and a node, both ZenWiFi cubes scaled from PLUGIN_ROUTER
   const NODE_CUBE = (x, led = '', extra = '') => `
@@ -725,25 +562,25 @@
   // Setup steps (from 1_030) and Setup Guide 1_052–1_055: one step per page, "n of 4" on top
   const SETUP_STEPS = [
     {
-      art: UNPLUG_ILLUST,
+      art: preArt(PRE.S1),
       title: 'Unplug your cable or DSL modem.',
       desc: 'Disconnect your old router and all other devices from the modem. Then unplug its power cable.<br><br>Backup battery inside? Remove it too.',
       label: 'Modem is unplugged',
     },
     {
-      art: CABLE_ILLUST,
+      art: preArt(PRE.P2),
       title: 'Connect your router to the modem.',
       desc: 'Use a network cable from your router’s WAN port to the modem’s LAN port.',
       label: 'Cable connected',
     },
     {
-      art: MODEM_POWER_ILLUST,
+      art: preArt(PRE.S34),
       title: 'Plug the modem back in.',
       desc: 'Reconnect the power cable and wait until the modem is ready.',
       label: 'Modem is ready',
     },
     {
-      art: ROUTER_POWER_ILLUST,
+      art: preArt(PRE.LIGHT),
       title: 'Power on your router and check the LED light.',
       lights: true,
       label: 'The light is solid blue',
@@ -1080,16 +917,14 @@
       render: () => waitPage({
         step: 'Step 1 of 2',
         title: 'No Internet from modem',
-        label: 'WAIT 3 MINUTES',
+        art: PRE_E1,
         totalSec: 180,
-        hint: 'Unplug the modem’s power cable.',
-        mode: 'off',
         desc: 'Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes.',
         note: 'This takes about 7 minutes in total.',
         next: 'modem-wait-start',
         button: 'Off for 3 minutes',
       }),
-      mount: el => startCountdown(el, 180),
+      mount: el => { const stop = startCountdown(el, 180), art = mountStepArt(el); return () => { stop(); art(); }; },
     },
     {
       id: 'modem-wait-start',
@@ -1101,15 +936,13 @@
       render: () => waitPage({
         step: 'Step 2 of 2',
         title: 'Plug your modem back in.',
-        label: 'WAIT 3½ MINUTES',
+        art: preArt(PRE.S34),
         totalSec: 210,
-        hint: 'Blinking lights? Keep waiting.',
-        mode: 'starting',
         desc: 'Your modem is now reconnecting. Please wait 3 minutes 30 seconds.',
         next: 'setup-ssid',
         button: 'Waited 3½ minutes',
       }),
-      mount: el => startCountdown(el, 210),
+      mount: el => { const stop = startCountdown(el, 210), art = mountStepArt(el); return () => { stop(); art(); }; },
     },
     {
       id: 'qr-intro',
