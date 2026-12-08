@@ -392,6 +392,10 @@
       </div>
     </div>`;
 
+  // 1_350 發送 normally lands on 1_360; reported from an error page (1_071 / 1_072) it goes back to that page.
+  // Set when that page shows, cleared on the other entries (1_010, 1_340)
+  let FEEDBACK_RETURN = null;
+
   // 1_125 Auto Detect → No: the "can't detect WAN" alert pops up over 1_125 (opening 1_125 first
   // when picked again from the demo bar on another page)
   let WAN_ALERT_PENDING = false;
@@ -755,7 +759,7 @@
     {
       id: 'opening',
       code: '1_010',
-      mount: () => { IP_MISMATCH = 0; },
+      mount: () => { IP_MISMATCH = 0; FEEDBACK_RETURN = null; },
       name: '啟動頁',
       description: '啟動頁：打開 App 的第一個畫面，選擇「設定新網路」或「管理已連接的路由器」',
       figmaNode: '711:109',
@@ -1229,6 +1233,7 @@
       name: 'IP 錯誤 Page A（第 1 次）',
       description: '手機 IP mismatch 第 1 次（QR 入口整頁）：請手機 Wi‑Fi 關掉再開、重新連上路由器；Try Again 回 1_060 重新掃描',
       theme: 'light',
+      mount: () => { FEEDBACK_RETURN = 'ip-error-1'; },
       render: () => ipErrorPage('<p class="guide-desc ip-error-desc">Turn your phone’s Wi‑Fi off, then turn it back on and reconnect to your router.</p>'),
     },
     {
@@ -1238,6 +1243,7 @@
       name: 'IP 錯誤 Page B（第 2 次）',
       description: '手機 IP mismatch 第 2 次（QR 入口整頁）：① 重插網路線（上層裝置 LAN → 本機 WAN）② 手機 Wi‑Fi 關掉再開；Try Again 回 1_060 重新掃描',
       theme: 'light',
+      mount: () => { FEEDBACK_RETURN = 'ip-error-2'; },
       render: () => ipErrorPage(`
         <ol class="unplug-steps ip-error-steps">
           <li class="on">Re-plug the cable from your upstream device’s LAN port to this router’s WAN port.</li>
@@ -1876,6 +1882,7 @@
       id: 'no-internet',
       back: 'summary',
       code: '1_340',
+      mount: () => { FEEDBACK_RETURN = null; },
       name: '尚未連上網際網路',
       description: '尚未連上網際網路：裝置設定已完成但環境還沒連上網，可以回報問題，或按完成設定進首頁',
       figmaNode: '0:150',
@@ -2000,10 +2007,17 @@
           email.focus();
         });
         const onSend = e => {
-          if (!e.target.closest('.fb-send') || valid()) return;
+          if (!e.target.closest('.fb-send')) return;
+          if (valid() && !FEEDBACK_RETURN) return;
           e.stopPropagation();
-          showError(true);
-          email.focus();
+          if (!valid()) {
+            showError(true);
+            email.focus();
+            return;
+          }
+          // Back to the error page it was reported from; replace so its Back still goes to 1_060
+          location.replace(`#${FEEDBACK_RETURN}`);
+          FEEDBACK_RETURN = null;
         };
         el.addEventListener('click', onSend, true);
         return () => { clearTimeout(loading); el.removeEventListener('click', onSend, true); };
