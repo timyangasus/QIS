@@ -268,7 +268,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
   3. 路由器圖示：After a successful connection to the SSID, return to ASUS Router App.
 - 流程：App 在背景持續搜尋路由器；使用者到 iOS 設定連上 SSID 後回 App，搜尋到就做和 1_070 一樣的檢查。**原型**：進頁約 4 秒跳出 DEMO 判斷 `ip`（和 1_070 共用）：
   - 正常 → `guide-1` 1_080（取代的方式換頁）。
-  - 手機 IP mismatch → **停在本頁，跳出彈窗**（沿用 1_125 的 iOS 彈窗樣式）：標題 **Something went wrong**；第 1 次是 Page A 文字，第 2 次起是 Page B 的兩點條列（文字同 5.7a）；灰色按鈕 **Got it** → 關閉彈窗、留在本頁讓使用者重新連 Wi‑Fi，搜尋繼續（原型約 4 秒後再問一次）。
+  - 手機 IP mismatch → **停在本頁，跳出彈窗**（沿用 1_125 的 iOS 彈窗樣式）：標題 **Something went wrong**；第 1 次是 Page A 文字，第 2 次起是 Page B 的兩點條列（文字同 5.7a）；灰色按鈕 **Got it** → 關閉彈窗、留在本頁讓使用者重新連 Wi‑Fi，搜尋繼續（原型約 4 秒後再問一次）。彈窗出現時搜尋暫停，**背後的轉圈隱藏**（保留位置，版面不跳動），按 Got it 後才重新出現。
 - 手動入口本身就是「留在原頁重連」，所以**沒有 QR 入口第 3 次起回 1_050 的規則**，彈窗會一直出現到成功為止。
 - 彈窗沒有 Report an Issue（原彈窗也沒有）；來源文件說連結在手動連線頁底下，但截圖裡沒有看到；**決定先不加**（本頁和彈窗都沒有 Report an Issue）。
 

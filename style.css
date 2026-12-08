@@ -3122,6 +3122,7 @@ button {
 
 .manual-title { font-size: 21px; color: var(--brand); }
 .manual-spinner { margin: 10px auto 18px; }
+.manual-paused .manual-spinner { visibility: hidden; } /* IP mismatch popup up: not searching */
 
 .manual-step {
   display: flex;

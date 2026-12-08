@@ -218,6 +218,7 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - 新增 1_065 `manual-wifi`：照截圖排版（Be ready to search... 轉圈、三步驟與圖示、預設 SSID 清單、iOS Wi‑Fi 設定示意圖）。
   - 共用 1_070 的 DEMO 判斷：正常 → 1_080；IP mismatch → 在本頁跳出彈窗 A / B（第 1 次 / 第 2 次起），Got it 關閉後繼續搜尋。
   - 落入次數和 QR 入口合併計算（計數範圍仍待 RD 確認）。
+  - 彈窗出現時隱藏背後的搜尋轉圈，按 Got it 後恢復（使用者回饋追加）。
   - SPEC.md 新增 5.6a，5.5、5.6、5.7a、6.2 決策表與頁碼表同步更新。
 - **UE Flow 與互動原型成果**：1_050 / 1_060 → 手動 WiFi 連線 1_065 →（搜尋）→ 正常 1_080；IP mismatch → 彈窗 → Got it → 留在 1_065 重連。
 - **AI 協助的工作內容**：分析截圖並重畫頁面與圖示；評估手動連線能否解決 IP mismatch；修改程式與樣式；在瀏覽器預覽以腳本驗證彈窗 A / B 切換、Got it、成功去向及與 QR 入口的合併計數；更新 SPEC 與本紀錄，commit 並 push。

@@ -1416,10 +1416,15 @@
         manualIpAlert = page => {
           el.querySelector('.manual-ip-text').innerHTML = IP_ERROR_TEXT[page];
           alert.classList.add('show');
+          el.classList.add('manual-paused'); // search stops while the popup is up: no spinner behind it
         };
-        el.querySelector('.wan-alert-ok').addEventListener('click', () => { alert.classList.remove('show'); search(); });
+        el.querySelector('.wan-alert-ok').addEventListener('click', () => {
+          alert.classList.remove('show');
+          el.classList.remove('manual-paused');
+          search();
+        });
         search();
-        return () => { clearTimeout(timer); manualIpAlert = null; };
+        return () => { clearTimeout(timer); manualIpAlert = null; el.classList.remove('manual-paused'); };
       },
     },
     {
