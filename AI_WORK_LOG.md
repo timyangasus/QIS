@@ -257,7 +257,7 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
 
 ---
 
-## 2026-12-08｜1_033 移除備用電池提示、E1／E2 文案調整
+## 2026-12-08｜1_033 移除備用電池提示、E1／E2 文案調整、1_033 改版
 
 - **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
 - **需求與工作目的**：使用者要求移除 Step 1（1_033）說明中的「Backup battery inside? Remove it too.」；之後再要求 E2（1_037）按鈕「Waited 3½ minutes」改為「Waited 3.5 minutes」；再要求移除 1_034 的「This takes about 7 minutes in total.」，並把「Your modem needs a longer break…」整句搬到 1_037、時間改 3.5 分鐘；再要求 1_037 按鈕改為「Modem is ready」，說明中的 unplugged 改為插回；最後參考歷史版本為 1_034 補上說明（使用者選 A 版），之後依使用者指示改寫為「拔電源 → 拔數據機網路線 → 等 3 分鐘」，1_037 對應改為「接回網路線 → 插回電源 → 等 3.5 分鐘」。
@@ -271,13 +271,14 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - 從 git 歷史與 pre-setup prototype 整理 1_034 過去文案，提出 3 個版本；依使用者選擇，1_034 說明定為「Unplug your modem and keep it off for 3 minutes. It needs time without power to forget the old router.」，SPEC 同步。
   - 使用者指正 1_034 應說明先拔電源、再拔數據機上的網路線，然後等 3 分鐘；說明改為「Unplug your modem’s power cable, then remove the Ethernet cable from the modem. Wait 3 minutes.」，頁面描述與 SPEC 同步。
   - 1_037 說明對應改為「Your modem needs a longer break to recognize your new router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes.」，頁面描述與 SPEC 同步。插圖未改（1_034 仍只畫拔電源）。
+  - 1_033（與 1_052 共用）：標題改為「Unplug your modem’s power.」，說明改為「Unplug the power cable from your cable or DSL modem. Then disconnect your old router and any other devices from the modem.」；拔插頭動畫不再顯示 3:00 計時圈。E1 1_034 改用新增的 `unplugTimer`，保留計時圈。SPEC 5.3a、E1 表格、1_052 同步更新。依使用者指示先不 push。
 - **UE Flow 與互動原型成果**：流程不變，1_033 只剩拔除舊路由器、其他裝置與數據機電源的說明。
 - **AI 協助的工作內容**：找出文字所在位置並修改；在瀏覽器預覽確認頁面已不顯示該句；更新 SPEC 與本紀錄，commit 並 push。
 - **實際工作時間**：未紀錄
 - **傳統作業預估工時**：約 1.25 小時（估算依據：多次文案修改與預覽確認 0.75h、歷史版本整理與提案 0.25h、規格文件更新 0.25h；以一位 UX 設計師的一般作業流程估算）
 - **相關連結**：
   - Issue：無
-  - Commit：[1409a59](https://github.com/timyangasus/QIS/commit/1409a59)、[595ff20](https://github.com/timyangasus/QIS/commit/595ff20)、[fb71fb6](https://github.com/timyangasus/QIS/commit/fb71fb6)、[d9fdc19](https://github.com/timyangasus/QIS/commit/d9fdc19)、[b06ced1](https://github.com/timyangasus/QIS/commit/b06ced1)、[fb19377](https://github.com/timyangasus/QIS/commit/fb19377)、[b1bd215](https://github.com/timyangasus/QIS/commit/b1bd215)、[5c116f7](https://github.com/timyangasus/QIS/commit/5c116f7)
+  - Commit：[1409a59](https://github.com/timyangasus/QIS/commit/1409a59)、[595ff20](https://github.com/timyangasus/QIS/commit/595ff20)、[fb71fb6](https://github.com/timyangasus/QIS/commit/fb71fb6)、[d9fdc19](https://github.com/timyangasus/QIS/commit/d9fdc19)、[b06ced1](https://github.com/timyangasus/QIS/commit/b06ced1)、[fb19377](https://github.com/timyangasus/QIS/commit/fb19377)、[b1bd215](https://github.com/timyangasus/QIS/commit/b1bd215)、[5c116f7](https://github.com/timyangasus/QIS/commit/5c116f7)、[79073f7](https://github.com/timyangasus/QIS/commit/79073f7)（尚未 push）
   - Figma：無
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
