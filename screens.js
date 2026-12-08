@@ -396,31 +396,8 @@
     location.hash = 'wan-type';
   }
 
-  // Wait page countdown. Demo: the first 10 s tick in real time, then the rest runs down in 3 s
-  // so the timer turning green can be shown without waiting minutes
-  const REAL_SEC = 10;
-  const FAST_MS = 3000;
-  function startCountdown(el, totalSec) {
-    const timeEl = el.querySelector('.wait-time');
-    const fill = el.querySelector('.wait-progress .progress-fill');
-    const fmt = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
-    const t0 = performance.now();
-    let raf;
-    const tick = now => {
-      const ms = now - t0;
-      const elapsed = ms < REAL_SEC * 1000 ? ms / 1000 : REAL_SEC + (totalSec - REAL_SEC) * (ms - REAL_SEC * 1000) / FAST_MS;
-      const p = Math.min(1, elapsed / totalSec);
-      timeEl.textContent = fmt(Math.ceil(totalSec * (1 - p)));
-      fill.style.width = `${Math.max(3, p * 100)}%`;
-      if (p < 1) raf = requestAnimationFrame(tick);
-      else el.querySelector('.wait-timer').classList.add('is-done');
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }
-
-  // The timer is only a guide: the user says when the time is up, so the button is never greyed out
-  function waitPage({ step, art, title, totalSec, desc, note, next, button }) {
+  // No countdown: the user says when the time is up, so the button can be tapped any time
+  function waitPage({ step, art, title, desc, note, next, button }) {
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -431,10 +408,6 @@
       <div class="guide-body">
         <p class="step-count">${step}</p>
         <div class="guide-illust step-illust">${art}</div>
-        <div class="wait-timer">
-          <span class="wait-time">${Math.floor(totalSec / 60)}:${String(totalSec % 60).padStart(2, '0')}</span>
-          <div class="progress wait-progress"><div class="progress-fill"></div></div>
-        </div>
         <h2 class="guide-title">${title}</h2>
         <p class="guide-desc">${desc}</p>
         ${note ? `<p class="wait-note">${note}</p>` : ''}
@@ -912,37 +885,35 @@
       back: 'welcome',
       code: '1_034',
       name: 'E1 拔電等 3 分鐘',
-      description: '未偵測到 WAN（Step 1 of 2）：拔掉數據機電源等 3 分鐘，倒數只供參考；按 Off for 3 minutes 隨時可按，到 1_037',
+      description: '未偵測到 WAN（Step 1 of 2）：拔掉數據機電源等 3 分鐘，不倒數；按 Off for 3 minutes 隨時可按，到 1_037',
       theme: 'light',
       render: () => waitPage({
         step: 'Step 1 of 2',
         title: 'No Internet from modem',
         art: PRE_E1,
-        totalSec: 180,
         desc: 'Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes.',
         note: 'This takes about 7 minutes in total.',
         next: 'modem-wait-start',
         button: 'Off for 3 minutes',
       }),
-      mount: el => { const stop = startCountdown(el, 180), art = mountStepArt(el); return () => { stop(); art(); }; },
+      mount: mountStepArt,
     },
     {
       id: 'modem-wait-start',
       back: 'modem-wait-off',
       code: '1_037',
       name: 'E2 插回等 3 分半',
-      description: '未偵測到 WAN（Step 2 of 2）：插回數據機電源等 3½ 分鐘，倒數只供參考；按 Waited 3½ minutes 隨時可按，到 1_140',
+      description: '未偵測到 WAN（Step 2 of 2）：插回數據機電源等 3½ 分鐘，不倒數；按 Waited 3½ minutes 隨時可按，到 1_140',
       theme: 'light',
       render: () => waitPage({
         step: 'Step 2 of 2',
         title: 'Plug your modem back in.',
         art: preArt(PRE.S34),
-        totalSec: 210,
         desc: 'Your modem is now reconnecting. Please wait 3 minutes 30 seconds.',
         next: 'setup-ssid',
         button: 'Waited 3½ minutes',
       }),
-      mount: el => { const stop = startCountdown(el, 210), art = mountStepArt(el); return () => { stop(); art(); }; },
+      mount: mountStepArt,
     },
     {
       id: 'qr-intro',

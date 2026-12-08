@@ -1418,41 +1418,7 @@ button {
 
 .unplug-steps li.on::before { background: var(--brand); }
 
-/* ── 1_034 E1 / 1_037 E2 未偵測到 WAN：參考用倒數（DEMO 加速），不擋按鈕 ── */
-.wait-timer {
-  width: 240px;
-  margin: 4px 0 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.wait-time {
-  font-size: 20px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--brand);
-}
-
-.progress.wait-progress {
-  flex: 1;
-  height: 6px;
-  border-radius: 3px;
-  background: #dde6f2;
-}
-
-/* Width is driven by the countdown script, not the shared fill animation */
-.wait-progress .progress-fill {
-  animation: none;
-  width: 3%;
-  border-radius: 3px;
-  background: var(--brand);
-}
-
-/* Timer finished: turns green */
-.wait-timer.is-done .wait-time { color: #1f9d55; }
-.wait-timer.is-done .wait-progress .progress-fill { background: #2fb866; }
-
+/* ── 1_034 E1 / 1_037 E2 未偵測到 WAN：小字補充說明 ── */
 .wait-note {
   width: 327px;
   margin-top: 8px;
