@@ -358,10 +358,6 @@
   const FB_CLEAR = '<span class="fb-clear" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="8.5"/><path d="M7 7l6 6M13 7l-6 6" stroke-linecap="round"/></svg></span>';
 
 
-  // The modem power-cycle pages are shared by two flows: right after 1_030 (setup), and when
-  // 1_120 finds no WAN (wan), where each step is followed by a timed wait before continuing.
-  let MODEM_FLOW = 'setup';
-
   // 1_125 Auto Detect → No: the "can't detect WAN" alert pops up over 1_125 (opening 1_125 first
   // when picked again from the demo bar on another page)
   let WAN_ALERT_PENDING = false;
@@ -398,19 +394,6 @@
     if (alert) return alert.classList.add('show');
     WAN_ALERT_PENDING = true;
     location.hash = 'wan-type';
-  }
-
-  // WAN flow only (1_120 → 2): the user may have already restarted the modem back at 1_030,
-  // so each step says why it is needed again
-  const MODEM_WHY = {
-    unplug: 'Your router couldn’t get an Internet connection (IP address) from the modem. Many cable modems, common in the US, stay locked to the first device they were connected to. Restarting the modem clears that so it can work with your new ASUS router.',
-    waitOff: 'The modem needs a few minutes without power to fully reset and forget the device it was locked to. Plugging it in too soon may keep the old connection.',
-    plug: 'Powering the modem back on lets it reconnect to your Internet provider and get ready to pair with your new router.',
-    waitStart: 'Starting up and reconnecting to your Internet provider takes a few minutes. Once it finishes, your router can get an Internet address from it.',
-  };
-
-  function modemWhy(key) {
-    return MODEM_FLOW === 'wan' ? `<p class="modem-why">${MODEM_WHY[key]}</p>` : '';
   }
 
   // Small modem for the wait pages: 'off' = unplugged, all lights off; 'starting' = lights blinking
@@ -471,7 +454,7 @@
   }
 
   // The timer is only a guide: the user says when the time is up, so the button is never greyed out
-  function waitPage({ title, label, totalSec, hint, mode, next, why, button = 'Continue' }) {
+  function waitPage({ step, title, label, totalSec, hint, mode, desc, note, next, button }) {
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -480,6 +463,7 @@
       </header>
 
       <div class="guide-body">
+        <p class="step-count">${step}</p>
         <div class="guide-illust wait-illust">
           <div class="wait-card">
             <p class="wait-label">${label}</p>
@@ -490,14 +474,14 @@
           </div>
         </div>
         <h2 class="guide-title">${title}</h2>
-        <p class="modem-why">${MODEM_WHY[why]}</p>
+        <p class="guide-desc">${desc}</p>
+        ${note ? `<p class="wait-note">${note}</p>` : ''}
         <button class="btn-brand wait-continue" data-go="${next}" data-label="${button}">${button}</button>
       </div>`;
   }
 
-  // 1_033 / 1_036 modem power-cycle illustration, drawn in the Setup Guide style
-  // 1_033 flat illustrations in the 1_080–1_110 guide style (no background circle); one per step in the list
-  // Each slide is its own <svg> with SMIL timed from 0; showing a slide swaps in a fresh copy so it replays from the start
+  // Setup steps 1–4: flat illustrations in the 1_080–1_110 guide style (no background circle)
+  // Each is its own <svg> with SMIL timed from 0; tapping it swaps in a fresh copy so it replays from the start
   const UNPLUG_OUTLET = (x, y) => `
     <g transform="translate(${x} ${y})">
       <rect x="0" y="0" width="46" height="66" rx="9" fill="#f4f5f7" stroke="#d5d9de" stroke-width="2"/>
@@ -505,40 +489,12 @@
       <rect x="29" y="20" width="5" height="12" rx="2" fill="#b9bfc7"/>
       <circle cx="23" cy="46" r="4" fill="#b9bfc7"/>
     </g>`;
-  const UNPLUG_OFF_BADGE = (x, y, at) => `
-    <g transform="translate(${x} ${y})" opacity="0">
-      <animate attributeName="opacity" from="0" to="1" begin="${at}s" dur=".3s" fill="freeze"/>
-      <circle r="19" fill="#fff" stroke="#e8eaee" stroke-width="2"/>
-      <path d="M-6.5 -5.5 A9 9 0 1 0 6.5 -5.5" fill="none" stroke="#9aa2ac" stroke-width="3" stroke-linecap="round"/>
-      <path d="M0 -11 V-1" stroke="#9aa2ac" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-12 -12 L12 12" stroke="#e5413b" stroke-width="3.5" stroke-linecap="round"/>
-    </g>`;
-  // Green LED that blinks until the power is pulled at `off` s, then stays grey
-  const UNPLUG_LED = (cx, cy, r, off, i) => `
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#5ee250">
-      <animate attributeName="opacity" values="1;.25;1" dur="${0.6 + i * 0.15}s" begin="0s" end="${off}s" repeatCount="indefinite"/>
-      <set attributeName="fill" to="#d0d4da" begin="${off}s" fill="freeze"/>
-    </circle>`;
-  // Plug pointing down into the power strip; lifts out at `at` s, its cord bending with it
-  const UNPLUG_STRIP_PLUG = (x, cord, at) => {
-    const d = top => cord(top);
-    return `
-      <path d="${d(298)}" fill="none" stroke="#aab1ba" stroke-width="3.5" stroke-linecap="round">
-        <animate attributeName="d" from="${d(298)}" to="${d(264)}" begin="${at}s" dur=".5s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-      </path>
-      <g transform="translate(${x} 298)">
-        <animateTransform attributeName="transform" type="translate" from="${x} 298" to="${x} 264" begin="${at}s" dur=".5s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-        <rect x="-11" y="0" width="22" height="20" rx="5" fill="#d3d7dd"/>
-        <rect x="-7" y="20" width="4" height="9" rx="1.5" fill="#a9b0b9"/>
-        <rect x="3" y="20" width="4" height="9" rx="1.5" fill="#a9b0b9"/>
-      </g>`;
-  };
   const UNPLUG_FLOOR = '<rect x="26" y="300" width="370" height="8" rx="4" fill="#ececef"/>';
   // 1_033 step 1: plug starts in the wall; the arrow fades in and nudges left twice, then the plug pulls out.
   // Then the same for the backup battery (⚡, not charge bars): arrow nudges, battery slides out of its bay and fades
   const PLUG_IN = 316, PLUG_OUT = 286;
   const plugCord = x => `M205 276 C 236 276 238 296 262 296 C 290 296 ${x - 14} 238 ${x} 238`;
-  const UNPLUG_ILLUST = [
+  const UNPLUG_ILLUST =
     `<svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
       ${UNPLUG_FLOOR}
       <rect x="208" y="98" width="20" height="200" rx="8" fill="#e6e8ec"/>
@@ -585,38 +541,9 @@
           <path d="M-26 -11 L-40 0 L-26 11" fill="none" stroke="#f5c84c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
       </g>
-    </svg>`,
-    // 1_033 step 2: old router and extender on the modem; lights blink, plugs lift out of the strip, lights go out
-    `<svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      ${UNPLUG_FLOOR}
-      <path d="M176 268 C 160 268 162 262 146 262" fill="none" stroke="#3aa0e0" stroke-width="4" stroke-linecap="round"/>
-      <path d="M236 268 C 262 268 264 262 290 262" fill="none" stroke="#3aa0e0" stroke-width="4" stroke-linecap="round"/>
-      <rect x="226" y="158" width="14" height="140" rx="6" fill="#e6e8ec"/>
-      <rect x="176" y="150" width="56" height="150" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      <rect x="188" y="170" width="14" height="12" rx="2.5" fill="#f5c84c"/>
-      <rect x="188" y="188" width="14" height="12" rx="2.5" fill="#f5c84c"/>
-      <rect x="188" y="206" width="14" height="12" rx="2.5" fill="#3aa0e0"/>
-      <rect x="58" y="164" width="7" height="70" rx="3.5" fill="#d3d7dd"/>
-      <rect x="122" y="164" width="7" height="70" rx="3.5" fill="#d3d7dd"/>
-      <rect x="40" y="230" width="106" height="62" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      ${UNPLUG_LED(62, 270, 4, 1.7, 0)}${UNPLUG_LED(77, 270, 4, 1.7, 1)}${UNPLUG_LED(92, 270, 4, 1.7, 2)}
-      <rect x="290" y="210" width="84" height="82" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      <path d="M314 244 a24 24 0 0 1 36 0 M320 252 a15 15 0 0 1 24 0" fill="none" stroke="#c9ced5" stroke-width="3.5" stroke-linecap="round"/>
-      ${UNPLUG_LED(332, 274, 4, 1.7, 1)}
-      ${UNPLUG_STRIP_PLUG(150, top => `M64 292 C 60 326 150 ${top - 40} 150 ${top}`, 1)}
-      ${UNPLUG_STRIP_PLUG(270, top => `M350 292 C 354 326 270 ${top - 40} 270 ${top}`, 1)}
-      <rect x="120" y="318" width="182" height="20" rx="7" fill="#f4f5f7" stroke="#d5d9de" stroke-width="2"/>
-      <circle cx="290" cy="328" r="3.5" fill="#e5413b"/>
-      ${UNPLUG_OFF_BADGE(146, 222, 2.1)}
-      ${UNPLUG_OFF_BADGE(374, 206, 2.1)}
-    </svg>`,
-  ];
+    </svg>`;
 
   // 1_036 step pictures, same flat style as 1_033: ZenWiFi router on the left, modem on the right
-  // How long each slide stays before the list moves on: its animation's length plus a short beat
-  const UNPLUG_HOLDS = [6000, 3000];
-  const PLUGIN_HOLDS = [2400, 2600, 3800];
-
   const PLUGIN_ROUTER = (ledOn) => `
       <rect x="40" y="124" width="172" height="156" rx="20" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
       <rect x="48" y="130" width="156" height="14" rx="7" fill="#f2f3f5"/>
@@ -641,18 +568,6 @@
   const PLUGIN_HEADS = `
       <rect x="292" y="167" width="14" height="10" rx="2" fill="#1f86d6"/>
       <rect x="169" y="264" width="10" height="12" rx="2" fill="#1f86d6"/>`;
-  // Dark-blue round badge that pops in at `at` s (like the old app's callouts)
-  const PLUGIN_BADGE = (x, y, at, icon) => `
-    <g transform="translate(${x} ${y})">
-      <g transform="scale(0)">
-        <animateTransform attributeName="transform" type="scale" values="0;1.15;1" keyTimes="0;.7;1" begin="${at}s" dur=".45s" fill="freeze"/>
-        <circle r="30" fill="#0b4fb3"/>
-        ${icon}
-      </g>
-    </g>`;
-  const PLUGIN_PORT_ICON = `
-        <rect x="-15" y="-15" width="30" height="30" rx="3" fill="#06306e"/>
-        <path d="M-10 -10 H10 V4 H5 V9 H-5 V4 H-10 Z" fill="#3aa0e0"/>`;
   // Power plug pointing up at a power jack: starts 40 below, nudge arrow beside it, pushes in at 1.5 s
   const PLUGIN_POWER_PLUG = (x, y) => `
     <g transform="translate(${x} ${y + 40})">
@@ -677,20 +592,9 @@
       <animate attributeName="opacity" values="0;1;0" begin="2s" dur=".5s" fill="freeze"/>
       <path d="M-12 -12 L-18 -18 M12 -12 L18 -18 M0 -15 V-23 M-15 0 H-23 M15 0 H23"/>
     </g>`;
-  const PLUGIN_ILLUST = [
-    // 1. Find the router's blue WAN port: a callout pops over it, then a ring keeps pulsing
-    `<svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      ${UNPLUG_FLOOR}
-      ${PLUGIN_ROUTER()}
-      ${PLUGIN_MODEM()}
-      <circle cx="174" cy="254" r="32" fill="none" stroke="#3aa0e0" stroke-width="3" opacity="0">
-        <animate attributeName="r" values="32;48" begin="1s" dur="1.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values=".8;0" begin="1s" dur="1.2s" repeatCount="indefinite"/>
-      </circle>
-      ${PLUGIN_BADGE(174, 254, 0.4, PLUGIN_PORT_ICON)}
-    </svg>`,
-    // 2. Cable draws itself from the modem's LAN port to the router's WAN port
-    `<svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
+  // Step 2: the cable draws itself from the modem's LAN port to the router's WAN port
+  const CABLE_ILLUST = `
+    <svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
       ${UNPLUG_FLOOR}
       ${PLUGIN_ROUTER()}
       ${PLUGIN_MODEM()}
@@ -699,129 +603,59 @@
       </path>
       <g opacity="0"><set attributeName="opacity" to="1" begin=".5s" fill="freeze"/><rect x="292" y="167" width="14" height="10" rx="2" fill="#1f86d6"/></g>
       <g opacity="0"><set attributeName="opacity" to="1" begin="1.9s" fill="freeze"/><rect x="169" y="264" width="10" height="12" rx="2" fill="#1f86d6"/></g>
-    </svg>`,
-    // 3. Power on both: arrows nudge up twice, plugs push into both power jacks with a spark,
-    // then the router LED and the modem lights come on one by one with a glow and keep blinking
-    `<svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      <defs><filter id="plugin-glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    </svg>`;
+  const STEP_GLOW = '<defs><filter id="step-glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>';
+  const MODEM_SOLID = () => '<set attributeName="fill" to="#3ccf3a" begin="0s" fill="freeze"/>';
+  // Step 3: only the modem is plugged back in; its lights come on one by one, blink while it starts, then stay solid
+  const MODEM_POWER_ILLUST = `
+    <svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
+      ${STEP_GLOW}
       ${UNPLUG_FLOOR}
       ${PLUGIN_ROUTER()}
       ${PLUGIN_MODEM()}
       <path d="${PLUGIN_CABLE}" fill="none" stroke="#1f86d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       ${PLUGIN_HEADS}
-      ${PLUGIN_POWER_PLUG(106, 259)}
       ${PLUGIN_POWER_PLUG(312, 275)}
-      ${PLUGIN_SPARK(106, 254)}${PLUGIN_SPARK(312, 270)}
-      <ellipse cx="126" cy="202" rx="26" ry="9" fill="#3aa0e0" opacity="0" filter="url(#plugin-glow)">
-        <animate attributeName="opacity" values="0;.95;.15;.95" dur="1s" begin="2.1s" repeatCount="indefinite"/>
-      </ellipse>
-      <rect x="110" y="199" width="32" height="6" rx="3" fill="#d0d4da">
-        <set attributeName="fill" to="#3aa0e0" begin="2.1s" fill="freeze"/>
-        <animate attributeName="opacity" values="1;.35;1" dur="1s" begin="2.1s" repeatCount="indefinite"/>
-      </rect>
+      ${PLUGIN_SPARK(312, 270)}
       ${[0, 1, 2, 3].map(i => {
-        const at = 2.3 + i * 0.25, y = 112 + i * 14;
+        const at = 2.1 + i * 0.25, y = 112 + i * 14, dur = `${0.7 + i * 0.15}s`;
         return `
-      <circle cx="338" cy="${y}" r="10" fill="#5ee250" opacity="0" filter="url(#plugin-glow)">
-        <animate attributeName="opacity" values="0;.8;.2;.8" dur="${0.7 + i * 0.15}s" begin="${at}s" repeatCount="indefinite"/>
+      <circle cx="338" cy="${y}" r="10" fill="#5ee250" opacity="0" filter="url(#step-glow)">
+        <animate attributeName="opacity" values="0;.8;.2;.8" dur="${dur}" begin="${at}s" end="4.4s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to=".55" begin="4.4s" fill="freeze"/>
       </circle>
       <circle cx="338" cy="${y}" r="4.5" fill="#d0d4da">
         <set attributeName="fill" to="#3ccf3a" begin="${at}s" fill="freeze"/>
-        <animate attributeName="opacity" values="1;.35;1" dur="${0.7 + i * 0.15}s" begin="${at}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;.35;1" dur="${dur}" begin="${at}s" end="4.4s" repeatCount="indefinite"/>
       </circle>`;
       }).join('')}
-    </svg>`,
-  ];
+    </svg>`;
+  // Step 4: modem already on; the router is plugged in, breathes green while starting up, then turns solid blue
+  const ROUTER_POWER_ILLUST = `
+    <svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
+      ${STEP_GLOW}
+      ${UNPLUG_FLOOR}
+      ${PLUGIN_ROUTER()}
+      ${PLUGIN_MODEM(MODEM_SOLID)}
+      <path d="${PLUGIN_CABLE}" fill="none" stroke="#1f86d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      ${PLUGIN_HEADS}
+      <path d="M312 297 V340" stroke="#aab1ba" stroke-width="4" stroke-linecap="round"/>
+      <rect x="301" y="275" width="22" height="24" rx="6" fill="#d3d7dd"/>
+      ${PLUGIN_POWER_PLUG(106, 259)}
+      ${PLUGIN_SPARK(106, 254)}
+      <ellipse cx="126" cy="202" rx="26" ry="9" fill="#5ee250" opacity="0" filter="url(#step-glow)">
+        <animate attributeName="opacity" values=".9;.15;.9" dur="1.2s" begin="2.1s" end="4.5s" repeatCount="indefinite"/>
+        <set attributeName="fill" to="#3aa0e0" begin="4.5s" fill="freeze"/>
+        <set attributeName="opacity" to=".75" begin="4.5s" fill="freeze"/>
+      </ellipse>
+      <rect x="110" y="199" width="32" height="6" rx="3" fill="#d0d4da">
+        <set attributeName="fill" to="#5ee250" begin="2.1s" fill="freeze"/>
+        <animate attributeName="opacity" values="1;.25;1" dur="1.2s" begin="2.1s" end="4.5s" repeatCount="indefinite"/>
+        <set attributeName="fill" to="#3aa0e0" begin="4.5s" fill="freeze"/>
+      </rect>
+    </svg>`;
 
-  // WAN flow (1_120 → 2) keeps the original 1_033 / 1_036 modem restart pages
-  function modemIllust(state) {
-    const on = state === 'on';
-    // Each page plays one move once and stays there: 1_033 pulls the plug out, 1_036 pushes it in.
-    // An arrow first fades in and nudges the way to go, then the plug moves. SMIL so the cable can bend with it.
-    // IN sits over the outlet face so plug and outlet overlap like it is really plugged in
-    const IN = { x: 324, y: 168, r: 0, cable: 'M150 280 C170 334 252 330 252 244 C252 194 262 168 288 168' };
-    const OUT = { x: 236, y: 182, r: -10, cable: 'M150 280 C170 334 200 326 196 258 C193 214 186 184 200 182' };
-    const [from, to] = on ? [OUT, IN] : [IN, OUT];
-    const MOVE = 'begin="1.9s" dur="1.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.2 1"';
-    const LED_ON = '#34d86f', LED_OFF = '#4a525d';
-
-    const leds = ['POWER', 'DS', 'US', 'ONLINE'].map((name, i) => {
-      const y = 156 + i * 24;
-      // Right after the move, lights quickly go off one by one (1_033), or come on and keep
-      // blinking like a modem starting up (1_036), each with a glow; each light blinks at its own pace
-      const begin = `begin="${(3.0 + i * 0.12).toFixed(2)}s"`;
-      const off = `${begin} dur="0.2s" fill="freeze"`;
-      const blink = `${begin} dur="${(0.7 + i * 0.16).toFixed(2)}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.55"`;
-      return `
-        <text x="112" y="${y + 3}" text-anchor="end" class="modem-led-label">${name}</text>
-        <circle cx="127" cy="${y}" r="9.5" fill="${LED_ON}" opacity="${on ? 0 : 0.28}">
-          <animate attributeName="opacity" ${on ? `${blink} values="0.28;0"` : `${off} values="0.28;0"`}/>
-        </circle>
-        <circle cx="127" cy="${y}" r="5" fill="${on ? LED_OFF : LED_ON}">
-          <animate attributeName="fill" ${on ? `${blink} values="${LED_ON};${LED_OFF}"` : `${off} values="${LED_ON};${LED_OFF}"`}/>
-        </circle>`;
-    }).join('');
-
-    return `
-      <svg class="modem-svg" viewBox="0 0 400 330" width="400" height="330" aria-hidden="true">
-        <defs>
-          <radialGradient id="modem-halo-${state}">
-            <stop offset="0" stop-color="#d6e6fb"/>
-            <stop offset="0.65" stop-color="#e9f1fc"/>
-            <stop offset="1" stop-color="#f4f8fe" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <circle cx="120" cy="196" r="118" fill="url(#modem-halo-${state})"/>
-        <ellipse cx="120" cy="290" rx="100" ry="9" fill="#eceef2"/>
-
-        <!-- Dark modem body so it reads as a modem, not a power strip -->
-        <rect x="78" y="90" width="84" height="198" rx="16" fill="#2b323b"/>
-        <rect x="80" y="92" width="80" height="6" rx="3" fill="#3a434e"/>
-        <rect x="90" y="104" width="60" height="172" rx="10" fill="#353d47"/>
-        <rect x="98" y="112" width="1.5" height="156" rx="0.75" fill="#424b56"/>
-        <text x="120" y="128" text-anchor="middle" class="modem-name">MODEM</text>
-        ${leds}
-
-        <rect x="292" y="118" width="88" height="100" rx="14" fill="#fff" stroke="#d5dae1" stroke-width="2"/>
-        <circle cx="336" cy="168" r="30" fill="#f0f3f7"/>
-        <rect x="326" y="155" width="4" height="17" rx="2" fill="#5b6573"/>
-        <rect x="342" y="155" width="4" height="17" rx="2" fill="#5b6573"/>
-        <circle cx="336" cy="183" r="2.6" fill="#5b6573"/>
-
-        <path fill="none" stroke="#6f7780" stroke-width="6" stroke-linecap="round" d="${from.cable}">
-          <animate attributeName="d" ${MOVE} values="${from.cable};${to.cable}"/>
-        </path>
-        <g transform="translate(${from.x} ${from.y})">
-          <animateTransform attributeName="transform" type="translate" ${MOVE} values="${from.x} ${from.y};${to.x} ${to.y}"/>
-          <g transform="rotate(${from.r})">
-            <animateTransform attributeName="transform" type="rotate" ${MOVE} values="${from.r};${to.r}"/>
-            <rect x="-36" y="-11" width="30" height="22" rx="5" fill="#3a4452"/>
-            <rect x="-8" y="-8" width="8" height="16" rx="2" fill="#5b6573"/>
-            <rect x="0" y="-6" width="14" height="3.2" rx="1.2" fill="#a3abb5"/>
-            <rect x="0" y="2.8" width="14" height="3.2" rx="1.2" fill="#a3abb5"/>
-          </g>
-        </g>
-        <g opacity="0">
-          <animate attributeName="opacity" begin="0.4s" dur="0.3s" fill="freeze" values="0;1"/>
-          <animate attributeName="opacity" begin="1.9s" dur="0.25s" fill="freeze" values="1;0"/>
-          <g class="modem-arrow ${on ? 'is-right' : 'is-left'}">
-            <path transform="${on ? 'translate(270 242)' : 'translate(318 242) scale(-1 1)'}"
-              d="M-30 -6 H4 V-16 L30 0 L4 16 V6 H-30 Z" fill="var(--brand)" stroke="var(--brand)" stroke-width="5" stroke-linejoin="round"/>
-          </g>
-        </g>
-        ${on ? '' : `
-          <g stroke="var(--brand)" stroke-width="3.5" stroke-linecap="round" opacity="0">
-            <animate attributeName="opacity" begin="2.8s" dur="0.3s" fill="freeze" values="0;1"/>
-            <path d="M262 112 L265 132"/><path d="M272 146 L286 132"/><path d="M280 160 L298 155"/>
-          </g>
-        `}
-
-        <text x="120" y="322" text-anchor="middle" class="modem-caption">${on ? 'CABLE MODEM' : 'ALL LIGHTS OFF'}</text>
-        <text x="336" y="322" text-anchor="middle" class="modem-caption modem-caption-brand">${on ? 'POWER' : 'POWER PLUG'}</text>
-      </svg>`;
-  }
-
-  // 1_054: router (left, solid blue) and a node, both ZenWiFi cubes scaled from PLUGIN_ROUTER
+  // Setup Guide node page: router (left, solid blue) and a node, both ZenWiFi cubes scaled from PLUGIN_ROUTER
   const NODE_CUBE = (x, led = '', extra = '') => `
       <g transform="translate(${x} 76)"><g transform="scale(.8)">${PLUGIN_ROUTER(led)}${extra}</g></g>`;
   const NODE_BLUE = '<set attributeName="fill" to="#3aa0e0" begin="0s" fill="freeze"/>';
@@ -888,20 +722,51 @@
       <rect x="88" y="12" width="16" height="20" rx="3" fill="#1f86d6"/><rect x="91" y="12" width="10" height="6" fill="#0b4fb3"/>`],
   ];
 
-  // 1_040 (setup flow) and 1_055 (end of the 1_050 Setup Guide) are the same LED check page
-  // guide: in the Setup Guide there is nothing to confirm, just one button back to 1_050
-  function ledCheck(next, guide = false) {
+  // Setup steps (from 1_030) and Setup Guide 1_052–1_055: one step per page, "n of 4" on top
+  const SETUP_STEPS = [
+    {
+      art: UNPLUG_ILLUST,
+      title: 'Unplug your cable or DSL modem.',
+      desc: 'Disconnect your old router and all other devices from the modem. Then unplug its power cable.<br><br>Backup battery inside? Remove it too.',
+      label: 'Modem is unplugged',
+    },
+    {
+      art: CABLE_ILLUST,
+      title: 'Connect your router to the modem.',
+      desc: 'Use a network cable from your router’s WAN port to the modem’s LAN port.',
+      label: 'Cable connected',
+    },
+    {
+      art: MODEM_POWER_ILLUST,
+      title: 'Plug the modem back in.',
+      desc: 'Reconnect the power cable and wait until the modem is ready.',
+      label: 'Modem is ready',
+    },
+    {
+      art: ROUTER_POWER_ILLUST,
+      title: 'Power on your router and check the LED light.',
+      lights: true,
+      label: 'The light is solid blue',
+    },
+  ];
+
+  // guide: inside the 1_050 Setup Guide (no ? button, no "not solid blue" link)
+  function setupStep(n, next, guide = false) {
+    const { art, title, desc, lights, label } = SETUP_STEPS[n];
     return `
-        <header class="navbar">
-          <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
-          <h1 class="navbar-title navbar-title-plain">系統設定</h1>
-        </header>
+      <header class="navbar navbar-guide">
+        <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
+        <h1 class="navbar-title">Setup Guide</h1>
+        ${guide ? '' : `<button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>`}
+      </header>
 
-        <div class="led-body">
-          <img class="led-device" src="assets/zenwifi-device.png" alt="ZenWiFi 路由器" width="120" height="146">
-          <h2 class="led-heading">Please check the indicator lights on your router.</h2>
-
-          <ol class="led-steps">
+      <div class="guide-body">
+        <p class="step-count">${n + 1} of ${SETUP_STEPS.length}</p>
+        <div class="guide-illust step-illust">${art}</div>
+        <h2 class="guide-title">${title}</h2>
+        ${desc ? `<p class="guide-desc">${desc}</p>` : ''}
+        ${lights ? `
+          <ol class="led-steps step-lights">
             <li class="led-step">
               <span class="led-swatch led-swatch-green led-breathing"></span>
               <span class="led-text">
@@ -916,24 +781,24 @@
                 <span class="led-desc">Ready for setup.</span>
               </span>
             </li>
-          </ol>
-
-          <div class="led-actions">
-            ${guide ? `<button class="btn-primary" data-go="${next}" data-label="Done">Done</button>` : `
-              <label class="checkbox">
-                <input type="checkbox">
-                <span class="checkbox-box"></span>
-                <span>I confirm it is solid blue light on the router.</span>
-              </label>
-              <button class="btn-primary" data-go="${next}">Next</button>
-              <button class="text-link" data-go="led-not-blue">It is not solid blue light.</button>
-            `}
-          </div>
+          </ol>` : ''}
+        <div class="step-actions">
+          <button class="btn-brand" data-go="${next}" data-label="${label}">${label}</button>
+          ${lights && !guide ? '<button class="guide-link" data-go="led-not-blue">It is not solid blue light.</button>' : ''}
         </div>
+      </div>
     `;
   }
 
-  // Guide page whose top picture is a carousel synced 1:1 with a numbered list (1_033, 1_036)
+  // Tap the picture to play its animation again
+  function mountStepArt(el) {
+    const box = el.querySelector('.step-illust');
+    const replay = () => { const svg = box.querySelector('svg'); svg.replaceWith(svg.cloneNode(true)); };
+    box.addEventListener('click', replay);
+    return () => box.removeEventListener('click', replay);
+  }
+
+  // Guide page whose top picture is a carousel synced 1:1 with a numbered list (Setup Guide node page)
   function stepCarousel({ illust, title, steps, next, label = 'I am ready', help = true }) {
     return `
       <header class="navbar navbar-guide">
@@ -1131,7 +996,6 @@
       description: '華碩 ZenWiFi 系列：從清單中點選要設定的 ZenWiFi 型號',
       figmaNode: '711:115',
       theme: 'light',
-      mount: () => { MODEM_FLOW = 'setup'; },
       render: () => `
         <header class="navbar">
           <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -1168,124 +1032,84 @@
     },
     {
       id: 'modem-unplug',
-      get back() { return MODEM_FLOW === 'wan' ? 'welcome' : 'series-zenwifi'; },
+      back: 'series-zenwifi',
       code: '1_033',
-      name: '拔下數據機和舊路由器的電源線',
-      description: '重新啟動數據機（1/2）：拔下數據機電源線、取出備用電池，連到數據機的其他無線設備也要拔電，上方圖片跟著條列輪播',
+      name: 'Step 1 拔下數據機電源',
+      description: '設定步驟 1 of 4：拔掉舊路由器和其他裝置，再拔數據機電源，有備用電池也取出；按 Modem is unplugged',
       theme: 'light',
-      // WAN flow keeps the original page (modem-only animation, why text, then the 3-min wait 1_034)
-      render: () => MODEM_FLOW === 'wan' ? `
-        <header class="navbar navbar-guide">
-          <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
-          <h1 class="navbar-title">Setup Guide</h1>
-          <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
-        </header>
-
-        <div class="guide-body">
-          <div class="guide-illust modem-illust">
-            <p class="modem-hint">Unplug the power cable only</p>
-            ${modemIllust('off')}
-          </div>
-          <h2 class="guide-title">Unplug the modem’s power.</h2>
-          <p class="guide-desc">Wait until all lights are off.</p>
-          <p class="modem-note"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><rect x="11" y="10" width="2" height="7" rx="1" fill="#fff"/><circle cx="12" cy="7" r="1.3" fill="#fff"/></svg>Do not press the Reset button.</p>
-          ${modemWhy('unplug')}
-          <button class="btn-brand" data-go="${MODEM_FLOW === 'wan' ? 'modem-wait-off' : 'modem-plug'}" data-label="I am ready">I am ready</button>
-        </div>
-      ` : stepCarousel({
-        illust: UNPLUG_ILLUST,
-        title: '拔下數據機和舊路由器的電源線',
-        steps: [
-          '拔下纜線／DSL 數據機電源線。如有備用電池，請取出電池。',
-          '如果有其他無線設備連接到數據機，也請拔掉設備的電源。',
-        ],
-        next: 'modem-plug',
-      }),
-      mount: el => MODEM_FLOW === 'wan' ? null : mountStepCarousel(el, UNPLUG_HOLDS),
+      render: () => setupStep(0, 'modem-connect'),
+      mount: mountStepArt,
+    },
+    {
+      id: 'modem-connect',
+      back: 'modem-unplug',
+      code: '1_035',
+      name: 'Step 2 連接網路線',
+      description: '設定步驟 2 of 4：用網路線把路由器的 WAN 埠接到數據機的 LAN 埠；按 Cable connected',
+      theme: 'light',
+      render: () => setupStep(1, 'modem-plug'),
+      mount: mountStepArt,
     },
     {
       id: 'modem-plug',
-      get back() { return MODEM_FLOW === 'wan' ? 'modem-wait-off' : 'modem-unplug'; },
+      back: 'modem-connect',
       code: '1_036',
-      name: '插入您的裝置',
-      description: '重新啟動數據機（2/2）：找到路由器的 WAN 埠、用網路線接到數據機的 LAN 埠，再同時打開兩台電源，上方圖片跟著條列輪播',
+      name: 'Step 3 插回數據機電源',
+      description: '設定步驟 3 of 4：插回數據機電源，等數據機就緒；按 Modem is ready',
       theme: 'light',
-      // WAN flow keeps the original page (plug the modem back in, then the 3.5-min wait 1_037)
-      render: () => MODEM_FLOW === 'wan' ? `
-        <header class="navbar navbar-guide">
-          <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
-          <h1 class="navbar-title">Setup Guide</h1>
-          <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
-        </header>
-
-        <div class="guide-body">
-          <div class="guide-illust modem-illust">
-            <p class="modem-hint">Reconnect the power cable</p>
-            ${modemIllust('on')}
-          </div>
-          <h2 class="guide-title">Plug the modem back in.</h2>
-          ${modemWhy('plug')}
-          <button class="btn-brand" data-go="${MODEM_FLOW === 'wan' ? 'modem-wait-start' : 'led-check'}" data-label="I am ready">I am ready</button>
-        </div>
-      ` : stepCarousel({
-        illust: PLUGIN_ILLUST,
-        title: '插入您的裝置',
-        steps: [
-          '找到路由器上的 WAN 網路埠（藍色）。',
-          '用網路線將數據機的 LAN 網路埠連接到路由器的 WAN 網路埠。',
-          '同時打開數據機和路由器的電源。',
-        ],
-        next: 'led-check',
-      }),
-      mount: el => MODEM_FLOW === 'wan' ? null : mountStepCarousel(el, PLUGIN_HOLDS),
-    },
-    {
-      id: 'modem-wait-off',
-      back: 'modem-unplug',
-      code: '1_034',
-      name: '等待 3 分鐘（拔電）',
-      description: '未偵測到 WAN：數據機保持拔電 3 分鐘，倒數只供參考；按鈕「It’s been off for 3 minutes」隨時可按，直接到 1_036',
-      theme: 'light',
-      render: () => waitPage({
-        title: 'Keep the modem unplugged.',
-        label: 'WAIT 3 MINUTES',
-        totalSec: 180,
-        hint: 'Already off for 3 minutes? You can go on.',
-        mode: 'off',
-        next: 'modem-plug',
-        why: 'waitOff',
-        button: 'It’s been off for 3 minutes',
-      }),
-      mount: el => { MODEM_FLOW = 'wan'; return startCountdown(el, 180); },
-    },
-    {
-      id: 'modem-wait-start',
-      back: 'modem-plug',
-      code: '1_037',
-      name: '等待數據機啟動 3½ 分鐘',
-      description: '未偵測到 WAN：插回電源後等數據機啟動 3½ 分鐘，燈可能會閃，倒數只供參考；按鈕「I’ve waited 3½ minutes」隨時可按，到 1_140',
-      theme: 'light',
-      render: () => waitPage({
-        title: 'Wait for the modem to start.',
-        label: 'WAIT AT LEAST 3½ MINUTES',
-        totalSec: 210,
-        hint: 'Blinking lights? Keep waiting.',
-        mode: 'starting',
-        next: 'setup-ssid',
-        why: 'waitStart',
-        button: 'I’ve waited 3½ minutes',
-      }),
-      mount: el => { MODEM_FLOW = 'wan'; return startCountdown(el, 210); },
+      render: () => setupStep(2, 'led-check'),
+      mount: mountStepArt,
     },
     {
       id: 'led-check',
       back: 'modem-plug',
       code: '1_040',
-      name: '燈號顯示頁',
-      description: '確認燈號：請使用者看路由器的燈，從呼吸綠燈變成恆亮藍燈才能開始設定',
-      figmaNode: '1867:1962',
+      name: 'Step 4 開啟路由器、確認燈號',
+      description: '設定步驟 4 of 4：打開路由器電源，看燈號從呼吸綠燈變成恆亮藍燈；按 The light is solid blue 到 1_050',
       theme: 'light',
-      render: () => ledCheck('qr-intro'),
+      render: () => setupStep(3, 'qr-intro'),
+      mount: mountStepArt,
+    },
+    {
+      id: 'modem-wait-off',
+      back: 'welcome',
+      code: '1_034',
+      name: 'E1 拔電等 3 分鐘',
+      description: '未偵測到 WAN（Step 1 of 2）：拔掉數據機電源等 3 分鐘，倒數只供參考；按 Off for 3 minutes 隨時可按，到 1_037',
+      theme: 'light',
+      render: () => waitPage({
+        step: 'Step 1 of 2',
+        title: 'No Internet from modem',
+        label: 'WAIT 3 MINUTES',
+        totalSec: 180,
+        hint: 'Unplug the modem’s power cable.',
+        mode: 'off',
+        desc: 'Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes.',
+        note: 'This takes about 7 minutes in total.',
+        next: 'modem-wait-start',
+        button: 'Off for 3 minutes',
+      }),
+      mount: el => startCountdown(el, 180),
+    },
+    {
+      id: 'modem-wait-start',
+      back: 'modem-wait-off',
+      code: '1_037',
+      name: 'E2 插回等 3 分半',
+      description: '未偵測到 WAN（Step 2 of 2）：插回數據機電源等 3½ 分鐘，倒數只供參考；按 Waited 3½ minutes 隨時可按，到 1_140',
+      theme: 'light',
+      render: () => waitPage({
+        step: 'Step 2 of 2',
+        title: 'Plug your modem back in.',
+        label: 'WAIT 3½ MINUTES',
+        totalSec: 210,
+        hint: 'Blinking lights? Keep waiting.',
+        mode: 'starting',
+        desc: 'Your modem is now reconnecting. Please wait 3 minutes 30 seconds.',
+        next: 'setup-ssid',
+        button: 'Waited 3½ minutes',
+      }),
+      mount: el => startCountdown(el, 210),
     },
     {
       id: 'qr-intro',
@@ -1351,8 +1175,8 @@
       id: 'setup-guide',
       back: 'qr-intro',
       code: '1_051',
-      name: 'Setup Guide 1/5',
-      description: '1_050 的 ? → Setup Guide 1/5：準備物品（數據機、路由器、電源線、網路線），四樣東西依序浮現',
+      name: 'Setup Guide 1/6',
+      description: '1_050 的 ? → Setup Guide 1/6：準備物品（數據機、路由器、電源線、網路線），四樣東西依序浮現',
       theme: 'light',
       render: () => `
         <header class="navbar navbar-guide">
@@ -1377,47 +1201,48 @@
       id: 'setup-guide-2',
       back: 'setup-guide',
       code: '1_052',
-      name: 'Setup Guide 2/5',
-      description: 'Setup Guide 2/5：同 1_033，拔下數據機電源線、取出備用電池，其他無線設備也拔電',
+      name: 'Setup Guide 2/6',
+      description: 'Setup Guide 2/6：同 1_033 步驟 1，拔下數據機電源',
       theme: 'light',
-      render: () => stepCarousel({
-        illust: UNPLUG_ILLUST,
-        title: '拔下數據機和舊路由器的電源線',
-        steps: [
-          '拔下纜線／DSL 數據機電源線。如有備用電池，請取出電池。',
-          '如果有其他無線設備連接到數據機，也請拔掉設備的電源。',
-        ],
-        next: 'setup-guide-3',
-        help: false,
-      }),
-      mount: el => mountStepCarousel(el, UNPLUG_HOLDS),
+      render: () => setupStep(0, 'setup-guide-3', true),
+      mount: mountStepArt,
     },
     {
       id: 'setup-guide-3',
       back: 'setup-guide-2',
       code: '1_053',
-      name: 'Setup Guide 3/5',
-      description: 'Setup Guide 3/5：同 1_036，找到 WAN 埠、數據機 LAN 接路由器 WAN，兩台同時開電',
+      name: 'Setup Guide 3/6',
+      description: 'Setup Guide 3/6：同 1_035 步驟 2，連接網路線',
       theme: 'light',
-      render: () => stepCarousel({
-        illust: PLUGIN_ILLUST,
-        title: '插入您的裝置',
-        steps: [
-          '找到路由器上的 WAN 網路埠（藍色）。',
-          '用網路線將數據機的 LAN 網路埠連接到路由器的 WAN 網路埠。',
-          '同時打開數據機和路由器的電源。',
-        ],
-        next: 'setup-guide-4',
-        help: false,
-      }),
-      mount: el => mountStepCarousel(el, PLUGIN_HOLDS),
+      render: () => setupStep(1, 'setup-guide-4', true),
+      mount: mountStepArt,
     },
     {
       id: 'setup-guide-4',
       back: 'setup-guide-3',
       code: '1_054',
-      name: 'Setup Guide 4/5',
-      description: 'Setup Guide 4/5：準備節點，放在路由器 3 公尺內，開機等呼吸綠燈變恆亮藍燈',
+      name: 'Setup Guide 4/6',
+      description: 'Setup Guide 4/6：同 1_036 步驟 3，插回數據機電源',
+      theme: 'light',
+      render: () => setupStep(2, 'setup-guide-5', true),
+      mount: mountStepArt,
+    },
+    {
+      id: 'setup-guide-5',
+      back: 'setup-guide-4',
+      code: '1_055',
+      name: 'Setup Guide 5/6',
+      description: 'Setup Guide 5/6：同 1_040 步驟 4，開啟路由器、確認燈號（沒有 not solid blue 連結）',
+      theme: 'light',
+      render: () => setupStep(3, 'setup-guide-6', true),
+      mount: mountStepArt,
+    },
+    {
+      id: 'setup-guide-6',
+      back: 'setup-guide-5',
+      code: '1_057',
+      name: 'Setup Guide 6/6',
+      description: 'Setup Guide 6/6：準備節點，放在路由器 3 公尺內，開機等呼吸綠燈變恆亮藍燈，Done 回 1_050',
       theme: 'light',
       render: () => stepCarousel({
         illust: NODE_ILLUST,
@@ -1426,21 +1251,11 @@
           'Place your node(s) and router within a proper distance.',
           'Power node(s) on and wait until you see a static blue light. Your node(s) will automatically connect to your router afterwards.',
         ],
-        next: 'setup-guide-5',
-        label: 'Next',
+        next: 'qr-intro',
+        label: 'Done',
         help: false,
       }),
       mount: el => mountStepCarousel(el, [6000, 6000]),
-    },
-    {
-      id: 'setup-guide-5',
-      back: 'setup-guide-4',
-      code: '1_055',
-      name: 'Setup Guide 5/5',
-      description: 'Setup Guide 5/5：同 1_040 燈號顯示頁，確認路由器恆亮藍燈，Next 回 1_050',
-      figmaNode: '1867:1962',
-      theme: 'light',
-      render: () => ledCheck('qr-intro', true),
     },
     {
       id: 'led-guide',
@@ -1641,7 +1456,6 @@
       description: '安裝歡迎頁：顯示偵測到的機型 ZenWiFi BT8，按 Get Started 開始設定',
       figmaNode: '757:192',
       theme: 'light',
-      mount: () => { MODEM_FLOW = 'wan'; },
       render: () => `
         <header class="navbar navbar-guide">
           <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -2464,7 +2278,7 @@
       title: 'WAN 偵測結果？',
       options: [
         { label: '1 · 正常', short: '正常', value: 'ok', to: 'wan-detecting' },
-        { label: '2 · 沒有偵測到 WAN、要不到 IP、US SKU', short: '沒有 WAN、要不到 IP、US SKU', value: 'no-ip-us', to: 'modem-unplug' },
+        { label: '2 · 沒有偵測到 WAN、要不到 IP、US SKU', short: '沒有 WAN、要不到 IP、US SKU', value: 'no-ip-us', to: 'modem-wait-off' },
         { label: '3 · 沒有偵測到 WAN', short: '沒有 WAN', value: 'no-wan', to: 'wan-type' },
       ],
     },

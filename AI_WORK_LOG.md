@@ -33,3 +33,37 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：無
 - **完成狀態**：已完成（原型已更新並 push）
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-08｜設定流程改為一步一頁、未偵測到 WAN 合併為 E1 / E2
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：依使用者提供的原型檔《QIS pre-setup prototype》調整 Pre-setup 流程：設定流程從「兩頁輪播＋燈號確認頁」改為一步一頁的 4 個步驟，讓使用者一次只做一件事；未偵測到 WAN 的錯誤處理從 4 頁合併為 2 頁，縮短流程。等待頁維持不強迫等待（與原型的倒數鎖按鈕不同，依使用者決定）。
+- **完成項目**：
+  - 設定流程 1_033 → 1_035（新增）→ 1_036 → 1_040：Unplug modem / Connect cable / Plug modem back / Power on and check light，導覽列下加「n of 4」步驟指示，文字與按鈕照原型（Modem is unplugged、Cable connected、Modem is ready、The light is solid blue）。
+  - 順序照原型改為「先插回數據機、等就緒，再開路由器」；1_040 拿掉勾選框與 Next，改單一按鈕＋ It is not solid blue light. 連結。
+  - 插圖：原型為 placeholder，改用既有扁平 SVG 動畫風格，新畫「只插數據機、燈依序亮起後恆亮」與「路由器插電、呼吸綠燈轉恆亮藍燈」兩張；點插圖可重播。
+  - 未偵測到 WAN：1_034 E1（No Internet from modem，Step 1 of 2，3:00）、1_037 E2（Plug your modem back in.，Step 2 of 2，3:30），1_120 判斷 2 直接到 E1；按鈕縮短為 Off for 3 minutes / Waited 3½ minutes，隨時可按，字級回到 22pt。
+  - Setup Guide 改為 1_051 準備物品 → 1_052–1_055 同 4 個步驟 → 1_057 準備節點（新頁碼）→ Done 回 1_050。
+  - 移除不再使用的程式與樣式：舊 WAN 版 1_033 / 1_036 畫面、MODEM_FLOW 流程切換、why 說明、燈號頁舊版、未使用的輪播圖。
+  - SPEC.md 5.3a、5.3b、5.5a、流程判斷與頁碼表同步更新。
+- **UE Flow 與互動原型成果**：
+  - 設定流程：1_030 → 1_033 → 1_035 → 1_036 → 1_040 → 1_050（每頁一步、n of 4）。
+  - 錯誤處理：1_120 → 1_034 E1 → 1_037 E2 → 1_140。
+  - Setup Guide：1_051 → 1_052 → 1_053 → 1_054 → 1_055 → 1_057 → 1_050。
+  - 可在 `QIS_index.html` 直接操作。
+- **AI 協助的工作內容**：
+  - 比對原型檔與現有流程的差異（頁面拆分、開機順序、按鈕寫法、倒數鎖定），整理成待決事項供使用者決定。
+  - 提出等待頁按鈕縮短方案。
+  - 重構程式（screens.js、style.css）、繪製兩張新 SVG 動畫、更新 SPEC.md。
+  - 在瀏覽器預覽逐頁截圖並以腳本點完三條路徑，確認頁面順序、步驟指示、按鈕去向正確，主控台無錯誤。
+  - commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 2 個工作天（16 小時）（估算依據：原型比對與流程討論 2h；Figma 重新拆分 4 個步驟頁、2 個錯誤頁、Setup Guide 6 頁並調整文案 4h；2 張新插圖動畫設計與製作 4h；前端重構頁面與移除舊流程程式 4h；三條路徑測試與規格文件更新 2h。以一位 UX 設計師加一位前端工程師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：見本筆紀錄同一個 commit（「Setup flow one step per page; WAN error flow merged into E1/E2」）
+  - Figma：無（來源為使用者提供的 HTML 原型檔）
+- **完成狀態**：已完成（原型已更新並 push）
+- **Release 狀態**：未 Release（互動原型階段）

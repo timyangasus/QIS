@@ -1285,77 +1285,35 @@ button {
 
 .btn-brand:active { background: var(--brand-pressed); }
 
-/* ── 1_033 / 1_036 WAN 流程：原本的重新啟動數據機版型 ── */
-.guide-illust.modem-illust {
+/* ── 設定步驟 1_033 / 1_035 / 1_036 / 1_040（Setup Guide 1_052–1_055）：一步一頁 ── */
+.step-count {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #9aa3b2;
+}
+
+.guide-illust.step-illust { height: 270px; align-items: flex-end; cursor: pointer; }
+.step-illust svg { width: 340px; max-width: 100%; height: auto; }
+
+.step-illust + .guide-title { margin-top: 12px; }
+
+.led-steps.step-lights { width: 327px; margin-top: 22px; }
+.step-lights .led-step + .led-step { margin-top: 40px; }
+.step-lights .led-step + .led-step::before { top: -36px; height: 28px; }
+
+.step-actions {
+  margin-top: auto;
+  padding: 16px 0 58px;
+  display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 14px;
 }
 
-.modem-hint {
-  margin-top: 12px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #5b6573;
-}
+.step-actions .btn-brand { margin: 0; }
+.step-actions:has(.guide-link) { padding-bottom: 34px; }
 
-.modem-svg {
-  display: block;
-  margin-top: 4px;
-  width: 352px;
-  max-width: 100%;
-  height: auto;
-}
-
-.modem-name {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  fill: #e6e9ed;
-}
-
-.modem-led-label {
-  font-size: 8px;
-  fill: #b7bec7;
-}
-
-.modem-caption {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  fill: #8a93a0;
-}
-
-.modem-caption-brand { fill: var(--brand); }
-
-/* Arrow nudges toward the move (left = unplug, right = plug in) before the plug moves */
-.modem-arrow { animation: modem-nudge 0.6s ease-in-out 0.4s 3 both; }
-.modem-arrow.is-left { --nudge: -10px; }
-.modem-arrow.is-right { --nudge: 10px; }
-
-@keyframes modem-nudge {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(var(--nudge)); }
-}
-
-.modem-note {
-  width: 327px;
-  margin-top: 22px;
-  padding: 13px 16px;
-  border: 1.5px solid rgba(0, 108, 225, .45);
-  border-radius: 14px;
-  background: rgba(0, 108, 225, .08);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 21px;
-  color: var(--brand);
-}
-
-.modem-note svg { flex-shrink: 0; }
-
-/* ── 1_033 / 1_036 設定指南：圖片輪播對應條列 ── */
+/* ── Setup Guide 節點頁：圖片輪播對應條列 ── */
 .unplug-carousel { display: block; height: 290px; margin-top: 30px; }
 
 .unplug-track {
@@ -1481,6 +1439,13 @@ button {
   background: var(--brand);
 }
 
+.wait-note {
+  width: 327px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #9aa3b2;
+}
+
 .wait-hint {
   margin-top: 10px;
   font-size: 13px;
@@ -1513,9 +1478,6 @@ button {
 .modem-mini-tag { font-size: 10px; font-weight: 700; letter-spacing: .8px; fill: #5b6573; }
 .modem-mini-tag.is-brand { fill: var(--brand); }
 .modem-mini-dash { stroke: #b7c0cc; stroke-width: 1.5; stroke-dasharray: 3 3; }
-
-/* 1_034 / 1_037: longer self-confirm labels, so a smaller size than the usual 22px */
-.btn-brand.wait-continue { font-size: 18px; }
 
 /* ── 1_120 安裝歡迎頁 ── */
 .navbar-guide .navbar-title-bold { font-weight: 600; }
@@ -2725,15 +2687,6 @@ button {
 }
 
 .wan-alert-ok:active { background: #d9d9dd; }
-
-/* 1_033 / 1_034 / 1_036 / 1_037 WAN 流程：說明為什麼要做這一步 */
-.modem-why {
-  width: 340px;
-  margin-top: 20px;
-  font-size: 15px;
-  line-height: 21px;
-  color: var(--guide-desc);
-}
 
 /* ── 1_220 網路已連線（多台）：說明 + Trouble shooting ── */
 .done-desc {
