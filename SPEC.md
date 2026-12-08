@@ -181,7 +181,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖動畫（照簡報影片） | 按鈕 |
 |---|---|---|---|---|---|
-| 1_033 | 1 | Unplug your cable or DSL modem. | Disconnect your old router and all other devices from the modem. Then unplug its power cable. / Backup battery inside? Remove it too. | `unplug`：數據機背面（藍色 WAN + 3 個黃色 LAN 孔、電源孔），插頭從牆上插座拔出、往下掉（0.5–1.8 秒），接著跳出「3:00 min」計時圈（藍色弧線持續轉） | Modem is unplugged → 1_035 |
+| 1_033 | 1 | Unplug your cable or DSL modem. | Disconnect your old router and all other devices from the modem. Then unplug its power cable. | `unplug`：數據機背面（藍色 WAN + 3 個黃色 LAN 孔、電源孔），插頭從牆上插座拔出、往下掉（0.5–1.8 秒），接著跳出「3:00 min」計時圈（藍色弧線持續轉） | Modem is unplugged → 1_035 |
 | 1_035 | 2 | Connect modem to your router. | Use a network cable from the modem’s LAN port to your router’s WAN port. | `cable`：左邊路由器背面、右邊數據機背面；網路頭插在數據機 LAN 孔，跳出黃色「Modem LAN」標籤（0.9 秒）→ 網路線從架子下方畫到路由器（1.4–2.7 秒）→ 跳出藍色「Router WAN」標籤 | Cable connected → 1_036 |
 | 1_036 | 3 | Plug the modem back in. | Reconnect the power cable and wait until the modem is ready. | `plug`：數據機正面（燈條 5 顆燈），插頭推進插座（0.4–1.2 秒）→ 上方小轉圈、燈號依序亮綠 → 綠色勾勾（2.7 秒）→「3:30 min」計時圈 | Modem is ready → 1_040 |
 | 1_040 | 4 | Power on your router and check the LED light. | 燈號說明（照簡報，色塊之間沒有箭頭）：綠色呼吸色塊 `#01feaf` **Breathing Green** / Your router is starting up. Please wait until the light becomes solid. → 藍色色塊 `#006cdf` **Solid Blue** / Ready for setup. | `power`：ZenWiFi 方塊正面（ASUS 字樣）、電源已插上，藍色對話泡泡跳出 ON 開關，燈號呼吸綠 → 2.6 秒變恆亮藍 | The light is solid blue → 1_050；下方文字連結 It is not solid blue light. → `led-not-blue`（待提供） |
@@ -585,7 +585,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_010 | 啟動頁 `opening` | 打開 App 的第一個畫面，選擇「設定新網路」或「管理已連接的路由器」 |
 | 1_020 | 選擇系列裝置 `series` | 選要設定的產品系列（無線路由器 / ZenWiFi / Lyra） |
 | 1_030 | 選擇 ZenWiFi 裝置 `series-zenwifi` | 從清單中點選要設定的 ZenWiFi 型號 |
-| 1_033 | Step 1 拔下數據機電源 `modem-unplug` | 設定步驟 1：拔掉舊路由器和其他裝置，再拔數據機電源，有備用電池也取出 |
+| 1_033 | Step 1 拔下數據機電源 `modem-unplug` | 設定步驟 1：拔掉舊路由器和其他裝置，再拔數據機電源 |
 | 1_034 | E1 拔電等 3 分鐘 `modem-wait-off` | 未偵測到 WAN（Step 1 of 2）：拔掉數據機電源等 3 分鐘，不倒數，按鈕 Off for 3 minutes 隨時可按 |
 | 1_035 | Step 2 連接網路線 `modem-connect` | 設定步驟 2：用網路線從數據機的 LAN 埠接到路由器的 WAN 埠 |
 | 1_036 | Step 3 插回數據機電源 `modem-plug` | 設定步驟 3：插回數據機電源，等數據機就緒 |
