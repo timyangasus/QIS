@@ -1091,9 +1091,9 @@
       theme: 'light',
       render: () => waitPage({
         step: 'Step 1 of 2',
-        title: 'No Internet from modem',
+        title: 'No Internet from your modem',
         art: pptArt(PPT_ART.unplugTimer),
-        desc: 'Unplug your modem’s power cable, then remove the Ethernet cable from the modem. Wait 3 minutes.',
+        desc: 'We couldn’t detect an Internet connection from your modem. Unplug its power cable, then disconnect the Ethernet cable between the modem and your router. Wait 3 minutes.',
         next: 'modem-wait-start',
         button: 'Off for 3 minutes',
       }),
