@@ -227,5 +227,5 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Issue：無
   - Commit：[271950a](https://github.com/timyangasus/QIS/commit/271950a)
   - Figma：無（來源為使用者提供的 App 截圖）
-- **完成狀態**：已完成；手動頁是否加 Report an Issue 待確認
+- **完成狀態**：已完成；手動頁先不加 Report an Issue（使用者決定）
 - **Release 狀態**：未 Release（互動原型階段）
