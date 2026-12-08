@@ -480,7 +480,7 @@
         <p class="step-count">${step}</p>
         <div class="guide-illust step-illust">${art}</div>
         <h2 class="guide-title">${title}</h2>
-        <p class="guide-desc">${desc}</p>
+        ${desc ? `<p class="guide-desc">${desc}</p>` : ''}
         ${note ? `<p class="wait-note">${note}</p>` : ''}
         <button class="btn-brand wait-continue" data-go="${next}" data-label="${button}">${button}</button>
       </div>`;
@@ -1091,8 +1091,6 @@
         step: 'Step 1 of 2',
         title: 'No Internet from modem',
         art: pptArt(PPT_ART.unplug),
-        desc: 'Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes.',
-        note: 'This takes about 7 minutes in total.',
         next: 'modem-wait-start',
         button: 'Off for 3 minutes',
       }),
@@ -1109,7 +1107,7 @@
         step: 'Step 2 of 2',
         title: 'Plug your modem back in.',
         art: pptArt(PPT_ART.plug),
-        desc: 'Your modem is now reconnecting. Please wait 3 minutes 30 seconds.',
+        desc: 'Your modem needs a longer break to recognize your new router. Keep it unplugged for 3.5 minutes.',
         next: 'setup-ssid',
         button: 'Waited 3.5 minutes',
       }),
