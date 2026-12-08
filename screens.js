@@ -1107,7 +1107,7 @@
         step: 'Step 2 of 2',
         title: 'Plug your modem back in.',
         art: pptArt(PPT_ART.plug),
-        desc: 'Your modem needs a longer break to recognize your new router. Keep it unplugged for 3.5 minutes.',
+        desc: 'Your modem needs a longer break to recognize your new router. Plug it back in and wait 3.5 minutes.',
         next: 'setup-ssid',
         button: 'Modem is ready',
       }),
