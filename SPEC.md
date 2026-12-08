@@ -266,9 +266,9 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
   1. 齒輪（設定）圖示：Open your mobile device's wireless settings.
   2. Wi‑Fi 圖示：Find the default ASUS network name(SSID) and connect. 下面藍字 **Default Network Name(SSID)**、ASUS / ASUS_XX / ASUS_XX_2G / RT_XX；接著是 iOS 設定 → Wi‑Fi 的示意圖（灰底，Wi‑Fi 開關開啟，已勾選 ASUS_XX，My Networks 下另一個 ASUS_XX；網路名稱後半和分類標題模糊處理，同截圖）。
   3. 路由器圖示：After a successful connection to the SSID, return to ASUS Router App.
-- 流程：App 在背景持續搜尋路由器；使用者到 iOS 設定連上 SSID 後回 App，搜尋到就做和 1_070 一樣的檢查。**原型**：進頁約 4 秒跳出 DEMO 判斷 `ip`（和 1_070 共用）：
+- 流程：App 在背景持續搜尋路由器；使用者到 iOS 設定連上 SSID 後回 App，搜尋到就做和 1_070 一樣的檢查。**原型**：進頁約 1.5 秒跳出 DEMO 判斷 `ip`（和 1_070 共用）：
   - 正常 → `guide-1` 1_080（取代的方式換頁）。
-  - 手機 IP mismatch → **停在本頁，跳出彈窗**（沿用 1_125 的 iOS 彈窗樣式）：標題 **Something went wrong**；第 1 次是 Page A 文字，第 2 次起是 Page B 的兩點條列（文字同 5.7a）；灰色按鈕 **Got it** → 關閉彈窗、留在本頁讓使用者重新連 Wi‑Fi，搜尋繼續（原型約 4 秒後再問一次）。彈窗出現時搜尋暫停，**背後的轉圈隱藏**（保留位置，版面不跳動），按 Got it 後才重新出現。
+  - 手機 IP mismatch → **停在本頁，跳出彈窗**（沿用 1_125 的 iOS 彈窗樣式）：標題 **Something went wrong**；第 1 次是 Page A 文字，第 2 次起是 Page B 的兩點條列（文字同 5.7a）；灰色按鈕 **Got it** → 關閉彈窗、留在本頁讓使用者重新連 Wi‑Fi，搜尋繼續（原型約 1.5 秒後再問一次）。彈窗出現時搜尋暫停，**背後的轉圈隱藏**（保留位置，版面不跳動），按 Got it 後才重新出現。
 - 手動入口本身就是「留在原頁重連」，所以**沒有 QR 入口第 3 次起回 1_050 的規則**，彈窗會一直出現到成功為止。
 - 彈窗沒有 Report an Issue（原彈窗也沒有）；來源文件說連結在手動連線頁底下，但截圖裡沒有看到；**決定先不加**（本頁和彈窗都沒有 Report an Issue）。
 
@@ -566,7 +566,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 | # | 名稱 | 在哪一頁觸發 | 問題 | 選項 → 頁面 |
 |---|---|---|---|---|
-| 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 4 秒後（彈窗 Got it 後再 4 秒） | 1_070 / 1_065 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（第 3 次起 Try Again／‹ 回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
+| 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 1.5 秒後（彈窗 Got it 後再 1.5 秒） | 1_070 / 1_065 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（第 3 次起 Try Again／‹ 回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
 | 1 | `wan` | 1_120 按 Get Started | WAN 偵測結果？ | 1 正常 → `wan-detecting` 1_130；2 沒有偵測到 WAN、要不到 IP、US SKU → `modem-wait-off` 1_034 E1（見 5.3b）；3 沒有偵測到 WAN → `wan-type` 1_125 |
 | 2 | `wanDetect` | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
 | 3 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |

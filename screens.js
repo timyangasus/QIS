@@ -1406,13 +1406,13 @@
           </div>
         </div>
       `,
-      // The app keeps searching while the user joins the SSID in iOS Settings. Demo: ~4 s in, ask the
+      // The app keeps searching while the user joins the SSID in iOS Settings. Demo: ~1.5 s in, ask the
       // 1_070 result (正常 → 1_080; IP mismatch → popup A / B over this page). Got it closes it and
-      // the search goes on, asking again ~4 s later
+      // the search goes on, asking again ~1.5 s later
       mount: el => {
         const alert = el.querySelector('.manual-ip-alert');
         let timer;
-        const search = () => { clearTimeout(timer); timer = setTimeout(() => window.QIS_decide('ip'), 4000); };
+        const search = () => { clearTimeout(timer); timer = setTimeout(() => window.QIS_decide('ip'), 1500); };
         manualIpAlert = page => {
           el.querySelector('.manual-ip-text').innerHTML = IP_ERROR_TEXT[page];
           alert.classList.add('show');
