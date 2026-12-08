@@ -269,7 +269,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - 流程：App 在背景持續搜尋路由器；使用者到 iOS 設定連上 SSID 後回 App，搜尋到就做和 1_070 一樣的檢查。**原型**：進頁約 1.5 秒跳出 DEMO 判斷 `ip`（和 1_070 共用）：
   - 正常 → `guide-1` 1_080（取代的方式換頁）。
   - 手機 IP mismatch → **停在本頁，跳出彈窗**（沿用 1_125 的 iOS 彈窗樣式）：標題 **Something went wrong**；第 1 次是 Page A 文字，第 2 次起是 Page B 的兩點條列（文字同 5.7a）；灰色按鈕 **Got it** → 關閉彈窗、留在本頁讓使用者重新連 Wi‑Fi，搜尋繼續（原型約 1.5 秒後再問一次）。彈窗出現時搜尋暫停，**背後的轉圈隱藏**（保留位置，版面不跳動），按 Got it 後才重新出現。
-- 手動入口本身就是「留在原頁重連」，彈窗會一直出現到成功為止；想改用 QR 掃描就按 ‹ 返回到 1_050（和 QR 入口的 Try Again 回到同一頁，兩種方式都從 1_050 出發）。
+- 手動入口本身就是「留在原頁重連」，彈窗會一直出現到成功為止；想改用 QR 掃描就按 ‹ 返回到 1_050。
 - 彈窗沒有 Report an Issue（原彈窗也沒有）；來源文件說連結在手動連線頁底下，但截圖裡沒有看到；**決定先不加**（本頁和彈窗都沒有 Report an Issue）。
 
 ### 5.7 `1_070` 偵測路由器 `detecting`
@@ -290,10 +290,12 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 第 2 次以上 | **1_072 Page B**：編號條列 ① Re-plug the cable from your upstream device’s LAN port to this router’s WAN port. ② Turn your phone’s Wi‑Fi off and on. |
 
 - 版型（`ipErrorPage()`，淺色、同 Setup Guide）：導覽列 ‹ 返回 + 「Setup Guide」（沒有 ?）；圖示（淺藍圓底＋藍色 Wi‑Fi 線條＋紅色 ! 小圓章，原稿是 emoji 示意）；藍色標題 **Something went wrong**；說明或條列；藍色膠囊 **Try Again**；下方文字連結 **Report an Issue**。
-- **Try Again 和 ‹ 返回不分次數都回 `qr-intro` 1_050**（用取代的方式），**不會自動重跑檢查**。1_050 同時有「啟用相機和掃描」和「手動 WiFi 連線」，讓使用者自己選要再掃一次還是改用手動；回 1_060 會直接開相機自動掃描，等於被推著用同一種方式重試。
+- **Try Again 和 ‹ 返回**（用取代的方式，**不會自動重跑檢查**）：
+  - QR 第 1、2 次失敗 → `qr-scan` 1_060，直接重新掃描。
+  - **QR 第 3 次起** → `qr-intro` 1_050。1_050 同時有「啟用相機和掃描」和「手動 WiFi 連線」，多次失敗後讓使用者自己選要再掃一次還是改用手動。
 - 一直失敗就一直循環，**不會放行到 1_080**；任何一次成功（判斷「正常」）就照常進 1_080，不受次數影響。
-- **規格變更紀錄**：① 原本第 3 次起直接放行到 1_080，但放行後 getinfo 仍會失敗、後面步驟會出錯，改成循環、不放行。② 原本第 1、2 次回 1_060、第 3 次起才回 1_050，改成一律回 1_050，規則較簡單，也同時兼顧 QR 和手動兩種連線方式。
-- Report an Issue → `feedback-consent` 1_345 → 同意 → 1_350 → **發送後回到原本的 1_071 / 1_072**（用取代的方式；該頁的 ‹ 返回一樣回 1_050）。
+- **規格變更紀錄**：① 原本第 3 次起直接放行到 1_080，但放行後 getinfo 仍會失敗、後面步驟會出錯，改成循環、不放行。② 曾改成一律回 1_050，後來決定**前 2 次仍回 1_060**（先讓使用者直接重掃），**第 3 次起才回 1_050**（給使用者改用手動的機會）。
+- Report an Issue → `feedback-consent` 1_345 → 同意 → 1_350 → **發送後回到原本的 1_071 / 1_072**（用取代的方式；該頁的 ‹ 返回依上面的次數規則）。
 - 手動與 QR **分開計數**（使用者決定）。兩者回到 1_010（含 RESET）都歸零；計數的生命週期（單次 QIS session 或 App 生命週期、重新進入是否歸零）**待 RD 確認**。
 
 ### 5.8 `1_080`–`1_110` 設定指南 `guide-1`～`guide-4`
@@ -566,7 +568,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 | # | 名稱 | 在哪一頁觸發 | 問題 | 選項 → 頁面 |
 |---|---|---|---|---|
-| 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 1.5 秒後（彈窗 Got it 後再 1.5 秒） | 1_070 / 1_065 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（Try Again／‹ 回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
+| 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 1.5 秒後（彈窗 Got it 後再 1.5 秒） | 1_070 / 1_065 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（Try Again／‹ 前 2 次回 1_060、第 3 次起回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
 | 1 | `wan` | 1_120 按 Get Started | WAN 偵測結果？ | 1 正常 → `wan-detecting` 1_130；2 沒有偵測到 WAN、要不到 IP、US SKU → `modem-wait-off` 1_034 E1（見 5.3b）；3 沒有偵測到 WAN → `wan-type` 1_125 |
 | 2 | `wanDetect` | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
 | 3 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
@@ -600,8 +602,8 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_060 | 啟用相機掃描 `qr-scan` | 把相機對準路由器上的 QR Code，掃到後系統詢問是否加入路由器的 Wi-Fi |
 | 1_065 | 手動 WiFi 連線 `manual-wifi` | 請使用者到手機 Wi‑Fi 設定連上路由器預設 SSID 後回 App；App 持續搜尋，IP mismatch 時跳出彈窗 A / B（Got it 留在本頁） |
 | 1_070 | 偵測路由器 `detecting` | 加入路由器的 Wi-Fi 後，App 正在搜尋 ASUS 路由器（約 2 秒後跳出判斷：正常／手機 IP mismatch） |
-| 1_071 | IP 錯誤 Page A `ip-error-1` | 手機 IP mismatch 第 1 次（QR 入口整頁）：手機 Wi‑Fi 關掉再開、重新連上路由器；Try Again／‹ 回 1_050 |
-| 1_072 | IP 錯誤 Page B `ip-error-2` | 手機 IP mismatch 第 2 次起（QR 入口整頁）：重插網路線（上層 LAN → 本機 WAN）＋手機 Wi‑Fi 重開；Try Again／‹ 回 1_050 循環 |
+| 1_071 | IP 錯誤 Page A `ip-error-1` | 手機 IP mismatch 第 1 次（QR 入口整頁）：手機 Wi‑Fi 關掉再開、重新連上路由器；Try Again／‹ 回 1_060 |
+| 1_072 | IP 錯誤 Page B `ip-error-2` | 手機 IP mismatch 第 2 次起（QR 入口整頁）：重插網路線（上層 LAN → 本機 WAN）＋手機 Wi‑Fi 重開；第 2 次 Try Again／‹ 回 1_060，第 3 次起回 1_050 循環 |
 | 1_080 | 設定指南 1/4 `guide-1` | 擺放位置：AiMesh 裝置要放在空曠處、平坦堅硬的表面上 |
 | 1_090 | 設定指南 2/4 `guide-2` | 保持距離：AiMesh 裝置之間距離 3 公尺以內 |
 | 1_100 | 設定指南 3/4 `guide-3` | 避免干擾：遠離使用 2.4GHz 頻段的家電和裝置 |
