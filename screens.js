@@ -1101,7 +1101,7 @@
       back: 'modem-wait-off',
       code: '1_037',
       name: 'E2 插回等 3 分半',
-      description: '未偵測到 WAN（Step 2 of 2）：插回數據機電源等 3.5 分鐘，不倒數；按 Waited 3.5 minutes 隨時可按，到 1_140',
+      description: '未偵測到 WAN（Step 2 of 2）：插回數據機電源等 3.5 分鐘，不倒數；按 Modem is ready 隨時可按，到 1_140',
       theme: 'light',
       render: () => waitPage({
         step: 'Step 2 of 2',
@@ -1109,7 +1109,7 @@
         art: pptArt(PPT_ART.plug),
         desc: 'Your modem needs a longer break to recognize your new router. Keep it unplugged for 3.5 minutes.',
         next: 'setup-ssid',
-        button: 'Waited 3.5 minutes',
+        button: 'Modem is ready',
       }),
       mount: mountStepArt,
     },
