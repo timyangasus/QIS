@@ -537,7 +537,7 @@
     </g>`;
 
   const PPT_ART = {
-    // 1. Plug pulls out of the wall and drops down, then a 3:00 min timer shows
+    // 1. Plug pulls out of the wall and drops down (1_033 / 1_052: no timer)
     unplug: (() => {
       const cord = (x, y) => `M241 186 Q246 196 262 196 H${x - 32} Q${x - 20} 196 ${x - 20} 184 V${y + 12} Q${x - 20} ${y} ${x - 8} ${y} H${x}`;
       const at = 'begin=".5s" dur="1.3s" fill="freeze" ' + SPLINE;
@@ -550,8 +550,7 @@
       ${pptPlug(PPT_PRONGS, move)}
       ${PPT_OUTLET(331, 37)}
       ${pptPlug(PPT_HEAD, move)}
-      ${PPT_MODEM_BACK(124, 142)}
-      ${PPT_TIMER(195, 84, '3:00', 2)}`;
+      ${PPT_MODEM_BACK(124, 142)}`;
     })(),
     // 2. Router + modem from the back: a cable comes out of the modem's LAN port (Modem LAN),
     //    runs under the shelf and plugs into the router's blue WAN port (Router WAN)
@@ -633,6 +632,8 @@
         </g>
       </g>`,
   };
+  // E1 1_034: same unplug clip, then the 3:00 min timer pops in
+  PPT_ART.unplugTimer = PPT_ART.unplug + PPT_TIMER(195, 84, '3:00', 2);
   const pptArt = svg => `<svg viewBox="0 0 390 230" width="390" height="230" aria-hidden="true">${svg}</svg>`;
 
   // Setup Guide node page: ZenWiFi cubes, floor line and the push-in power plug
@@ -736,8 +737,8 @@
   const SETUP_STEPS = [
     {
       art: pptArt(PPT_ART.unplug),
-      title: 'Unplug your cable or DSL modem.',
-      desc: 'Disconnect your old router and all other devices from the modem. Then unplug its power cable.',
+      title: 'Unplug your modem’s power.',
+      desc: 'Unplug the power cable from your cable or DSL modem. Then disconnect your old router and any other devices from the modem.',
       label: 'Modem is unplugged',
     },
     {
@@ -1045,7 +1046,7 @@
       back: 'series-zenwifi',
       code: '1_033',
       name: 'Step 1 拔下數據機電源',
-      description: '設定步驟 1：拔掉舊路由器和其他裝置，再拔數據機電源；按 Modem is unplugged',
+      description: '設定步驟 1：先拔數據機電源，再拔掉舊路由器和其他裝置；按 Modem is unplugged',
       theme: 'light',
       render: () => setupStep(0, 'modem-connect'),
       mount: mountStepArt,
@@ -1090,7 +1091,7 @@
       render: () => waitPage({
         step: 'Step 1 of 2',
         title: 'No Internet from modem',
-        art: pptArt(PPT_ART.unplug),
+        art: pptArt(PPT_ART.unplugTimer),
         desc: 'Unplug your modem’s power cable, then remove the Ethernet cable from the modem. Wait 3 minutes.',
         next: 'modem-wait-start',
         button: 'Off for 3 minutes',
