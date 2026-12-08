@@ -1286,12 +1286,6 @@ button {
 .btn-brand:active { background: var(--brand-pressed); }
 
 /* ── 設定步驟 1_033 / 1_035 / 1_036 / 1_040（Setup Guide 1_052–1_055）：一步一頁 ── */
-.step-count {
-  margin-top: 2px;
-  font-size: 13px;
-  color: #9aa3b2;
-}
-
 .guide-illust.step-illust { height: 250px; margin-top: 12px; align-items: center; cursor: pointer; }
 /* qis_1207 deck art: 390 × 230, full content width */
 .step-illust svg { width: 390px; max-width: 100%; height: auto; }

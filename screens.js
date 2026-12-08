@@ -468,7 +468,7 @@
   }
 
   // No countdown: the user says when the time is up, so the button can be tapped any time
-  function waitPage({ step, art, title, desc, note, next, button }) {
+  function waitPage({ art, title, desc, note, next, button }) {
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -477,7 +477,6 @@
       </header>
 
       <div class="guide-body">
-        <p class="step-count">${step}</p>
         <div class="guide-illust step-illust">${art}</div>
         <h2 class="guide-title">${title}</h2>
         ${desc ? `<p class="guide-desc">${desc}</p>` : ''}
@@ -1087,10 +1086,9 @@
       back: 'welcome',
       code: '1_034',
       name: 'E1 拔電等 3 分鐘',
-      description: '未偵測到 WAN（Step 1 of 2）：拔掉數據機電源、再拔數據機上的網路線，等 3 分鐘，不倒數；按 Off for 3 minutes 隨時可按，到 1_037',
+      description: '未偵測到 WAN 第 1 步：拔掉數據機電源、再拔數據機上的網路線，等 3 分鐘，不倒數；按 Off for 3 minutes 隨時可按，到 1_037',
       theme: 'light',
       render: () => waitPage({
-        step: 'Step 1 of 2',
         title: 'No Internet from your modem',
         art: pptArt(PPT_ART.unplugTimer),
         desc: 'We couldn’t detect an Internet connection from your modem. Unplug its power cable, then disconnect the Ethernet cable between the modem and your router. Wait 3 minutes.',
@@ -1104,10 +1102,9 @@
       back: 'modem-wait-off',
       code: '1_037',
       name: 'E2 插回等 3 分半',
-      description: '未偵測到 WAN（Step 2 of 2）：接回數據機網路線、插回電源，等 3.5 分鐘，不倒數；按 Modem is ready 隨時可按，到 1_140',
+      description: '未偵測到 WAN 第 2 步：接回數據機網路線、插回電源，等 3.5 分鐘，不倒數；按 Modem is ready 隨時可按，到 1_140',
       theme: 'light',
       render: () => waitPage({
-        step: 'Step 2 of 2',
         title: 'Plug your modem back in.',
         art: pptArt(PPT_ART.plugTimer),
         desc: 'Your modem needs a longer break to recognize your router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes.',
