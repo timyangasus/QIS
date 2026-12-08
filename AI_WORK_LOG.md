@@ -87,7 +87,7 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
 - **傳統作業預估工時**：約 3 小時（估算依據：6 頁插圖替換與動畫移植 1.5h、等待頁倒數版型調整 0.5h、測試與規格文件更新 1h；以一位前端工程師的一般作業流程估算）
 - **相關連結**：
   - Issue：無
-  - Commit：[726ea89](https://github.com/timyangasus/QIS/commit/726ea89)
+  - Commit：[726ea89](https://github.com/timyangasus/QIS/commit/726ea89)、[1f322cb](https://github.com/timyangasus/QIS/commit/1f322cb)（SPEC）
   - Figma：無（來源為使用者提供的 HTML 原型檔）
 - **完成狀態**：已完成（原型已更新並 push）
 - **Release 狀態**：未 Release（互動原型階段）
