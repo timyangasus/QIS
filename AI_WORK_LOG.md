@@ -271,18 +271,18 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - 從 git 歷史與 pre-setup prototype 整理 1_034 過去文案，提出 3 個版本；依使用者選擇，1_034 說明定為「Unplug your modem and keep it off for 3 minutes. It needs time without power to forget the old router.」，SPEC 同步。
   - 使用者指正 1_034 應說明先拔電源、再拔數據機上的網路線，然後等 3 分鐘；說明改為「Unplug your modem’s power cable, then remove the Ethernet cable from the modem. Wait 3 minutes.」，頁面描述與 SPEC 同步。
   - 1_037 說明對應改為「Your modem needs a longer break to recognize your new router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes.」，頁面描述與 SPEC 同步。插圖未改（1_034 仍只畫拔電源）。
-  - 1_033（與 1_052 共用）：標題改為「Unplug your modem’s power.」，說明改為「Unplug the power cable from your cable or DSL modem. Then disconnect your old router and any other devices from the modem.」；拔插頭動畫不再顯示 3:00 計時圈。E1 1_034 改用新增的 `unplugTimer`，保留計時圈。SPEC 5.3a、E1 表格、1_052 同步更新。依使用者指示先不 push。
-  - 1_036（與 1_054 共用）插回動畫同樣拿掉 3:30 計時圈；E2 1_037 改用新增的 `plugTimer` 保留計時圈。SPEC 5.3a、E2 表格同步。先不 push。
-  - 1_034 標題改為「No Internet from your modem」，說明改為「We couldn’t detect an Internet connection from your modem. Unplug its power cable, then disconnect the Ethernet cable between the modem and your router. Wait 3 minutes.」（使用者提供文案），SPEC 同步。先不 push。
-  - 1_037 說明「recognize your new router」拿掉 new（使用者考量：沿用舊路由器設定時寫 new 會很奇怪），SPEC 同步。先不 push。
-  - 1_034／1_037 移除「Step 1 of 2／Step 2 of 2」步驟指示（使用者指出 QIS 前面各頁都沒有標），一併刪除不再使用的 .step-count 樣式；頁面描述與 SPEC 5.5a 同步。先不 push。
+  - 1_033（與 1_052 共用）：標題改為「Unplug your modem’s power.」，說明改為「Unplug the power cable from your cable or DSL modem. Then disconnect your old router and any other devices from the modem.」；拔插頭動畫不再顯示 3:00 計時圈。E1 1_034 改用新增的 `unplugTimer`，保留計時圈。SPEC 5.3a、E1 表格、1_052 同步更新。依使用者指示
+  - 1_036（與 1_054 共用）插回動畫同樣拿掉 3:30 計時圈；E2 1_037 改用新增的 `plugTimer` 保留計時圈。SPEC 5.3a、E2 表格同步。
+  - 1_034 標題改為「No Internet from your modem」，說明改為「We couldn’t detect an Internet connection from your modem. Unplug its power cable, then disconnect the Ethernet cable between the modem and your router. Wait 3 minutes.」（使用者提供文案），SPEC 同步。
+  - 1_037 說明「recognize your new router」拿掉 new（使用者考量：沿用舊路由器設定時寫 new 會很奇怪），SPEC 同步。
+  - 1_034／1_037 移除「Step 1 of 2／Step 2 of 2」步驟指示（使用者指出 QIS 前面各頁都沒有標），一併刪除不再使用的 .step-count 樣式；頁面描述與 SPEC 5.5a 同步。
 - **UE Flow 與互動原型成果**：流程不變，1_033 只剩拔除舊路由器、其他裝置與數據機電源的說明。
 - **AI 協助的工作內容**：找出文字所在位置並修改；在瀏覽器預覽確認頁面已不顯示該句；更新 SPEC 與本紀錄，commit 並 push。
 - **實際工作時間**：未紀錄
 - **傳統作業預估工時**：約 1.25 小時（估算依據：多次文案修改與預覽確認 0.75h、歷史版本整理與提案 0.25h、規格文件更新 0.25h；以一位 UX 設計師的一般作業流程估算）
 - **相關連結**：
   - Issue：無
-  - Commit：[1409a59](https://github.com/timyangasus/QIS/commit/1409a59)、[595ff20](https://github.com/timyangasus/QIS/commit/595ff20)、[fb71fb6](https://github.com/timyangasus/QIS/commit/fb71fb6)、[d9fdc19](https://github.com/timyangasus/QIS/commit/d9fdc19)、[b06ced1](https://github.com/timyangasus/QIS/commit/b06ced1)、[fb19377](https://github.com/timyangasus/QIS/commit/fb19377)、[b1bd215](https://github.com/timyangasus/QIS/commit/b1bd215)、[5c116f7](https://github.com/timyangasus/QIS/commit/5c116f7)、[79073f7](https://github.com/timyangasus/QIS/commit/79073f7)、[2e5da31](https://github.com/timyangasus/QIS/commit/2e5da31)、[ad7e057](https://github.com/timyangasus/QIS/commit/ad7e057)、[aec96c7](https://github.com/timyangasus/QIS/commit/aec96c7)、[a27b214](https://github.com/timyangasus/QIS/commit/a27b214)（尚未 push）
+  - Commit：[1409a59](https://github.com/timyangasus/QIS/commit/1409a59)、[595ff20](https://github.com/timyangasus/QIS/commit/595ff20)、[fb71fb6](https://github.com/timyangasus/QIS/commit/fb71fb6)、[d9fdc19](https://github.com/timyangasus/QIS/commit/d9fdc19)、[b06ced1](https://github.com/timyangasus/QIS/commit/b06ced1)、[fb19377](https://github.com/timyangasus/QIS/commit/fb19377)、[b1bd215](https://github.com/timyangasus/QIS/commit/b1bd215)、[5c116f7](https://github.com/timyangasus/QIS/commit/5c116f7)、[79073f7](https://github.com/timyangasus/QIS/commit/79073f7)、[2e5da31](https://github.com/timyangasus/QIS/commit/2e5da31)、[ad7e057](https://github.com/timyangasus/QIS/commit/ad7e057)、[aec96c7](https://github.com/timyangasus/QIS/commit/aec96c7)、[a27b214](https://github.com/timyangasus/QIS/commit/a27b214)
   - Figma：無
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
