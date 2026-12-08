@@ -200,7 +200,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖（簡報） | 按鈕 |
 |---|---|---|---|---|---|
 | 1_034 E1 | Step 1 of 2 | No Internet from modem | Unplug your modem’s power cable, then remove the Ethernet cable from the modem. Wait 3 minutes. | 同 1_033 `unplug`（拔插頭 → 3:00 min 計時圈） | **Off for 3 minutes** → 1_037 |
-| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem needs a longer break to recognize your new router. Plug it back in and wait 3.5 minutes. | 同 1_036 `plug`（插回 → 燈號亮 → 3:30 min 計時圈） | **Modem is ready** → 1_140 |
+| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem needs a longer break to recognize your new router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes. | 同 1_036 `plug`（插回 → 燈號亮 → 3:30 min 計時圈） | **Modem is ready** → 1_140 |
 
 - **不倒數、不擋**：原型的按鈕是「Continue in 2:59」倒數完才能按，這裡**不照做**——頁面上沒有倒數，等待時間寫在說明文字裡，由使用者自己確認；按鈕一進頁就是藍色、隨時可按。按鈕字級同其他頁（22 pt）。
 
@@ -589,7 +589,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_034 | E1 拔電等 3 分鐘 `modem-wait-off` | 未偵測到 WAN（Step 1 of 2）：拔掉數據機電源、再拔數據機上的網路線，等 3 分鐘，不倒數，按鈕 Off for 3 minutes 隨時可按 |
 | 1_035 | Step 2 連接網路線 `modem-connect` | 設定步驟 2：用網路線從數據機的 LAN 埠接到路由器的 WAN 埠 |
 | 1_036 | Step 3 插回數據機電源 `modem-plug` | 設定步驟 3：插回數據機電源，等數據機就緒 |
-| 1_037 | E2 插回等 3 分半 `modem-wait-start` | 未偵測到 WAN（Step 2 of 2）：插回數據機電源等 3.5 分鐘，不倒數，按鈕 Modem is ready 隨時可按，到 1_140 |
+| 1_037 | E2 插回等 3 分半 `modem-wait-start` | 未偵測到 WAN（Step 2 of 2）：接回數據機網路線、插回電源，等 3.5 分鐘，不倒數，按鈕 Modem is ready 隨時可按，到 1_140 |
 | 1_040 | Step 4 開啟路由器、確認燈號 `led-check` | 設定步驟 4：打開路由器電源，看燈號從呼吸綠燈變成恆亮藍燈 |
 | 1_050 | QR Code 找裝置 `qr-intro` | 說明路由器上的 QR Code 在哪裡，選擇用相機掃描或手動連 WiFi |
 | 1_051 | Setup Guide 1/6 `setup-guide` | 1_050 的 ? → Setup Guide：準備物品（數據機、路由器、電源線、網路線），扁平重畫圖依序浮現 |
