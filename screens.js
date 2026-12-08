@@ -605,8 +605,7 @@
           <circle r="12" fill="#3cb878"/>
           <path d="M-5 0 L-1.5 3.8 L5.5 -3.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
-      </g>
-      ${PPT_TIMER(144, 52, '3:30', 3.1)}`;
+      </g>`;
     })(),
     // 4. Router plugged in; an ON switch bubble pops; the light breathes green, then turns solid blue
     power: `
@@ -634,6 +633,8 @@
   };
   // E1 1_034: same unplug clip, then the 3:00 min timer pops in
   PPT_ART.unplugTimer = PPT_ART.unplug + PPT_TIMER(195, 84, '3:00', 2);
+  // E2 1_037: same plug-in clip, then the 3:30 min timer pops in
+  PPT_ART.plugTimer = PPT_ART.plug + PPT_TIMER(144, 52, '3:30', 3.1);
   const pptArt = svg => `<svg viewBox="0 0 390 230" width="390" height="230" aria-hidden="true">${svg}</svg>`;
 
   // Setup Guide node page: ZenWiFi cubes, floor line and the push-in power plug
@@ -1108,7 +1109,7 @@
       render: () => waitPage({
         step: 'Step 2 of 2',
         title: 'Plug your modem back in.',
-        art: pptArt(PPT_ART.plug),
+        art: pptArt(PPT_ART.plugTimer),
         desc: 'Your modem needs a longer break to recognize your new router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes.',
         next: 'setup-ssid',
         button: 'Modem is ready',

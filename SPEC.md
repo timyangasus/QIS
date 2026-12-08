@@ -183,7 +183,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 |---|---|---|---|---|---|
 | 1_033 | 1 | Unplug your modem’s power. | Unplug the power cable from your cable or DSL modem. Then disconnect your old router and any other devices from the modem. | `unplug`：數據機背面（藍色 WAN + 3 個黃色 LAN 孔、電源孔），插頭從牆上插座拔出、往下掉（0.5–1.8 秒）；**不顯示計時圈**（此步不需等待） | Modem is unplugged → 1_035 |
 | 1_035 | 2 | Connect modem to your router. | Use a network cable from the modem’s LAN port to your router’s WAN port. | `cable`：左邊路由器背面、右邊數據機背面；網路頭插在數據機 LAN 孔，跳出黃色「Modem LAN」標籤（0.9 秒）→ 網路線從架子下方畫到路由器（1.4–2.7 秒）→ 跳出藍色「Router WAN」標籤 | Cable connected → 1_036 |
-| 1_036 | 3 | Plug the modem back in. | Reconnect the power cable and wait until the modem is ready. | `plug`：數據機正面（燈條 5 顆燈），插頭推進插座（0.4–1.2 秒）→ 上方小轉圈、燈號依序亮綠 → 綠色勾勾（2.7 秒）→「3:30 min」計時圈 | Modem is ready → 1_040 |
+| 1_036 | 3 | Plug the modem back in. | Reconnect the power cable and wait until the modem is ready. | `plug`：數據機正面（燈條 5 顆燈），插頭推進插座（0.4–1.2 秒）→ 上方小轉圈、燈號依序亮綠 → 綠色勾勾（2.7 秒）；**不顯示計時圈** | Modem is ready → 1_040 |
 | 1_040 | 4 | Power on your router and check the LED light. | 燈號說明（照簡報，色塊之間沒有箭頭）：綠色呼吸色塊 `#01feaf` **Breathing Green** / Your router is starting up. Please wait until the light becomes solid. → 藍色色塊 `#006cdf` **Solid Blue** / Ready for setup. | `power`：ZenWiFi 方塊正面（ASUS 字樣）、電源已插上，藍色對話泡泡跳出 ON 開關，燈號呼吸綠 → 2.6 秒變恆亮藍 | The light is solid blue → 1_050；下方文字連結 It is not solid blue light. → `led-not-blue`（待提供） |
 
 - **簡報文字修正**（和使用者說明過）：
@@ -200,7 +200,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖（簡報） | 按鈕 |
 |---|---|---|---|---|---|
 | 1_034 E1 | Step 1 of 2 | No Internet from modem | Unplug your modem’s power cable, then remove the Ethernet cable from the modem. Wait 3 minutes. | `unplugTimer`：同 1_033 拔插頭動畫，之後跳出「3:00 min」計時圈（藍色弧線持續轉） | **Off for 3 minutes** → 1_037 |
-| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem needs a longer break to recognize your new router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes. | 同 1_036 `plug`（插回 → 燈號亮 → 3:30 min 計時圈） | **Modem is ready** → 1_140 |
+| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem needs a longer break to recognize your new router. Reconnect the Ethernet cable to the modem, plug the power back in, and wait 3.5 minutes. | `plugTimer`：同 1_036 插回動畫（燈號亮 → 綠勾），之後跳出「3:30 min」計時圈 | **Modem is ready** → 1_140 |
 
 - **不倒數、不擋**：原型的按鈕是「Continue in 2:59」倒數完才能按，這裡**不照做**——頁面上沒有倒數，等待時間寫在說明文字裡，由使用者自己確認；按鈕一進頁就是藍色、隨時可按。按鈕字級同其他頁（22 pt）。
 
