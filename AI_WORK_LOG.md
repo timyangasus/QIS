@@ -254,3 +254,23 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：無
 - **完成狀態**：已完成（原型已更新並 push）
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-08｜1_033 移除備用電池提示
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者要求移除 Step 1（1_033）說明中的「Backup battery inside? Remove it too.」。
+- **完成項目**：
+  - screens.js 1_033 說明文字刪除該句；頁面描述同步拿掉「有備用電池也取出」。
+  - SPEC.md 步驟表與頁碼表同步更新。
+- **UE Flow 與互動原型成果**：流程不變，1_033 只剩拔除舊路由器、其他裝置與數據機電源的說明。
+- **AI 協助的工作內容**：找出文字所在位置並修改；在瀏覽器預覽確認頁面已不顯示該句；更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 0.25 小時（估算依據：文案修改與預覽確認 0.1h、規格文件更新 0.15h；以一位 UX 設計師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：[1409a59](https://github.com/timyangasus/QIS/commit/1409a59)
+  - Figma：無
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）
