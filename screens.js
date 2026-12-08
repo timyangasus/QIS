@@ -359,11 +359,10 @@
 
 
   // 1_070 → phone IP mismatch: how many times this run fell into it. 1st → Page A 1_071,
-  // 2nd and later → Page B 1_072. From the 3rd on, Page B loops back to 1_050 (Try Again and ‹)
-  // instead of 1_060, so setup never carries on with a bad IP; a good scan still goes on as usual.
+  // 2nd and later → Page B 1_072. Both send Try Again / ‹ back to 1_050, where the user picks
+  // QR scan or manual Wi‑Fi again; setup never carries on with a bad IP, a good result goes on as usual.
   // Cleared on 1_010 (also by RESET)
   let IP_MISMATCH = 0;
-  const ipLoop = () => IP_MISMATCH >= 3;
   // Manual Wi‑Fi entry 1_065 sets this while it shows: there the error is a popup over the page
   // (Got it → stay and reconnect) instead of a full page. Same count as the QR entry (scope 待 RD)
   let manualIpAlert = null;
@@ -405,8 +404,8 @@
       <circle cx="88" cy="86" r="14" fill="#e5413b" stroke="#fff" stroke-width="3"/>
       <path d="M88 78 v9" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="88" cy="93" r="2.2" fill="#fff"/>
     </svg>`;
-  // QR entry: full page (Setup Guide). Try Again / Back → 1_060 to scan again (from the 3rd time:
-  // → 1_050, both through the screen's back, replacing this page); nothing re-runs by itself
+  // QR entry: full page (Setup Guide). Try Again / Back → 1_050 (through the screen's back, replacing
+  // this page) to pick QR scan or manual Wi‑Fi again; nothing re-runs by itself
   const ipErrorPage = body => `
     <header class="navbar navbar-guide">
       <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
@@ -418,7 +417,7 @@
       <h2 class="guide-title">Something went wrong</h2>
       ${body}
       <div class="step-actions">
-        <button class="btn-brand" data-go="${ipLoop() ? 'back' : 'qr-scan'}" data-label="Try Again">Try Again</button>
+        <button class="btn-brand" data-go="back" data-label="Try Again">Try Again</button>
         <button class="guide-link" data-go="feedback-consent" data-label="Report an Issue">Report an Issue</button>
       </div>
     </div>`;
@@ -1455,20 +1454,20 @@
     },
     {
       id: 'ip-error-1',
-      back: 'qr-scan',
+      back: 'qr-intro',
       code: '1_071',
       name: 'IP 錯誤 Page A（第 1 次）',
-      description: '手機 IP mismatch 第 1 次（QR 入口整頁）：請手機 Wi‑Fi 關掉再開、重新連上路由器；Try Again 回 1_060 重新掃描',
+      description: '手機 IP mismatch 第 1 次（QR 入口整頁）：請手機 Wi‑Fi 關掉再開、重新連上路由器；Try Again／‹ 回 1_050 重新選擇掃描或手動連線',
       theme: 'light',
       mount: () => { FEEDBACK_RETURN = 'ip-error-1'; },
       render: () => ipErrorPage('<p class="guide-desc ip-error-desc">Turn your phone’s Wi‑Fi off, then turn it back on and reconnect to your router.</p>'),
     },
     {
       id: 'ip-error-2',
-      get back() { return ipLoop() ? 'qr-intro' : 'qr-scan'; },
+      back: 'qr-intro',
       code: '1_072',
       name: 'IP 錯誤 Page B（第 2 次起）',
-      description: '手機 IP mismatch 第 2 次起（QR 入口整頁）：① 重插網路線（上層裝置 LAN → 本機 WAN）② 手機 Wi‑Fi 關掉再開；第 2 次 Try Again 回 1_060 重新掃描，第 3 次起 Try Again／‹ 回 1_050，一直循環到掃描成功',
+      description: '手機 IP mismatch 第 2 次起（QR 入口整頁）：① 重插網路線（上層裝置 LAN → 本機 WAN）② 手機 Wi‑Fi 關掉再開；Try Again／‹ 回 1_050 重新選擇掃描或手動連線，一直循環到成功',
       theme: 'light',
       mount: () => { FEEDBACK_RETURN = 'ip-error-2'; },
       render: () => ipErrorPage(`
@@ -2382,7 +2381,7 @@
       title: '1_070 / 1_065 偵測結果？',
       options: [
         { label: '正常 · 找到路由器', short: '正常', value: 'ok', action: () => location.replace('#guide-1') },
-        { label: '手機 IP mismatch（QR：第 1 次 → Page A、第 2 次起 → Page B，第 3 次起 Try Again 回 1_050 循環；手動 1_065：彈窗 A / B，Got it 留在原頁）', short: 'IP mismatch', value: 'mismatch', action: ipMismatch },
+        { label: '手機 IP mismatch（QR：第 1 次 → Page A、第 2 次起 → Page B，Try Again 回 1_050 循環；手動 1_065：彈窗 A / B，Got it 留在原頁）', short: 'IP mismatch', value: 'mismatch', action: ipMismatch },
       ],
     },
     wan: {
