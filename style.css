@@ -3112,3 +3112,58 @@ button {
 .diag-part b { display: block; margin-bottom: 3px; font-size: 13.5px; color: #d95b47; }
 .diag-box.warn .diag-part b { color: #e8821f; }
 .diag-part span { display: block; font-size: 12.5px; line-height: 1.5; color: #7c7c7c; }
+
+/* ── 1_065 手動 WiFi 連線 ── */
+.manual-body {
+  flex: 1;
+  padding: 96px 24px 40px 28px;
+  overflow-y: auto;
+}
+
+.manual-title { font-size: 21px; color: var(--brand); }
+.manual-spinner { margin: 10px auto 18px; }
+
+.manual-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 26px;
+  font-size: 17px;
+  line-height: 23px;
+  color: #333;
+}
+.manual-step svg { flex: none; margin-top: 2px; }
+.manual-ssid-label { margin-top: 18px; color: var(--brand); }
+
+.manual-settings {
+  margin: -4px -4px 26px 6px;
+  padding: 10px 12px 12px;
+  background: #f0f0f4;
+  font-size: 13px;
+  color: #111;
+}
+.manual-settings-head { position: relative; padding: 6px 0 12px; text-align: center; font-weight: 600; }
+.manual-settings-back {
+  position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+  font-size: 22px; line-height: 28px; font-weight: 400;
+}
+.manual-settings-group { padding: 0 14px; border-radius: 14px; background: #fff; }
+.manual-settings-row { display: flex; align-items: center; height: 40px; gap: 6px; }
+.manual-settings-row + .manual-settings-row { border-top: 1px solid #ddd; }
+.manual-settings-row > span:first-child:not(.manual-check) { flex: 1; }
+.manual-toggle { width: 42px; height: 24px; border-radius: 12px; background: #34c759; position: relative; }
+.manual-toggle::after { content: ''; position: absolute; right: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.manual-check { width: 14px; color: var(--brand); font-weight: 600; }
+.manual-ssid { flex: 1; color: #888; }
+.manual-ssid i { font-style: normal; filter: blur(2.5px); }
+.manual-net-icons { font-size: 11px; }
+.manual-net-icons b { margin-left: 4px; font-size: 16px; font-weight: 400; color: var(--brand); }
+.manual-settings-caption { margin: 8px 14px 6px; color: #999; filter: blur(2.5px); }
+
+/* IP mismatch popup on 1_065 (reuses the 1_125 alert card) */
+.manual-ip-text { margin: 12px 10px 20px; font-size: 17px; line-height: 24px; color: #6b6b6b; }
+.manual-alert-steps { padding-left: 20px; }
+.manual-alert-steps li + li { margin-top: 8px; }
+.wan-alert-card .manual-ip-text p { margin: 0; font-size: inherit; line-height: inherit; }

@@ -364,9 +364,36 @@
   // Cleared on 1_010 (also by RESET)
   let IP_MISMATCH = 0;
   const ipLoop = () => IP_MISMATCH >= 3;
+  // Manual Wi‑Fi entry 1_065 sets this while it shows: there the error is a popup over the page
+  // (Got it → stay and reconnect) instead of a full page. Same count as the QR entry (scope 待 RD)
+  let manualIpAlert = null;
   const ipMismatch = () => {
     IP_MISMATCH += 1;
+    if (manualIpAlert) return manualIpAlert(IP_MISMATCH === 1 ? 'a' : 'b');
     location.replace(`#${IP_MISMATCH === 1 ? 'ip-error-1' : 'ip-error-2'}`);
+  };
+  const IP_ERROR_TEXT = {
+    a: '<p>Turn your phone’s Wi‑Fi off, then turn it back on and reconnect to your router.</p>',
+    b: `<ol class="manual-alert-steps">
+          <li>Re-plug the cable from your upstream device’s LAN port to this router’s WAN port.</li>
+          <li>Turn your phone’s Wi‑Fi off and on.</li>
+        </ol>`,
+  };
+  const MANUAL_ICON = {
+    settings: `<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="#7a7a7a"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="1.6 1.6"/>
+      <circle cx="20" cy="20" r="12" fill="#fff"/><circle cx="20" cy="20" r="9.5" fill="#555"/>
+      <g fill="#fff"><path d="M20 20 L18.6 11.5 h2.8 Z"/><path d="M20 20 L27.4 24.3 l-1.4 2.4 Z"/><path d="M20 20 L14 26.7 l-2.4-1.4 Z"/></g>
+      <circle cx="20" cy="20" r="2.6" fill="#fff"/><circle cx="20" cy="20" r="1.3" fill="#555"/>
+    </svg>`,
+    wifi: `<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" fill="none" stroke="#1a1a1a" stroke-width="4.4" stroke-linecap="round">
+      <path d="M5 16a21 21 0 0 1 30 0"/><path d="M10.5 22a13 13 0 0 1 19 0"/><path d="M16 27.6a5.6 5.6 0 0 1 8 0" /><circle cx="20" cy="32" r="1.6" fill="#1a1a1a" stroke="none"/>
+    </svg>`,
+    router: `<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+      <rect x="2" y="24" width="36" height="10" rx="2" fill="#1a1a1a"/><rect x="5" y="28" width="12" height="2" rx="1" fill="#fff"/><rect x="21" y="28" width="12" height="2" rx="1" fill="#fff"/>
+      <path d="M26 24 V12" stroke="#1a1a1a" stroke-width="2.4"/>
+      <g fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"><path d="M21 9a7 7 0 0 1 10 0"/><path d="M18.5 6a11 11 0 0 1 15 0"/></g>
+    </svg>`,
   };
   const IP_ERROR_ICON = `
     <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
@@ -1333,6 +1360,69 @@
       },
     },
     {
+      id: 'manual-wifi',
+      back: 'qr-intro',
+      code: '1_065',
+      name: '手動 WiFi 連線',
+      description: '手動連線：請使用者到手機的 Wi‑Fi 設定，連上路由器預設的 SSID 後回到 App；App 一直在背景搜尋路由器，連上 IP 不對時跳出彈窗',
+      theme: 'light',
+      render: () => `
+        <header class="navbar">
+          <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
+          <h1 class="navbar-title">Connect to ASUS Router</h1>
+        </header>
+
+        <div class="manual-body">
+          <p class="manual-title">Be ready to search...</p>
+          <span class="ios-spinner manual-spinner" role="progressbar" aria-label="搜尋中">${'<i></i>'.repeat(8)}</span>
+
+          <div class="manual-step">${MANUAL_ICON.settings}<p>1. Open your mobile device's wireless settings.</p></div>
+          <div class="manual-step">${MANUAL_ICON.wifi}<div>
+            <p>2. Find the default ASUS network name(SSID) and connect.</p>
+            <p class="manual-ssid-label">Default Network Name(SSID)</p>
+            <p>ASUS / ASUS_XX /<br>ASUS_XX_2G / RT_XX</p>
+          </div></div>
+
+          <div class="manual-settings" aria-hidden="true">
+            <div class="manual-settings-head"><span class="manual-settings-back">‹</span>Wi-Fi</div>
+            <div class="manual-settings-group">
+              <div class="manual-settings-row"><span>Wi-Fi</span><span class="manual-toggle"></span></div>
+              <div class="manual-settings-row manual-settings-net"><span class="manual-check">✓</span><span class="manual-ssid">ASUS_XX <i>Home</i></span>${'<span class="manual-net-icons">🔒 <b>ⓘ</b></span>'}</div>
+            </div>
+            <p class="manual-settings-caption">My Networks</p>
+            <div class="manual-settings-group">
+              <div class="manual-settings-row manual-settings-net"><span class="manual-check"></span><span class="manual-ssid">ASUS_XX <i>Home</i></span>${'<span class="manual-net-icons">🔒 <b>ⓘ</b></span>'}</div>
+            </div>
+          </div>
+
+          <div class="manual-step">${MANUAL_ICON.router}<p>3. After a successful connection to the SSID, return to ASUS Router App.</p></div>
+        </div>
+
+        <div class="wan-type-alert manual-ip-alert" role="alertdialog" aria-labelledby="manual-ip-title">
+          <div class="wan-alert-card">
+            <h2 id="manual-ip-title">Something went wrong</h2>
+            <div class="manual-ip-text"></div>
+            <button class="wan-alert-ok">Got it</button>
+          </div>
+        </div>
+      `,
+      // The app keeps searching while the user joins the SSID in iOS Settings. Demo: ~4 s in, ask the
+      // 1_070 result (正常 → 1_080; IP mismatch → popup A / B over this page). Got it closes it and
+      // the search goes on, asking again ~4 s later
+      mount: el => {
+        const alert = el.querySelector('.manual-ip-alert');
+        let timer;
+        const search = () => { clearTimeout(timer); timer = setTimeout(() => window.QIS_decide('ip'), 4000); };
+        manualIpAlert = page => {
+          el.querySelector('.manual-ip-text').innerHTML = IP_ERROR_TEXT[page];
+          alert.classList.add('show');
+        };
+        el.querySelector('.wan-alert-ok').addEventListener('click', () => { alert.classList.remove('show'); search(); });
+        search();
+        return () => { clearTimeout(timer); manualIpAlert = null; };
+      },
+    },
+    {
       id: 'detecting',
       back: 'qr-scan',
       code: '1_070',
@@ -2284,10 +2374,10 @@
     ip: {
       index: 0,
       label: '路由器偵測',
-      title: '1_070 偵測結果？',
+      title: '1_070 / 1_065 偵測結果？',
       options: [
         { label: '正常 · 找到路由器', short: '正常', value: 'ok', action: () => location.replace('#guide-1') },
-        { label: '手機 IP mismatch（第 1 次 → Page A、第 2 次起 → Page B；第 3 次起 Try Again 回 1_050 循環）', short: 'IP mismatch', value: 'mismatch', action: ipMismatch },
+        { label: '手機 IP mismatch（QR：第 1 次 → Page A、第 2 次起 → Page B，第 3 次起 Try Again 回 1_050 循環；手動 1_065：彈窗 A / B，Got it 留在原頁）', short: 'IP mismatch', value: 'mismatch', action: ipMismatch },
       ],
     },
     wan: {

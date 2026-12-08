@@ -216,7 +216,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 分隔線 | 寬 341，`--divider` | — |
 | 說明 | 「在您的 ASUS 路由器上可以找到 QR Code。」＋ 1. 在可拆除的透明塑膠環上。 2. 在背面/底部的標籤上。（16 pt） | — |
 | 啟用相機和掃描 | 白色膠囊按鈕 + QR 圖示 | → `qr-scan` 1_060（主要流程） |
-| 手動 WiFi 連線 | 白色膠囊按鈕 + WiFi 圖示 | → `manual-wifi`（待提供） |
+| 手動 WiFi 連線 | 白色膠囊按鈕 + WiFi 圖示 | → `manual-wifi` 1_065（見 5.6a） |
 | 設定指南 | 小文字連結 | → `setup-guide` 1_051 |
 
 ### 5.5a `1_050` 的 ? 說明：選單、Setup Guide `1_051`–`1_055`、`1_057`、LED Guide `1_056`
@@ -248,7 +248,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 副標 | 「將相機對準 QR Code。」17 pt，藍色 | — |
 | 相機畫面 | 331 × 331 方形，用 HTML/CSS 模擬相機畫面：近拍白色路由器機身，上面貼著白色 QR Code 標籤（25 × 25 仿真 QR，不能掃，下方寫 SSID: ASUS_14_BT8）；畫面略為模糊並輕微晃動，像手拿手機在對焦；四角綠色框，綠色掃描線上下移動。掃到時畫面停止晃動、變清楚，掃描線消失，黃色偵測框縮放框住 QR Code | 點一下 → 立刻模擬掃到 |
 | 說明 | 置中 15 pt：QR Code 位置（同 1_050）＋「確定您在光線充足的環境下進行掃描。」 | — |
-| 手動 WiFi 連線 | 白色膠囊按鈕，寬 277 | → `manual-wifi`（待提供） |
+| 手動 WiFi 連線 | 白色膠囊按鈕，寬 277 | → `manual-wifi` 1_065（見 5.6a） |
 
 **互動流程（模擬）**
 1. 進入頁面後，掃描線開始移動。
@@ -260,6 +260,18 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - **相機掃 QR Code**：PWA 可以做到（`getUserMedia` 開相機 + 解析 QR Code），但第一次要使用者允許相機權限。
 - **加入 Wi-Fi**：這個對話框是 iOS 原生 App 才能叫出來的（`NEHotspotConfiguration`），**網頁／PWA 沒有辦法自動連 Wi-Fi**。正式做成 PWA 時，這一步要改成「請使用者到 iPhone 設定 → Wi-Fi 手動連線到 ASUS_xx」的引導頁。原型階段先照 Figma 模擬。
 
+### 5.6a `1_065` 手動 WiFi 連線 `manual-wifi`
+- 來源：使用者提供的 App 截圖（Connect to ASUS Router）。從 1_050、1_060 的「手動 WiFi 連線」進來；‹ 返回 → 1_050。
+- 版面（照截圖，英文）：導覽列 ‹ 返回 + 藍色標題 **Connect to ASUS Router**；藍字 **Be ready to search...** + iOS 轉圈（一直在搜尋）；三個步驟，左邊圖示：
+  1. 齒輪（設定）圖示：Open your mobile device's wireless settings.
+  2. Wi‑Fi 圖示：Find the default ASUS network name(SSID) and connect. 下面藍字 **Default Network Name(SSID)**、ASUS / ASUS_XX / ASUS_XX_2G / RT_XX；接著是 iOS 設定 → Wi‑Fi 的示意圖（灰底，Wi‑Fi 開關開啟，已勾選 ASUS_XX，My Networks 下另一個 ASUS_XX；網路名稱後半和分類標題模糊處理，同截圖）。
+  3. 路由器圖示：After a successful connection to the SSID, return to ASUS Router App.
+- 流程：App 在背景持續搜尋路由器；使用者到 iOS 設定連上 SSID 後回 App，搜尋到就做和 1_070 一樣的檢查。**原型**：進頁約 4 秒跳出 DEMO 判斷 `ip`（和 1_070 共用）：
+  - 正常 → `guide-1` 1_080（取代的方式換頁）。
+  - 手機 IP mismatch → **停在本頁，跳出彈窗**（沿用 1_125 的 iOS 彈窗樣式）：標題 **Something went wrong**；第 1 次是 Page A 文字，第 2 次起是 Page B 的兩點條列（文字同 5.7a）；灰色按鈕 **Got it** → 關閉彈窗、留在本頁讓使用者重新連 Wi‑Fi，搜尋繼續（原型約 4 秒後再問一次）。
+- 手動入口本身就是「留在原頁重連」，所以**沒有 QR 入口第 3 次起回 1_050 的規則**，彈窗會一直出現到成功為止。
+- 彈窗沒有 Report an Issue（原彈窗也沒有）；來源文件說連結在手動連線頁底下，但截圖裡沒有看到，**待確認**是否要在本頁加 Report an Issue。
+
 ### 5.7 `1_070` 偵測路由器 `detecting`
 - Figma node：`711:107`
 - **淺色頁面**；導覽列：‹ 返回（→ 1_060）+ 標題「Detecting」（藍色）
@@ -269,7 +281,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.7a `1_071` / `1_072` 手機 IP mismatch（QR 入口）`ip-error-1` / `ip-error-2`
 - 來源：使用者提供的《QIS 增加IP錯誤error handle》（Phone IP Mismatch 錯誤處理改版）：原本單一頁訊息太複雜，拆成兩頁、依落入次數逐步提示，畫面上不顯示 SSID、IP。
 - 情境：手機已連上路由器 Wi‑Fi、偵測到 infoserver，但 HTTP getinfo API 失敗，檢查手機 IP 和路由器不在同一網段（mismatch）。
-- **這次只做 QR Code 入口的整頁版**；手動連線入口的彈窗版（Got it，疊在手動連線 Wi‑Fi 頁上）等手動連線頁做好再補。
+- QR Code 入口用**整頁版**（本節）；手動連線入口用**彈窗版**（疊在 1_065 上，見 5.6a）。
 - 落入次數（`IP_MISMATCH`）：每選一次 IP mismatch 加 1。
 
 | 落入次數 | 結果 |
@@ -282,7 +294,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - 第 1、2 次：Try Again 和 ‹ 返回都回 `qr-scan` 1_060，讓使用者重新掃描，**不會自動重跑檢查**。
 - **第 3 次起**：Try Again 和 ‹ 返回都回 `qr-intro` 1_050（用取代的方式），使用者從 QR Code 說明頁重新開始；任何一次掃描成功（1_070 判斷「正常」）就照常進 1_080，不受次數影響。**規格變更**：原本第 3 次起直接放行到 1_080，但放行後 getinfo 仍會失敗、後面步驟會出錯，所以改成循環、不放行。
 - Report an Issue → `feedback-consent` 1_345 → 同意 → 1_350 → **發送後回到原本的 1_071 / 1_072**（用取代的方式；該頁的 ‹ 返回依上面的次數規則）。
-- 計數範圍（單次 QIS session 或 App 生命週期、手動與 QR 是否合併、重新進入是否歸零）**待 RD 確認**；原型先用「回到 1_010（含 RESET）就歸零」。
+- 計數範圍（單次 QIS session 或 App 生命週期、手動與 QR 是否合併、重新進入是否歸零）**待 RD 確認**；原型先用「手動與 QR **合併計數**、回到 1_010（含 RESET）就歸零」。
 
 ### 5.8 `1_080`–`1_110` 設定指南 `guide-1`～`guide-4`
 - Figma node：`802:285`、`802:266`、`802:246`、`802:221`
@@ -554,7 +566,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 | # | 名稱 | 在哪一頁觸發 | 問題 | 選項 → 頁面 |
 |---|---|---|---|---|
-| 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出 | 1_070 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（第 3 次起 Try Again／‹ 回 1_050 循環，見 5.7a） |
+| 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 4 秒後（彈窗 Got it 後再 4 秒） | 1_070 / 1_065 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（第 3 次起 Try Again／‹ 回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
 | 1 | `wan` | 1_120 按 Get Started | WAN 偵測結果？ | 1 正常 → `wan-detecting` 1_130；2 沒有偵測到 WAN、要不到 IP、US SKU → `modem-wait-off` 1_034 E1（見 5.3b）；3 沒有偵測到 WAN → `wan-type` 1_125 |
 | 2 | `wanDetect` | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
 | 3 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
@@ -586,6 +598,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_056 | LED Guide `led-guide` | 1_050 的 ? → LED Guide：路由器正面燈號顏色代表的狀態 |
 | 1_057 | Setup Guide 6/6 `setup-guide-6` | 準備節點：放在 3 公尺內，開機等呼吸綠燈變恆亮藍燈（動畫輪播），Done 回 1_050 |
 | 1_060 | 啟用相機掃描 `qr-scan` | 把相機對準路由器上的 QR Code，掃到後系統詢問是否加入路由器的 Wi-Fi |
+| 1_065 | 手動 WiFi 連線 `manual-wifi` | 請使用者到手機 Wi‑Fi 設定連上路由器預設 SSID 後回 App；App 持續搜尋，IP mismatch 時跳出彈窗 A / B（Got it 留在本頁） |
 | 1_070 | 偵測路由器 `detecting` | 加入路由器的 Wi-Fi 後，App 正在搜尋 ASUS 路由器（約 2 秒後跳出判斷：正常／手機 IP mismatch） |
 | 1_071 | IP 錯誤 Page A `ip-error-1` | 手機 IP mismatch 第 1 次（QR 入口整頁）：手機 Wi‑Fi 關掉再開、重新連上路由器；Try Again 回 1_060 |
 | 1_072 | IP 錯誤 Page B `ip-error-2` | 手機 IP mismatch 第 2 次起（QR 入口整頁）：重插網路線（上層 LAN → 本機 WAN）＋手機 Wi‑Fi 重開；第 2 次 Try Again 回 1_060，第 3 次起 Try Again／‹ 回 1_050 循環 |
