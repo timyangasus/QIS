@@ -453,25 +453,154 @@
       </div>`;
   }
 
-  // Setup steps 1–4 and E1 / E2: illustrations from the QIS pre-setup prototype (300 × 270, looping CSS animation)
-  const PRE_HALO = '<circle cx="150" cy="130" r="115" fill="#e6f1fd"/><circle cx="150" cy="130" r="82" fill="#d6e9fc"/>';
-  const PRE_MODEM = (x, led = () => 'fill="#555d69"') => `<rect x="${x}" y="50" width="70" height="170" rx="10" fill="#2b323d"/><text x="${x + 35}" y="76" fill="#fff" font-size="11" text-anchor="middle" letter-spacing="2">MODEM</text>` +
-    [0, 1, 2, 3].map(i => `<circle cx="${x + 35}" cy="${100 + i * 26}" r="4" ${led(i)}/>`).join('');
-  const PRE_ROUTER = (x, color) => `<rect x="${x}" y="80" width="100" height="130" rx="12" fill="#fff" stroke="#8b93a1" stroke-width="2"/><text x="${x + 50}" y="188" fill="#a8adb8" font-size="12" text-anchor="middle" font-weight="700">ASUS</text><rect x="${x + 36}" y="198" width="28" height="5" rx="2" fill="${color}"/>`;
-  const PRE_OUTLET = '<rect x="220" y="85" width="62" height="70" rx="12" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><path d="M243 108v14M259 108v14" stroke="#555" stroke-width="4"/><circle cx="251" cy="138" r="3" fill="#555"/>';
-  const PRE_PLUG = (cls, cord) => `<g class="${cls}"><path d="${cord}" fill="none" stroke="#6b7280" stroke-width="6"/><rect x="186" y="112" width="26" height="20" rx="4" fill="#2b323d"/><path d="M212 117h9M212 127h9" stroke="#6b7280" stroke-width="3"/></g>`;
-  const PRE = {
-    S1: PRE_HALO + PRE_MODEM(45) + PRE_OUTLET + PRE_PLUG('pre-pull', 'M95 215C130 270 150 140 188 122'),
-    S2: PRE_MODEM(45) + '<path d="M95 218C130 265 190 220 225 205" fill="none" stroke="#6b7280" stroke-width="5"/><rect x="225" y="196" width="24" height="18" rx="4" fill="#2b323d"/><text x="215" y="120" text-anchor="middle" font-size="14" fill="#666" font-weight="700">POWER OFF</text>',
-    S34: '<circle class="pre-calm" cx="105" cy="135" r="100" fill="#cfe5fc"/>' +
-      [1, 2, 3].map(n => `<circle class="pre-ring pre-r${n}" cx="105" cy="135" r="100" fill="none" stroke="#57a0f2" stroke-width="3"/>`).join('') +
-      PRE_MODEM(70) + PRE_OUTLET + PRE_PLUG('pre-plugin', 'M120 215C150 270 160 140 188 122'),
-    P2: PRE_HALO + PRE_MODEM(35) + PRE_ROUTER(180, '#c9cfdb') + '<path class="pre-flow" d="M105 190C140 250 160 250 205 210" fill="none" stroke="#006ce1" stroke-width="5"/><text x="95" y="246" font-size="12" fill="#006ce1" font-weight="700" text-anchor="middle">LAN</text><text x="222" y="236" font-size="12" fill="#006ce1" font-weight="700" text-anchor="middle">WAN</text>',
-    LIGHT: PRE_ROUTER(100, '#00aaff'),
+  // Setup steps 1–4 and E1 / E2: redrawn from the qis_1207 deck (white line-art modem and ZenWiFi cube).
+  // SMIL timed from 0 like the deck's 5 s clips; plays once, then the timer arcs keep turning. Tap to replay
+  const SPLINE = 'calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1" keyTimes="0;.5;1"';
+  const PPT_FLOOR = (y = 204) => `<rect x="30" y="${y}" width="330" height="8" rx="4" fill="#e7e8e7"/>`;
+  const PPT_OUTLET = (x, y) => `
+    <rect x="${x}" y="${y}" width="30" height="42" rx="3" fill="#eaeaec" stroke="#dcdcdf"/>
+    <circle cx="${x + 15}" cy="${y + 21}" r="9" fill="#e4e5f7"/>
+    <rect x="${x + 11}" y="${y + 17}" width="2" height="7" rx="1" fill="#8d90a8"/><rect x="${x + 17}" y="${y + 17}" width="2" height="7" rx="1" fill="#8d90a8"/>`;
+  // Plug seen from the side, head at (0,0) pointing right; prongs and head are split so the outlet can sit between them
+  const PPT_PRONGS = '<rect x="10" y="-4" width="9" height="2" fill="#9a9a9a"/><rect x="10" y="2" width="9" height="2" fill="#9a9a9a"/>';
+  const PPT_HEAD = '<ellipse cx="2" cy="0" rx="8" ry="10" fill="#b4b4b4"/><rect x="-10" y="-4" width="6" height="8" rx="2" fill="#9f9f9f"/>';
+  const pptPlug = (part, moves) => `<g>${moves}${part}</g>`;
+  // Round "3:00 min" timer: track + a turning blue arc, pops in at `at` s
+  const PPT_TIMER = (cx, cy, label, at) => `
+    <g transform="translate(${cx} ${cy})" opacity="0">
+      <set attributeName="opacity" to="1" begin="${at}s" fill="freeze"/>
+      <g transform="scale(.6)">
+        <animateTransform attributeName="transform" type="scale" values=".6;1.06;1" keyTimes="0;.7;1" begin="${at}s" dur=".4s" fill="freeze"/>
+        <circle r="28" fill="#fff" stroke="#e1effd" stroke-width="5"/>
+        <circle r="28" fill="none" stroke="#006cdf" stroke-width="5" stroke-linecap="round" stroke-dasharray="48 128">
+          <animateTransform attributeName="transform" type="rotate" from="90" to="450" begin="${at}s" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+        <text y="1" text-anchor="middle" font-size="17" font-weight="500" fill="#333">${label}</text>
+        <text y="16" text-anchor="middle" font-size="12" font-weight="500" fill="#333">min</text>
+      </g>
+    </g>`;
+  // Modem seen from the back (ports), used on steps 1 and 2
+  const PPT_MODEM_BACK = (x, y, s = 1) => `
+    <g transform="translate(${x} ${y}) scale(${s})">
+      <path d="M8 0 H130 Q138 0 140 8 L146 54 Q147 63 138 63 H6 Q-3 63 -2 54 L2 8 Q3 0 8 0 Z" fill="#f7f7f7" stroke="#8f8f8f" stroke-width="1.2"/>
+      <path d="M34 6 H103 M34 10.5 H103 M34 15 H103" stroke="#c9c9c9" stroke-width="1.6"/>
+      <rect x="8" y="26" width="128" height="28" rx="3" fill="#3d3d3d"/>
+      <rect x="18" y="35" width="11" height="9" rx="1.5" fill="#3cb5fb"/>
+      ${[40, 58, 76].map(px => `<rect x="${px}" y="35" width="11" height="9" rx="1.5" fill="#fdcb55"/>`).join('')}
+      <circle cx="116" cy="40" r="6" fill="#bdbdbd" stroke="#e0e0e0" stroke-width="2"/><circle cx="116" cy="40" r="1.8" fill="#3d3d3d"/>
+    </g>`;
+  // Modem seen from the front (light bar), used on step 3
+  const PPT_MODEM_FRONT = leds => `
+    <path d="M86 142 H208 Q216 142 218 150 L222 196 Q223 205 214 205 H80 Q71 205 72 196 L76 150 Q78 142 86 142 Z" fill="#f7f7f7" stroke="#8f8f8f" stroke-width="1.2"/>
+    <path d="M112 149 H182 M112 153.5 H182 M112 158 H182" stroke="#c9c9c9" stroke-width="1.6"/>
+    <rect x="96" y="185" width="102" height="10" rx="3" fill="#3d3d3d"/>
+    ${[110, 128, 146, 164, 182].map(leds).join('')}`;
+  // ZenWiFi cube, front (ASUS + light) or back (ports)
+  const PPT_CUBE = (x, y, w, h, inner) => `
+    <g transform="translate(${x} ${y})">
+      <rect x="4" y="${h - 4}" width="${w - 8}" height="8" rx="3" fill="#dcdcdc"/>
+      <rect width="${w}" height="${h}" rx="10" fill="#f6f6f6" stroke="#9c9c9c" stroke-width="1.2"/>
+      ${inner}
+    </g>`;
+
+  const PPT_ART = {
+    // 1. Plug pulls out of the wall and drops down, then a 3:00 min timer shows
+    unplug: (() => {
+      const cord = (x, y) => `M241 186 Q246 196 262 196 H${x - 32} Q${x - 20} 196 ${x - 20} 184 V${y + 12} Q${x - 20} ${y} ${x - 8} ${y} H${x}`;
+      const at = 'begin=".5s" dur="1.3s" fill="freeze" ' + SPLINE;
+      const move = `<animateTransform attributeName="transform" type="translate" values="342 58;306 58;310 112" ${at}/>`;
+      return `
+      ${PPT_FLOOR()}
+      <path d="${cord(342, 58)}" fill="none" stroke="#929392" stroke-width="2.4" stroke-linecap="round">
+        <animate attributeName="d" values="${cord(342, 58)};${cord(306, 58)};${cord(310, 112)}" ${at}/>
+      </path>
+      ${pptPlug(PPT_PRONGS, move)}
+      ${PPT_OUTLET(331, 37)}
+      ${pptPlug(PPT_HEAD, move)}
+      ${PPT_MODEM_BACK(124, 142)}
+      ${PPT_TIMER(195, 84, '3:00', 2)}`;
+    })(),
+    // 2. Router + modem from the back: a cable comes out of the modem's LAN port (Modem LAN),
+    //    runs under the shelf and plugs into the router's blue WAN port (Router WAN)
+    cable: `
+      <rect x="0" y="144" width="390" height="10" fill="#e7e8e7"/>
+      ${PPT_CUBE(30, 34, 112, 108, `
+        <rect x="12" y="88" width="90" height="15" rx="3" fill="#3d3d3d"/>
+        ${[19, 37, 55].map(px => `<rect x="${px}" y="91" width="11" height="9" rx="1.5" fill="#fdcb55"/>`).join('')}
+        <rect x="79" y="91" width="11" height="9" rx="1.5" fill="#3cb5fb"/>`)}
+      ${PPT_MODEM_BACK(196, 70, 1.12)}
+      <path d="M359 128 H390" stroke="#929392" stroke-width="2.4"/>
+      <path d="M246 150 V166 Q246 178 234 178 H128 Q115 178 115 166 V150" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#8a8a8a" stroke-width="2.6" stroke-linecap="round">
+        <animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.4s" dur="1.3s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
+      </path>
+      <g opacity="0"><set attributeName="opacity" to="1" begin=".4s" fill="freeze"/>
+        <rect x="241" y="125" width="10" height="13" rx="1.5" fill="#e8e8e8" stroke="#555"/><rect x="243" y="137" width="6" height="14" rx="1" fill="#333"/></g>
+      <g opacity="0"><set attributeName="opacity" to="1" begin=".9s" fill="freeze"/>
+        <rect x="236" y="116" width="20" height="20" rx="4" fill="none" stroke="#e3a92b" stroke-width="2"/>
+        <rect x="200" y="74" width="86" height="21" rx="10.5" fill="#fdcb55"/>
+        <text x="243" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#2b2b2b">Modem LAN</text></g>
+      <g opacity="0"><set attributeName="opacity" to="1" begin="2.7s" fill="freeze"/>
+        <rect x="110" y="124" width="10" height="13" rx="1.5" fill="#e8e8e8" stroke="#555"/><rect x="112" y="136" width="6" height="14" rx="1" fill="#333"/>
+        <rect x="105" y="121" width="20" height="20" rx="4" fill="none" stroke="#006cdf" stroke-width="2"/>
+        <rect x="72" y="96" width="86" height="21" rx="10.5" fill="#006cdf"/>
+        <text x="115" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Router WAN</text></g>`,
+    // 3. Plug goes back into the wall, a spinner turns while the modem lights come on one by one,
+    //    a green check pops, then a 3:30 min timer shows
+    plug: (() => {
+      const cord = (x, y) => `M218 189 H${x - 34} Q${x - 22} 189 ${x - 22} 177 V${y + 12} Q${x - 22} ${y} ${x - 10} ${y} H${x}`;
+      const at = 'begin=".4s" dur=".8s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"';
+      const move = `<animateTransform attributeName="transform" type="translate" from="272 77" to="330 77" ${at}/>`;
+      return `
+      ${PPT_FLOOR()}
+      <path d="${cord(272, 77)}" fill="none" stroke="#7f7f7f" stroke-width="2.4" stroke-linecap="round">
+        <animate attributeName="d" from="${cord(272, 77)}" to="${cord(330, 77)}" ${at}/>
+      </path>
+      ${pptPlug(PPT_PRONGS, move)}
+      ${PPT_OUTLET(323, 56)}
+      ${pptPlug(PPT_HEAD, move)}
+      ${PPT_MODEM_FRONT((cx, i) => `<circle cx="${cx}" cy="190" r="2.2" fill="#6a6a6a"><set attributeName="fill" to="#3fd17a" begin="${1.6 + i * 0.25}s" fill="freeze"/></circle>`)}
+      <g transform="translate(147 124)" opacity="0">
+        <set attributeName="opacity" to="1" begin="1.4s" fill="freeze"/><set attributeName="opacity" to="0" begin="2.7s" fill="freeze"/>
+        <circle r="9" fill="none" stroke="#e1effd" stroke-width="3"/>
+        <circle r="9" fill="none" stroke="#006cdf" stroke-width="3" stroke-dasharray="16 41">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".9s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+      <g transform="translate(147 120)" opacity="0">
+        <set attributeName="opacity" to="1" begin="2.7s" fill="freeze"/>
+        <g transform="scale(.4)">
+          <animateTransform attributeName="transform" type="scale" values=".4;1.15;1" keyTimes="0;.7;1" begin="2.7s" dur=".35s" fill="freeze"/>
+          <circle r="12" fill="#3cb878"/>
+          <path d="M-5 0 L-1.5 3.8 L5.5 -3.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+      ${PPT_TIMER(144, 52, '3:30', 3.1)}`;
+    })(),
+    // 4. Router plugged in; an ON switch bubble pops; the light breathes green, then turns solid blue
+    power: `
+      ${PPT_FLOOR()}
+      <path d="M243 188 H300 Q312 188 312 176 V60 Q312 50 322 50 H338" fill="none" stroke="#7f7f7f" stroke-width="2.4" stroke-linecap="round"/>
+      ${PPT_OUTLET(334, 29)}
+      <g transform="translate(341 50)">${PPT_HEAD}</g>
+      ${PPT_CUBE(148, 112, 95, 91, `
+        <text x="47.5" y="78" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1" fill="#b9b9b9">ASUS</text>
+        <rect x="37" y="85" width="21" height="3.5" rx="1.75" fill="#19fc4d">
+          <animate attributeName="opacity" values="1;.3;1" dur="1.2s" begin="0s" end="2.6s" repeatCount="indefinite"/>
+          <set attributeName="fill" to="#006cdf" begin="2.6s" fill="freeze"/>
+        </rect>`)}
+      <g transform="translate(256 59)">
+        <g transform="scale(0)">
+          <animateTransform attributeName="transform" type="scale" values="0;1.1;1" keyTimes="0;.7;1" begin=".3s" dur=".4s" fill="freeze"/>
+          <path d="M-14 26 L-22 40 L-2 30 Z" fill="#006cdf"/>
+          <circle r="31" fill="#006cdf"/>
+          <rect x="-11" y="-20" width="22" height="40" rx="3" fill="#f2f2f2" stroke="#4a4a4a" stroke-width="1.4"/>
+          <rect x="-8" y="-17" width="16" height="17" rx="1.5" fill="#fff" stroke="#9a9a9a" stroke-width=".8"/>
+          <text y="-5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#333">ON</text>
+          <path d="M-6 6 H6" stroke="#9a9a9a" stroke-width="1"/>
+        </g>
+      </g>`,
   };
-  const preArt = svg => `<svg viewBox="0 0 300 270" width="300" height="270" aria-hidden="true">${svg}</svg>`;
-  // E1: the plug pulls out on a loop, then after 3.5 s it switches to the unplugged "POWER OFF" picture
-  const PRE_E1 = preArt(`<g class="pre-stage1">${PRE.S1}</g><g class="pre-stage2">${PRE.S2}</g>`);
+  const pptArt = svg => `<svg viewBox="0 0 390 230" width="390" height="230" aria-hidden="true">${svg}</svg>`;
 
   // Setup Guide node page: ZenWiFi cubes, floor line and the push-in power plug
   const UNPLUG_FLOOR = '<rect x="26" y="300" width="370" height="8" rx="4" fill="#ececef"/>';
@@ -570,28 +699,28 @@
       <rect x="88" y="12" width="16" height="20" rx="3" fill="#1f86d6"/><rect x="91" y="12" width="10" height="6" fill="#0b4fb3"/>`],
   ];
 
-  // Setup steps (from 1_030) and Setup Guide 1_052–1_055: one step per page, "n of 4" on top
+  // Setup steps (from 1_030) and Setup Guide 1_052–1_055: one step per page (qis_1207 deck)
   const SETUP_STEPS = [
     {
-      art: preArt(PRE.S1),
+      art: pptArt(PPT_ART.unplug),
       title: 'Unplug your cable or DSL modem.',
       desc: 'Disconnect your old router and all other devices from the modem. Then unplug its power cable.<br><br>Backup battery inside? Remove it too.',
       label: 'Modem is unplugged',
     },
     {
-      art: preArt(PRE.P2),
-      title: 'Connect your router to the modem.',
-      desc: 'Use a network cable from your router’s WAN port to the modem’s LAN port.',
+      art: pptArt(PPT_ART.cable),
+      title: 'Connect modem to your router.',
+      desc: 'Use a network cable from the modem’s LAN port to your router’s WAN port.',
       label: 'Cable connected',
     },
     {
-      art: preArt(PRE.S34),
+      art: pptArt(PPT_ART.plug),
       title: 'Plug the modem back in.',
       desc: 'Reconnect the power cable and wait until the modem is ready.',
       label: 'Modem is ready',
     },
     {
-      art: preArt(PRE.LIGHT),
+      art: pptArt(PPT_ART.power),
       title: 'Power on your router and check the LED light.',
       lights: true,
       label: 'The light is solid blue',
@@ -609,7 +738,6 @@
       </header>
 
       <div class="guide-body">
-        <p class="step-count">${n + 1} of ${SETUP_STEPS.length}</p>
         <div class="guide-illust step-illust">${art}</div>
         <h2 class="guide-title">${title}</h2>
         ${desc ? `<p class="guide-desc">${desc}</p>` : ''}
@@ -884,7 +1012,7 @@
       back: 'series-zenwifi',
       code: '1_033',
       name: 'Step 1 拔下數據機電源',
-      description: '設定步驟 1 of 4：拔掉舊路由器和其他裝置，再拔數據機電源，有備用電池也取出；按 Modem is unplugged',
+      description: '設定步驟 1：拔掉舊路由器和其他裝置，再拔數據機電源，有備用電池也取出；按 Modem is unplugged',
       theme: 'light',
       render: () => setupStep(0, 'modem-connect'),
       mount: mountStepArt,
@@ -894,7 +1022,7 @@
       back: 'modem-unplug',
       code: '1_035',
       name: 'Step 2 連接網路線',
-      description: '設定步驟 2 of 4：用網路線把路由器的 WAN 埠接到數據機的 LAN 埠；按 Cable connected',
+      description: '設定步驟 2：用網路線從數據機的 LAN 埠接到路由器的 WAN 埠；按 Cable connected',
       theme: 'light',
       render: () => setupStep(1, 'modem-plug'),
       mount: mountStepArt,
@@ -904,7 +1032,7 @@
       back: 'modem-connect',
       code: '1_036',
       name: 'Step 3 插回數據機電源',
-      description: '設定步驟 3 of 4：插回數據機電源，等數據機就緒；按 Modem is ready',
+      description: '設定步驟 3：插回數據機電源，等數據機就緒；按 Modem is ready',
       theme: 'light',
       render: () => setupStep(2, 'led-check'),
       mount: mountStepArt,
@@ -914,7 +1042,7 @@
       back: 'modem-plug',
       code: '1_040',
       name: 'Step 4 開啟路由器、確認燈號',
-      description: '設定步驟 4 of 4：打開路由器電源，看燈號從呼吸綠燈變成恆亮藍燈；按 The light is solid blue 到 1_050',
+      description: '設定步驟 4：打開路由器電源，看燈號從呼吸綠燈變成恆亮藍燈；按 The light is solid blue 到 1_050',
       theme: 'light',
       render: () => setupStep(3, 'qr-intro'),
       mount: mountStepArt,
@@ -929,7 +1057,7 @@
       render: () => waitPage({
         step: 'Step 1 of 2',
         title: 'No Internet from modem',
-        art: PRE_E1,
+        art: pptArt(PPT_ART.unplug),
         desc: 'Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes.',
         note: 'This takes about 7 minutes in total.',
         next: 'modem-wait-start',
@@ -947,7 +1075,7 @@
       render: () => waitPage({
         step: 'Step 2 of 2',
         title: 'Plug your modem back in.',
-        art: preArt(PRE.S34),
+        art: pptArt(PPT_ART.plug),
         desc: 'Your modem is now reconnecting. Please wait 3 minutes 30 seconds.',
         next: 'setup-ssid',
         button: 'Waited 3½ minutes',

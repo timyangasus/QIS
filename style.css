@@ -1292,41 +1292,19 @@ button {
   color: #9aa3b2;
 }
 
-.guide-illust.step-illust { height: 280px; align-items: center; cursor: pointer; }
-.step-illust svg { width: 311px; max-width: 100%; height: auto; }
-
-/* Prototype illustrations: looping plug / cable / power-on motion */
-.pre-pull { animation: pre-plug 1.6s ease-in-out infinite alternate; }
-.pre-flow { stroke-dasharray: 10 8; animation: pre-flow 1s linear infinite; }
-.pre-plugin { animation: pre-plugin 6s ease-out infinite; }
-.pre-ring { opacity: 0; transform-origin: 105px 135px; }
-.pre-r1 { animation: pre-r1 6s linear infinite; }
-.pre-r2 { animation: pre-r2 6s linear infinite; }
-.pre-r3 { animation: pre-r3 6s linear infinite; }
-.pre-calm { opacity: 0; animation: pre-calm 6s ease-in-out infinite; }
-.pre-stage1 { animation: pre-hide .3s 3.5s forwards; }
-.pre-stage2 { opacity: 0; animation: pre-show .3s 3.5s forwards; }
-
-@keyframes pre-plug { from { transform: translateX(-26px); } to { transform: translateX(0); } }
-@keyframes pre-flow { to { stroke-dashoffset: -18; } }
-@keyframes pre-plugin { 0% { transform: translateX(-26px); } 16%, 100% { transform: translateX(0); } }
-@keyframes pre-r1 { 0%, 16% { opacity: 0; transform: scale(.45); } 17% { opacity: .9; transform: scale(.45); } 42%, 100% { opacity: 0; transform: scale(1); } }
-@keyframes pre-r2 { 0%, 30% { opacity: 0; transform: scale(.45); } 31% { opacity: .9; transform: scale(.45); } 56%, 100% { opacity: 0; transform: scale(1); } }
-@keyframes pre-r3 { 0%, 44% { opacity: 0; transform: scale(.45); } 45% { opacity: .9; transform: scale(.45); } 70%, 100% { opacity: 0; transform: scale(1); } }
-@keyframes pre-calm { 0%, 62% { opacity: 0; } 72%, 95% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes pre-hide { to { opacity: 0; } }
-@keyframes pre-show { to { opacity: 1; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .pre-pull, .pre-flow, .pre-plugin, .pre-ring, .pre-calm { animation: none; }
-  .pre-calm { opacity: 1; }
-}
+.guide-illust.step-illust { height: 250px; margin-top: 12px; align-items: center; cursor: pointer; }
+/* qis_1207 deck art: 390 × 230, full content width */
+.step-illust svg { width: 390px; max-width: 100%; height: auto; }
 
 .step-illust + .guide-title { margin-top: 12px; }
 
 .led-steps.step-lights { width: 327px; margin-top: 22px; }
-.step-lights .led-step + .led-step { margin-top: 40px; }
-.step-lights .led-step + .led-step::before { top: -36px; height: 28px; }
+.step-lights .led-step + .led-step { margin-top: 22px; }
+/* qis_1207 deck: no arrow between the two lights, deck colors */
+.step-lights .led-step + .led-step::before,
+.step-lights .led-step + .led-step::after { display: none; }
+.step-lights .led-swatch-green { background: #01feaf; }
+.step-lights .led-swatch-blue { background: #006cdf; }
 
 .step-actions {
   margin-top: auto;

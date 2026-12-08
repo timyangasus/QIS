@@ -171,33 +171,36 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | BE14000、BT8P、BT6/BT8、BT10、BQ16 Pro/BE30000、BQ16 | 白色直立 |
 | Pro ET12、Pro XT12 | 黑色直立 |
 
-- 點任一型號 → `modem-unplug` 1_033（設定步驟 1 of 4，見 5.3a）。所有型號都接到同一頁。
+- 點任一型號 → `modem-unplug` 1_033（設定步驟 1，見 5.3a）。所有型號都接到同一頁。
 - **待確認**：Figma 截圖最下面還有第 6 排，被畫面切掉了，看不到型號名稱。
 
 ### 5.3a 設定步驟 `1_033` / `1_035` / `1_036` / `1_040`：一步一頁 `modem-unplug` / `modem-connect` / `modem-plug` / `led-check`
-- 來源：使用者提供的原型《QIS pre-setup prototype》（Setup flow），頁面結構和英文文字照原型；**插圖也照原型**（`PRE` 系列 inline SVG，300 × 270，CSS 循環動畫：插頭拉出／推入、網路線虛線流動、光環擴散）。
+- 來源：使用者提供的簡報《qis_1207》（4 張，每張附 5 秒動畫影片）。**插圖和文字照簡報**：插圖用 inline SVG 重畫（`PPT_ART`，390 × 230，白色線稿數據機／ZenWiFi 方塊、灰色地板、牆上插座），用 SMIL 照影片的時間軸播放一次（計時圈之後持續轉），點插圖可從頭重播。
 - 流程：1_030 點型號 → **1_033 → 1_035 → 1_036 → 1_040** → 1_050。一步一頁，不倒數、不擋。
-- 共用版型（`setupStep()`）：導覽列 ‹ 返回、標題「Setup Guide」、右邊 ? 說明（→ `help`，待提供）；導覽列下方灰色小字步驟指示「**n of 4**」；插圖（寬 311 pt，循環播放，點插圖可從頭重播）；藍色標題；灰色說明；藍色膠囊按鈕。按鈕文字是完成後的狀態（照原型）。
+- 共用版型（`setupStep()`）：導覽列 ‹ 返回、標題「Setup Guide」、右邊 ? 說明（→ `help`，待提供）；插圖（寬 390 pt）；藍色標題；分隔線；灰色說明；藍色膠囊按鈕。**簡報沒有步驟指示，所以拿掉原本的「n of 4」**。按鈕文字是完成後的狀態。
 
-| 頁碼 | 步驟 | 標題 | 說明 | 插圖（原型） | 按鈕 |
+| 頁碼 | 步驟 | 標題 | 說明 | 插圖動畫（照簡報影片） | 按鈕 |
 |---|---|---|---|---|---|
-| 1_033 | 1 of 4 | Unplug your cable or DSL modem. | Disconnect your old router and all other devices from the modem. Then unplug its power cable. / Backup battery inside? Remove it too. | S1：淺藍雙圓光暈、黑色數據機（四顆燈熄滅）、牆上插座，插頭來回拉出插座 | Modem is unplugged → 1_035 |
-| 1_035 | 2 of 4 | Connect your router to the modem. | Use a network cable from your router’s WAN port to the modem’s LAN port. | P2：光暈、左邊數據機、右邊 ASUS 路由器，藍色虛線網路線從 LAN 流向 WAN | Cable connected → 1_036 |
-| 1_036 | 3 of 4 | Plug the modem back in. | Reconnect the power cable and wait until the modem is ready. | S34：插頭推進插座，藍色光環三圈往外擴散，最後淡藍底圓穩定出現（6 秒循環） | Modem is ready → 1_040 |
-| 1_040 | 4 of 4 | Power on your router and check the LED light. | 燈號說明（沿用原本 1_040 的樣式）：綠色呼吸色塊 **Breathing Green** / Your router is starting up. Please wait until the light becomes solid. → 虛線箭頭 → 藍色色塊 **Solid Blue** / Ready for setup. | LIGHT：ASUS 路由器，燈條藍色（靜態） | The light is solid blue → 1_050；下方文字連結 It is not solid blue light. → `led-not-blue`（待提供） |
+| 1_033 | 1 | Unplug your cable or DSL modem. | Disconnect your old router and all other devices from the modem. Then unplug its power cable. / Backup battery inside? Remove it too. | `unplug`：數據機背面（藍色 WAN + 3 個黃色 LAN 孔、電源孔），插頭從牆上插座拔出、往下掉（0.5–1.8 秒），接著跳出「3:00 min」計時圈（藍色弧線持續轉） | Modem is unplugged → 1_035 |
+| 1_035 | 2 | Connect modem to your router. | Use a network cable from the modem’s LAN port to your router’s WAN port. | `cable`：左邊路由器背面、右邊數據機背面；網路頭插在數據機 LAN 孔，跳出黃色「Modem LAN」標籤（0.9 秒）→ 網路線從架子下方畫到路由器（1.4–2.7 秒）→ 跳出藍色「Router WAN」標籤 | Cable connected → 1_036 |
+| 1_036 | 3 | Plug the modem back in. | Reconnect the power cable and wait until the modem is ready. | `plug`：數據機正面（燈條 5 顆燈），插頭推進插座（0.4–1.2 秒）→ 上方小轉圈、燈號依序亮綠 → 綠色勾勾（2.7 秒）→「3:30 min」計時圈 | Modem is ready → 1_040 |
+| 1_040 | 4 | Power on your router and check the LED light. | 燈號說明（照簡報，色塊之間沒有箭頭）：綠色呼吸色塊 `#01feaf` **Breathing Green** / Your router is starting up. Please wait until the light becomes solid. → 藍色色塊 `#006cdf` **Solid Blue** / Ready for setup. | `power`：ZenWiFi 方塊正面（ASUS 字樣）、電源已插上，藍色對話泡泡跳出 ON 開關，燈號呼吸綠 → 2.6 秒變恆亮藍 | The light is solid blue → 1_050；下方文字連結 It is not solid blue light. → `led-not-blue`（待提供） |
 
+- **簡報文字修正**（和使用者說明過）：
+  - 1_033 說明開頭殘留半句「Ensure AiMesh devices are in an open area and on a flat hard」（像是貼錯），拿掉；結尾「too..」改成一個句點。
+  - 1_036 簡報按鈕寫「Cable connected」（和 1_035 重複，應為複製錯誤），沿用「Modem is ready」。
 - 原本 1_040 的勾選框「I confirm it is solid blue light on the router.」和 Next 拿掉，改成照原型的單一按鈕。
 - 「先插回數據機、等它就緒，再開路由器」：照原型的順序，取代原本「兩台同時開電」。
 
 ### 5.3b 未偵測到 WAN：`1_034` E1 / `1_037` E2 `modem-wait-off` / `modem-wait-start`
 - 來源：使用者提供的原型《QIS pre-setup prototype》（Error handle），從原本 4 頁（1_033 → 1_034 → 1_036 → 1_037）**合併成 2 頁**；拔電、插回的說明直接寫在等待頁上。
 - 流程：1_120 Get Started → DEMO 判斷 WAN 選 **2 沒有偵測到 WAN、要不到 IP、US SKU** → **1_034 E1（拔電等 3 分鐘）** → **1_037 E2（插回等 3½ 分鐘）** → 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
-- 版型（`waitPage()`）：導覽列同 Setup Guide；步驟指示「Step 1 of 2 / Step 2 of 2」；**原型插圖**；下面是標題、說明和按鈕。**沒有倒數**。
+- 版型（`waitPage()`）：導覽列同 Setup Guide；步驟指示「Step 1 of 2 / Step 2 of 2」；**簡報插圖**（同 5.3a 的 `PPT_ART`）；下面是標題、說明和按鈕。**沒有倒數**（插圖裡的計時圈只是示意，不會倒數）。
 
-| 頁碼 | 步驟 | 標題 | 說明 | 插圖（原型） | 按鈕 |
+| 頁碼 | 步驟 | 標題 | 說明 | 插圖（簡報） | 按鈕 |
 |---|---|---|---|---|---|
-| 1_034 E1 | Step 1 of 2 | No Internet from modem | Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes. 下面一行小字：This takes about 7 minutes in total. | S1（插頭拉出）播 3.5 秒後換成 S2（插頭拔在旁邊、POWER OFF） | **Off for 3 minutes** → 1_037 |
-| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem is now reconnecting. Please wait 3 minutes 30 seconds. | S34（插回、光環擴散） | **Waited 3½ minutes** → 1_140 |
+| 1_034 E1 | Step 1 of 2 | No Internet from modem | Your modem needs a longer break to recognize your new router. Keep it unplugged for 3 minutes. 下面一行小字：This takes about 7 minutes in total. | 同 1_033 `unplug`（拔插頭 → 3:00 min 計時圈） | **Off for 3 minutes** → 1_037 |
+| 1_037 E2 | Step 2 of 2 | Plug your modem back in. | Your modem is now reconnecting. Please wait 3 minutes 30 seconds. | 同 1_036 `plug`（插回 → 燈號亮 → 3:30 min 計時圈） | **Waited 3½ minutes** → 1_140 |
 
 - **不倒數、不擋**：原型的按鈕是「Continue in 2:59」倒數完才能按，這裡**不照做**——頁面上沒有倒數，等待時間寫在說明文字裡，由使用者自己確認；按鈕一進頁就是藍色、隨時可按。按鈕字級同其他頁（22 pt）。
 
@@ -219,15 +222,15 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.5a `1_050` 的 ? 說明：選單、Setup Guide `1_051`–`1_055`、`1_057`、LED Guide `1_056`
 - Figma node：`1867:942`（選單）、`1891:1333`（Setup Guide 5 頁 + LED Guide；原稿是 App 截圖）。LED Guide 插圖從原稿裁成小 JPG（`led-guide-device.jpg`）；Setup Guide 插圖已改成和設定步驟同風格的 inline SVG（原本的 `sg-*.jpg` 已刪除）。
 - **? 選單**：iOS action sheet，畫面（含狀態列）變暗，從下往上滑出。上方一組：Setup Guide → 1_051、LED Guide → 1_056；下方獨立的 Cancel（粗體）。按 Cancel 或暗色區域關閉。
-- **Setup Guide**：和設定步驟 1_033 / 1_035 / 1_036 / 1_040 同一套版型和原型插圖（`setupStep(n, next, true)`），導覽列 ‹ 返回 + Setup Guide，沒有 ?；步驟頁一樣有「n of 4」。步驟圖寬 311 pt，1_051 四樣物品各 96 pt。
+- **Setup Guide**：和設定步驟 1_033 / 1_035 / 1_036 / 1_040 同一套版型和簡報插圖（`setupStep(n, next, true)`），導覽列 ‹ 返回 + Setup Guide，沒有 ?；和設定步驟一樣沒有步驟指示。步驟圖寬 390 pt，1_051 四樣物品各 96 pt。
 
 | 頁碼 | 標題 | 內容 | 按鈕 |
 |---|---|---|---|
 | 1_051 | What we’ll need | 2×2 重畫的扁平圖（沒有圓形底）：Modem、Router、Power cord、Ethernet cord，進頁時四樣依序往上浮現；說明 Find these in your ASUS router’s packaging. … More can be set up later. | Next → 1_052 |
-| 1_052 | Unplug your cable or DSL modem. | **同 1_033**（1 of 4） | Modem is unplugged → 1_053 |
-| 1_053 | Connect your router to the modem. | **同 1_035**（2 of 4） | Cable connected → 1_054 |
-| 1_054 | Plug the modem back in. | **同 1_036**（3 of 4） | Modem is ready → 1_055 |
-| 1_055 | Power on your router and check the LED light. | **同 1_040**（4 of 4），但沒有「It is not solid blue light.」連結——指南只是說明 | The light is solid blue → 1_057 |
+| 1_052 | Unplug your cable or DSL modem. | **同 1_033** | Modem is unplugged → 1_053 |
+| 1_053 | Connect modem to your router. | **同 1_035** | Cable connected → 1_054 |
+| 1_054 | Plug the modem back in. | **同 1_036** | Modem is ready → 1_055 |
+| 1_055 | Power on your router and check the LED light. | **同 1_040**，但沒有「It is not solid blue light.」連結——指南只是說明 | The light is solid blue → 1_057 |
 | 1_057 | Prepare Another Node | 兩張動畫輪播對應 2 條條列（可左右滑、點條列或圓點切換，沒碰的話自動換）：① 路由器（恆亮藍燈）在左，節點從右邊滑進來，接著出現藍色虛線雙箭頭和「≤ 3 m」標籤 ② 節點電源插頭（黃色箭頭推兩下）往上插進電源孔，燈號呼吸綠燈閃爍，約 2.5 秒後變恆亮藍燈並帶光暈。條列 1. Place your node(s) and router within a proper distance. 2. Power node(s) on and wait until you see a static blue light. … | Done → 回 1_050 |
 
 - **LED Guide 1_056**：導覽列只有標題 LED Guide；裝置圖；說明文字；7 列燈號（色塊 + 說明，列與列之間有分隔線）；白色膠囊 OK → 回上一頁。
@@ -566,18 +569,18 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_010 | 啟動頁 `opening` | 打開 App 的第一個畫面，選擇「設定新網路」或「管理已連接的路由器」 |
 | 1_020 | 選擇系列裝置 `series` | 選要設定的產品系列（無線路由器 / ZenWiFi / Lyra） |
 | 1_030 | 選擇 ZenWiFi 裝置 `series-zenwifi` | 從清單中點選要設定的 ZenWiFi 型號 |
-| 1_033 | Step 1 拔下數據機電源 `modem-unplug` | 設定步驟 1 of 4：拔掉舊路由器和其他裝置，再拔數據機電源，有備用電池也取出 |
+| 1_033 | Step 1 拔下數據機電源 `modem-unplug` | 設定步驟 1：拔掉舊路由器和其他裝置，再拔數據機電源，有備用電池也取出 |
 | 1_034 | E1 拔電等 3 分鐘 `modem-wait-off` | 未偵測到 WAN（Step 1 of 2）：拔掉數據機電源等 3 分鐘，不倒數，按鈕 Off for 3 minutes 隨時可按 |
-| 1_035 | Step 2 連接網路線 `modem-connect` | 設定步驟 2 of 4：用網路線把路由器的 WAN 埠接到數據機的 LAN 埠 |
-| 1_036 | Step 3 插回數據機電源 `modem-plug` | 設定步驟 3 of 4：插回數據機電源，等數據機就緒 |
+| 1_035 | Step 2 連接網路線 `modem-connect` | 設定步驟 2：用網路線從數據機的 LAN 埠接到路由器的 WAN 埠 |
+| 1_036 | Step 3 插回數據機電源 `modem-plug` | 設定步驟 3：插回數據機電源，等數據機就緒 |
 | 1_037 | E2 插回等 3 分半 `modem-wait-start` | 未偵測到 WAN（Step 2 of 2）：插回數據機電源等 3½ 分鐘，不倒數，按鈕 Waited 3½ minutes 隨時可按，到 1_140 |
-| 1_040 | Step 4 開啟路由器、確認燈號 `led-check` | 設定步驟 4 of 4：打開路由器電源，看燈號從呼吸綠燈變成恆亮藍燈 |
+| 1_040 | Step 4 開啟路由器、確認燈號 `led-check` | 設定步驟 4：打開路由器電源，看燈號從呼吸綠燈變成恆亮藍燈 |
 | 1_050 | QR Code 找裝置 `qr-intro` | 說明路由器上的 QR Code 在哪裡，選擇用相機掃描或手動連 WiFi |
 | 1_051 | Setup Guide 1/6 `setup-guide` | 1_050 的 ? → Setup Guide：準備物品（數據機、路由器、電源線、網路線），扁平重畫圖依序浮現 |
-| 1_052 | Setup Guide 2/6 `setup-guide-2` | 同 1_033：拔下數據機電源（1 of 4） |
-| 1_053 | Setup Guide 3/6 `setup-guide-3` | 同 1_035：連接網路線（2 of 4） |
-| 1_054 | Setup Guide 4/6 `setup-guide-4` | 同 1_036：插回數據機電源（3 of 4） |
-| 1_055 | Setup Guide 5/6 `setup-guide-5` | 同 1_040：開啟路由器、確認燈號（4 of 4，沒有 not solid blue 連結） |
+| 1_052 | Setup Guide 2/6 `setup-guide-2` | 同 1_033：拔下數據機電源 |
+| 1_053 | Setup Guide 3/6 `setup-guide-3` | 同 1_035：連接網路線 |
+| 1_054 | Setup Guide 4/6 `setup-guide-4` | 同 1_036：插回數據機電源 |
+| 1_055 | Setup Guide 5/6 `setup-guide-5` | 同 1_040：開啟路由器、確認燈號（沒有 not solid blue 連結） |
 | 1_056 | LED Guide `led-guide` | 1_050 的 ? → LED Guide：路由器正面燈號顏色代表的狀態 |
 | 1_057 | Setup Guide 6/6 `setup-guide-6` | 準備節點：放在 3 公尺內，開機等呼吸綠燈變恆亮藍燈（動畫輪播），Done 回 1_050 |
 | 1_060 | 啟用相機掃描 `qr-scan` | 把相機對準路由器上的 QR Code，掃到後系統詢問是否加入路由器的 Wi-Fi |
