@@ -3278,3 +3278,5 @@ button {
 .prod-dev .dev { transform: scale(var(--s)); }
 /* White-background photos (AiMesh topology, node status, globe…) read as rounded cards on the blue pages */
 #device[data-theme="light"][data-flow="router"] #screen img { border-radius: 12px; }
+/* Dark-blue SVG redraws take the place of the guide / mesh / node photos */
+.guide-illust:not(.step-illust) > svg { display: block; max-width: 100%; height: auto; align-self: flex-start; overflow: visible; }

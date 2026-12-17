@@ -25,6 +25,15 @@
   const routerModel = () => JSON.parse(sessionStorage.getItem('qis-model') || '{"name":"RT-AX86U","type":"router"}');
   const productName = () => (isRouterFlow() ? routerModel().name : 'ZenWiFi BT8');
   const seriesTitle = () => (isRouterFlow() ? '華碩無線路由器' : '華碩 ZenWiFi 系列');
+  // Scene illustration: the white-background photo, or its dark-blue SVG redraw on the router entry
+  function sceneImg(file, { cls = '', w, h, style = '', alt = '' }) {
+    const art = window.QIS_DARK_ART && window.QIS_DARK_ART[file];
+    const c = cls ? ` class="${cls}"` : '';
+    const st = style ? ` style="${style}"` : '';
+    if (!isRouterFlow() || !art) return `<img${c} src="assets/${file}" alt="${alt}" width="${w}" height="${h}"${st}>`;
+    const [vw, vh] = art.size;
+    return `<svg${c} viewBox="0 0 ${vw} ${vh}" width="${w}" height="${h}"${st} aria-hidden="true">${art.draw({ name: productName() })}</svg>`;
+  }
   // Product picture: ZenWiFi photo, or the picked router's placeholder drawing scaled into the same box
   function productImg(cls, src, w, h, alt = '') {
     if (!isRouterFlow()) return `<img class="${cls}" src="${src}" alt="${alt}" width="${w}" height="${h}">`;
@@ -1580,7 +1589,7 @@
 
         <div class="guide-body">
           <div class="guide-illust">
-            <img src="assets/${g.img}" alt="" width="${g.w}" height="${g.h}" style="margin-top:${g.top}px">
+            ${sceneImg(g.img, { w: g.w, h: g.h, style: `margin-top:${g.top}px` })}
           </div>
           <h2 class="guide-title">${g.title}</h2>
           <p class="guide-desc">${g.desc}</p>
@@ -1891,7 +1900,7 @@
 
         <div class="guide-body">
           <div class="guide-illust">
-            <img src="assets/${m.img}" alt="" width="422" height="${m.h}" style="margin-top:${m.top}px">
+            ${sceneImg(m.img, { w: 422, h: m.h, style: `margin-top:${m.top}px` })}
           </div>
           <h2 class="guide-title guide-title-plain">${m.title}</h2>
           <div class="progress mesh-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m.to}">
@@ -2052,7 +2061,7 @@
         <div class="home-body">
           ${routerCard()}
           <h2 class="aimesh-title">AiMesh WiFi 系統</h2>
-          <img class="aimesh-topology" src="assets/aimesh-topology.jpg" alt="網際網路連到 ZenWiFi 路由器，再以 MLO 連到兩台節點" width="356" height="328">
+          ${sceneImg('aimesh-topology.jpg', { cls: 'aimesh-topology', w: 356, h: 328, alt: '網際網路連到 ZenWiFi 路由器，再以 MLO 連到兩台節點' })}
           <div class="aimesh-actions">
             <button data-go="add-node" data-label="新增節點">${ICON.wifiSolid}新增節點</button>
             <button data-go="aimesh-optimize" data-label="最佳化">${AIMESH_ICON.optimize}最佳化</button>
@@ -2077,7 +2086,7 @@
         return `
         ${systemSetupHeader()}
         <div class="guide-body">
-          <img class="node-status-illust" src="assets/node-status-${NODE_STATE}.jpg" alt="" width="370" height="317">
+          ${sceneImg(`node-status-${NODE_STATE}.jpg`, { cls: 'node-status-illust', w: 370, h: 317 })}
           <h2 class="guide-title node-status-title">AiMesh Node(s) Connection Status</h2>
           <ul class="node-status-list">
             <li><span class="node-num">1</span>AiMesh Node is ready.</li>
@@ -2137,7 +2146,7 @@
         </header>
         <div class="guide-body">
           <div class="guide-illust node-guide-illust">
-            <img src="assets/${g.img}" alt="" width="439" height="334">
+            ${sceneImg(g.img, { w: 439, h: 334 })}
           </div>
           <h2 class="guide-title guide-title-plain node-guide-title">${g.title}</h2>
           <div class="guide-desc node-guide-desc">${g.body}</div>
@@ -2162,7 +2171,7 @@
           <h1 class="navbar-title navbar-title-bold">System Setup</h1>
         </header>
         <div class="welcome-body">
-          <img class="noinet-globe" src="assets/no-internet-globe.jpg" alt="" width="211" height="143">
+          ${sceneImg('no-internet-globe.jpg', { cls: 'noinet-globe', w: 211, h: 143 })}
           <h2 class="noinet-title">裝置設定已完成</h2>
           <p class="noinet-sub">您的環境目前尚未連上網際網路</p>
           <button class="feedback-card" data-go="feedback-consent" data-label="Feedback">
