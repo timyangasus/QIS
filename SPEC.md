@@ -163,6 +163,8 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - **流程完全同 ZenWiFi**（1_033 起所有頁面、決策與文案都不變），只是原本白底的頁面全部改用深藍底（同 1_010／1_020 的 `#0b192d`、卡片 `#142d52`、白字）。
 - 實作：1_030／1_031 記下入口（`flow: 'zenwifi' | 'router'`，存在 sessionStorage，重新整理仍保留）；`#device[data-flow="router"]` 下的淺色頁改用深藍 token，並覆寫各頁寫死的淺色。產品圖、LED 色塊、iOS 系統元件（Alert、設定頁示意、相機標籤）、QR 貼紙與白色膠囊按鈕維持原樣。
 - 1_033 的 ‹ 返回依入口回 1_031 或 1_030。從 1_030 進入則恢復白底。
+- **名稱與產品圖跟著選的型號走**：1_031 點的型號（存在 sessionStorage）取代「ZenWiFi BT8」— 1_050 標題改「華碩無線路由器」，1_050／1_056 LED Guide／1_120 Welcome／1_130／1_170／1_175／1_230 Summary／完成頁／首頁路由器卡片／首頁離線的機型名稱與產品圖，改用該型號名稱和暫代圖（尚無路由器實拍圖）。
+- AiMesh 相關示意圖（節點擺放、拓撲、節點狀態）與 SSID 範例（ASUS_14_BT8）維持原圖；藍底下照片加 12 pt 圓角，避免白底照片直角貼在深底上。
 
 ### 5.3 `1_030` 選擇 ZenWiFi 裝置 `series-zenwifi`
 - Figma node：`711:115`

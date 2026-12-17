@@ -20,6 +20,18 @@
     return `<span class="dev dev-${type}" aria-hidden="true"><span></span></span>`;
   }
 
+  // ASUS router entry (1_031): the model picked there replaces ZenWiFi BT8 in names and pictures
+  const isRouterFlow = () => window.QIS_FLOW === 'router';
+  const routerModel = () => JSON.parse(sessionStorage.getItem('qis-model') || '{"name":"RT-AX86U","type":"router"}');
+  const productName = () => (isRouterFlow() ? routerModel().name : 'ZenWiFi BT8');
+  const seriesTitle = () => (isRouterFlow() ? '華碩無線路由器' : '華碩 ZenWiFi 系列');
+  // Product picture: ZenWiFi photo, or the picked router's placeholder drawing scaled into the same box
+  function productImg(cls, src, w, h, alt = '') {
+    if (!isRouterFlow()) return `<img class="${cls}" src="${src}" alt="${alt}" width="${w}" height="${h}">`;
+    const s = Math.min(w / 62, h / 62) * 0.8;
+    return `<span class="${cls} prod-dev" style="width:${w}px;height:${h}px;--s:${s.toFixed(2)}" role="img" aria-label="${routerModel().name}">${device(routerModel().type)}</span>`;
+  }
+
   // Placeholder QR code (finder squares + a fixed pattern), not scannable
   const QR_PLACEHOLDER = (() => {
     const finder = (x, y) => `<path d="M${x} ${y}h7v7h-7z M${x + 1} ${y + 1}v5h5v-5z M${x + 2} ${y + 2}h3v3h-3z" fill-rule="evenodd"/>`;
@@ -310,9 +322,9 @@
   // connecting: the router is still coming online (狀態：正在連線…) instead of showing its LAN IP
   const routerCard = (connecting = false) => `
     <section class="router-card">
-      <button class="router-card-device" data-go="router-detail" data-label="ZenWiFi BT8">
-        <img src="assets/zenwifi-device.png" alt="" width="36" height="44">
-        <span>ZenWiFi BT8</span>
+      <button class="router-card-device" data-go="router-detail" data-label="${productName()}">
+        ${productImg('', 'assets/zenwifi-device.png', 36, 44)}
+        <span>${productName()}</span>
       </button>
       <button class="router-card-info" data-go="router-detail" data-label="${connecting ? '狀態' : '區域網路 IP'}">
         <span class="rc-label">${connecting ? '狀態' : '區域網路 IP'} <i>${HOME_ICON.chevrons}</i></span>
@@ -1016,7 +1028,7 @@
               ['TUF-AX5400', 'router'],
               ['GT6', 'gaming-cube'],
             ].map(([model, type]) => `
-              <button class="model-tile" data-go="modem-unplug" data-label="${model}">
+              <button class="model-tile" data-go="modem-unplug" data-label="${model}" data-type="${type}">
                 <span class="model-img">${device(type)}</span>
                 <span class="model-name">${model}</span>
               </button>
@@ -1024,6 +1036,15 @@
           </div>
         </div>
       `,
+      // Remember the picked router so later pages show its name and picture
+      mount: el => {
+        const pick = e => {
+          const t = e.target.closest('.model-tile');
+          if (t) sessionStorage.setItem('qis-model', JSON.stringify({ name: t.dataset.label, type: t.dataset.type }));
+        };
+        el.addEventListener('click', pick, true);
+        return () => el.removeEventListener('click', pick, true);
+      },
     },
     {
       id: 'series-zenwifi',
@@ -1151,7 +1172,7 @@
       render: () => `
         <header class="navbar">
           <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
-          <h1 class="navbar-title">華碩 ZenWiFi 系列</h1>
+          <h1 class="navbar-title">${seriesTitle()}</h1>
           <button class="navbar-btn navbar-btn-right" data-sheet="open" aria-label="說明">${ICON.help}</button>
         </header>
 
@@ -1159,7 +1180,7 @@
           <p class="qr-subtitle">掃描 ASUS Router 上的 QR Code。</p>
 
           <div class="qr-illust" aria-hidden="true">
-            <img src="assets/zenwifi-device.png" alt="" width="120" height="146">
+            ${productImg('', 'assets/zenwifi-device.png', 120, 146)}
             <span class="qr-sticker">${QR_PLACEHOLDER}</span>
           </div>
 
@@ -1299,16 +1320,16 @@
         </header>
 
         <div class="led-guide-body">
-          <img class="led-guide-device" src="assets/led-guide-device.jpg" alt="" width="164" height="155">
-          <p class="led-guide-intro">The light on the front of your ZenWiFi BT8 provides a general status update at a glance.</p>
+          ${productImg('led-guide-device', 'assets/led-guide-device.jpg', 164, 155)}
+          <p class="led-guide-intro">The light on the front of your ${productName()} provides a general status update at a glance.</p>
           <ul class="led-guide-list">
             ${[
-              ['green', 'Your ZenWiFi BT8 is starting up.'],
-              ['blue', 'Your ZenWiFi BT8 is ready for setup.'],
+              ['green', `Your ${productName()} is starting up.`],
+              ['blue', `Your ${productName()} is ready for setup.`],
               ['blue-blink', 'Your node is syncing with the router.'],
-              ['white', 'Your ZenWiFi BT8 is online and all is well.'],
-              ['yellow', 'The connection between your ZenWiFi BT8 router and the node is weak.'],
-              ['red', 'Your ZenWiFi BT8 router has no Internet connection / Your node is disconnected from the router.'],
+              ['white', `Your ${productName()} is online and all is well.`],
+              ['yellow', `The connection between your ${productName()} router and the node is weak.`],
+              ['red', `Your ${productName()} router has no Internet connection / Your node is disconnected from the router.`],
               ['green-glow', 'Your mesh system is under optimization.<br>*This process might last for 1-10 minutes to verify that any radar in proximity is not using DFS frequencies in compliance with local government regulation.'],
             ].map(([c, t]) => `<li><span class="led-guide-swatch is-${c}"></span><span>${t}</span></li>`).join('')}
           </ul>
@@ -1583,8 +1604,8 @@
         </header>
 
         <div class="welcome-body">
-          <img class="welcome-device" src="assets/bt8-3pack.jpg" alt="ZenWiFi BT8 三入組" width="276" height="176">
-          <h2 class="welcome-model">ZenWiFi BT8</h2>
+          ${productImg('welcome-device', 'assets/bt8-3pack.jpg', 276, 176, 'ZenWiFi BT8 三入組')}
+          <h2 class="welcome-model">${productName()}</h2>
           <button class="btn-brand welcome-start" data-decide="wan">Get Started</button>
           <button class="guide-link welcome-advanced" data-go="advanced-settings">Advanced Settings</button>
         </div>
@@ -1680,8 +1701,8 @@
         </header>
 
         <div class="welcome-body">
-          <img class="welcome-device" src="assets/bt8-3pack.jpg" alt="ZenWiFi BT8 三入組" width="276" height="176">
-          <h2 class="welcome-model">ZenWiFi BT8</h2>
+          ${productImg('welcome-device', 'assets/bt8-3pack.jpg', 276, 176, 'ZenWiFi BT8 三入組')}
+          <h2 class="welcome-model">${productName()}</h2>
           <div class="progress" role="progressbar" aria-label="偵測網路連線"><span class="progress-fill"></span></div>
           <p class="wan-status">Detecting your Internet<br>connection status...</p>
           <button class="btn-brand welcome-start" disabled>Get Started</button>
@@ -1793,7 +1814,7 @@
       render: () => `
         ${setupHeader()}
         <div class="welcome-body">
-          <img class="apply-device" src="assets/zenwifi-device.png" alt="ZenWiFi 路由器" width="166" height="202">
+          ${productImg('apply-device', 'assets/zenwifi-device.png', 166, 202, 'ZenWiFi 路由器')}
           <h2 class="apply-title">Setting up your network</h2>
           <div class="progress apply-progress" role="progressbar" aria-label="套用設定"><span class="progress-fill"></span></div>
           <p class="apply-status">Now applying your settings.</p>
@@ -1818,7 +1839,7 @@
           <h1 class="navbar-title navbar-title-bold">System Setup</h1>
         </header>
         <div class="welcome-body">
-          <img class="welcome-device" src="assets/bt8-3pack.jpg" alt="ZenWiFi BT8 三入組" width="276" height="176">
+          ${productImg('welcome-device', 'assets/bt8-3pack.jpg', 276, 176, 'ZenWiFi BT8 三入組')}
         </div>
 
         <!-- Simulated iOS system alert: the phone has to join the WiFi name set on 1_140 -->
@@ -1923,7 +1944,7 @@
               `<span class="confetti" style="--x:${x}px;--y:${y}px;--r:${r}deg;--d:${d}s;color:${color}">${CONFETTI_SHAPE[shape]}</span>`
             ).join('')}
             <span class="done-shelf"></span>
-            <img class="done-router" src="assets/zenwifi-device.png" alt="" width="92" height="112">
+            ${productImg('done-router', 'assets/zenwifi-device.png', 92, 112)}
             <span class="done-check"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="#3bbf5a"/><path class="done-check-mark" d="M12 20.5l5.5 5.5L28.5 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
           <h2 class="done-title">Internet Connection is Live!</h2>
@@ -1959,8 +1980,8 @@
 
         <div class="summary-body">
           ${SINGLE_DEVICE
-            ? '<img class="summary-device" src="assets/home-offline-device.jpg" alt="ZenWiFi BT8" width="139" height="169">'
-            : '<img class="summary-device" src="assets/bt8-3pack.jpg" alt="ZenWiFi BT8 三入組" width="264" height="169">'}
+            ? productImg('summary-device', 'assets/home-offline-device.jpg', 139, 169, 'ZenWiFi BT8')
+            : productImg('summary-device', 'assets/bt8-3pack.jpg', 264, 169, 'ZenWiFi BT8 三入組')}
           ${FINISH === 'single' ? '' : '<p class="summary-done">Setup complete</p>'}
           <section class="summary-section">
             <h2>Summary</h2>
@@ -2285,8 +2306,8 @@
         <div class="home-body">
           ${routerCard(true)}
           <h2 class="home-welcome">歡迎使用</h2>
-          <p class="home-model">ZenWiFi BT8</p>
-          <img class="home-offline-device" src="assets/home-offline-device.jpg" alt="ZenWiFi BT8" width="180" height="219">
+          <p class="home-model">${productName()}</p>
+          ${productImg('home-offline-device', 'assets/home-offline-device.jpg', 180, 219, 'ZenWiFi BT8')}
           <div class="page-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
           ${homeShortcuts()}
         </div>

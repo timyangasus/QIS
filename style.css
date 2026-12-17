@@ -3272,3 +3272,9 @@ button {
 #device[data-theme="light"][data-flow="router"] .diag-hero[data-state="success"] { --c3: #1e5a55; }
 #device[data-theme="light"][data-flow="router"] .diag-hero[data-state="warn"] { --c3: #6b4a24; }
 #device[data-theme="light"][data-flow="router"] .diag-hero[data-state="fail"] { --c3: #6b2f28; }
+
+/* ASUS router entry: picked router's placeholder drawing in place of the ZenWiFi photos */
+.prod-dev { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.prod-dev .dev { transform: scale(var(--s)); }
+/* White-background photos (AiMesh topology, node status, globe…) read as rounded cards on the blue pages */
+#device[data-theme="light"][data-flow="router"] #screen img { border-radius: 12px; }
