@@ -53,6 +53,30 @@
   --statusbar-text: #000000;
 }
 
+/* ASUS router entry (1_031 on): the same light screens on the dark-blue launch palette */
+#device[data-theme="light"][data-flow="router"] {
+  --bg: #0b192d;
+  --card: #142d52;
+  --card-pressed: #1f4275;
+  --accent: #3fa2f5;
+  --text: #ffffff;
+  --text-sub: #c9d1dc;
+  --navbar-title: #ffffff;
+  --illust-bg: #142d52;
+  --divider: #34507a;
+  --camera-bg: #000c19;
+  --spinner: #9aa7b8;
+  --brand: #0293f8;
+  --brand-pressed: #0279cc;
+  --guide-title: #55a5f4;
+  --guide-ink: #ffffff;
+  --guide-desc: #a9b4c3;
+  --field-label: #c9d1dc;
+  --field-line: #34507a;
+  --btn-disabled: #2a4a6e;
+  --statusbar-text: #ffffff;
+}
+
 /* Simulated iOS status bar (preview only; the installed PWA shows the real one).
    Same color as the page background; black text on light pages, white on dark. */
 #fake-statusbar {
@@ -3162,3 +3186,89 @@ button {
 .manual-alert-steps { padding-left: 20px; }
 .manual-alert-steps li + li { margin-top: 8px; }
 .wan-alert-card .manual-ip-text p { margin: 0; font-size: inherit; line-height: inherit; }
+
+/* ── ASUS router entry (data-flow="router"): the light screens redrawn on the dark-blue palette.
+   Overrides only the hard-coded light colors; product images, LED swatches, iOS system UI
+   (alerts, Settings mock, camera labels) and white pill buttons stay as they are. ── */
+#device[data-theme="light"][data-flow="router"] .unplug-dots i { background: #1f4275; }
+#device[data-theme="light"][data-flow="router"] .unplug-steps li::before { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .unplug-steps li.on { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .progress { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .field-input { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .checkbox-small .checkbox-box { border-color: #34507a; }
+#device[data-theme="light"][data-flow="router"] .setup-sub { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .apply-status { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .progress.mesh-progress { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .mesh-background { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .done-shelf { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .done-title { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .summary-section h2 { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .summary-row { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .summary-icon em { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .screen-home { background: #0b192d; }
+#device[data-theme="light"][data-flow="router"] .home-avatar { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .home-title { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .home-actions { background: #142d52; color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .router-card { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .router-card-device { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .rc-label { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .rc-label i { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .rc-value { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .router-card-speed { border-left: 1px solid #34507a; }
+#device[data-theme="light"][data-flow="router"] .traffic-title { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .traffic-stat b { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .page-dots i { background: #1f4275; }
+#device[data-theme="light"][data-flow="router"] .home-shortcuts .on { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .tab-bar { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .tab { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .tab span { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .tab.on { background: #1f4275; }
+#device[data-theme="light"][data-flow="router"] .tab.on span { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .led-guide-intro { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .led-guide-list { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .wan-type-body { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .wan-type-list { border-top: 1px solid #34507a; }
+#device[data-theme="light"][data-flow="router"] .wan-type-option { border-bottom: 1px solid #34507a; }
+#device[data-theme="light"][data-flow="router"] .wan-type-option small { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .wan-type-special { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .wan-type-special svg { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .wan-type-note { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .wan-type-detect { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .wan-type-spinner i { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .done-desc { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .home-welcome { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .home-model { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .rc-spin { border: 2px solid #34507a; }
+#device[data-theme="light"][data-flow="router"] .aimesh-title { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .aimesh-actions { background: #142d52; color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .guide-title.node-status-title { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .node-status-list { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .guide-title.node-guide-title { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .guide-desc.node-guide-desc { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .noinet-title { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .noinet-sub { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .consent-body { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .navbar-title.consent-title { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .consent-link { color: #3fa2f5; }
+#device[data-theme="light"][data-flow="router"] .fb-label { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .fb-field { background: #142d52; color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .fb-field ::placeholder { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .fb-input { background: #142d52; border: 1px solid #34507a; }
+#device[data-theme="light"][data-flow="router"] .fb-clear { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .fb-count { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .home-alert button { border: 1.5px solid #34507a; }
+#device[data-theme="light"][data-flow="router"] .diag-sec { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .diag-row:not(:last-child)::before { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .diag-row-icon { background: #142d52; }
+#device[data-theme="light"][data-flow="router"] .diag-row-top { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .diag-spin { border: 2px solid #34507a; }
+#device[data-theme="light"][data-flow="router"] .diag-dash { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .diag-part span { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .manual-step { color: #ffffff; }
+#device[data-theme="light"][data-flow="router"] .manual-ssid { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .manual-desc,
+#device[data-theme="light"][data-flow="router"] .manual-wifi-body > p { color: #c9d1dc; }
+#device[data-theme="light"][data-flow="router"] .diag-hero { --c3: #1d4f7a; }
+#device[data-theme="light"][data-flow="router"] .diag-hero[data-state="success"] { --c3: #1e5a55; }
+#device[data-theme="light"][data-flow="router"] .diag-hero[data-state="warn"] { --c3: #6b4a24; }
+#device[data-theme="light"][data-flow="router"] .diag-hero[data-state="fail"] { --c3: #6b2f28; }

@@ -153,9 +153,16 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 元件 | 產品暫代圖 | 動作 |
 |---|---|---|
 | ‹ 返回 | — | → `opening` 1_010 |
-| 華碩無線路由器 | 黑色天線路由器、電競路由器、寬版路由器、電競方塊 | → `series-router`（待提供） |
+| 華碩無線路由器 | 黑色天線路由器、電競路由器、寬版路由器、電競方塊 | → `series-router` 1_031（藍底流程，見 5.3b） |
 | 華碩 ZenWiFi 系列 | 4 台白色機種、1 台黑色機種 | → `series-zenwifi` 1_030 |
 | 華碩 Lyra 系列 | 圓盤、三角、長條 | → `series-lyra`（待提供） |
+
+### 5.3b `1_031` 選擇無線路由器 `series-router`（藍底流程）
+- 從 1_020「華碩無線路由器」進入。版型同 1_030（3 欄型號方塊），標題「華碩無線路由器」。
+- 型號：RT-AX86U（天線路由器）、GT-BE98（電競）、RT-BE96U（寬版）、TUF-AX5400（天線路由器）、GT6（電競方塊）；點任一型號 → 1_033。
+- **流程完全同 ZenWiFi**（1_033 起所有頁面、決策與文案都不變），只是原本白底的頁面全部改用深藍底（同 1_010／1_020 的 `#0b192d`、卡片 `#142d52`、白字）。
+- 實作：1_030／1_031 記下入口（`flow: 'zenwifi' | 'router'`，存在 sessionStorage，重新整理仍保留）；`#device[data-flow="router"]` 下的淺色頁改用深藍 token，並覆寫各頁寫死的淺色。產品圖、LED 色塊、iOS 系統元件（Alert、設定頁示意、相機標籤）、QR 貼紙與白色膠囊按鈕維持原樣。
+- 1_033 的 ‹ 返回依入口回 1_031 或 1_030。從 1_030 進入則恢復白底。
 
 ### 5.3 `1_030` 選擇 ZenWiFi 裝置 `series-zenwifi`
 - Figma node：`711:115`
@@ -177,7 +184,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.3a 設定步驟 `1_033` / `1_035` / `1_036` / `1_040`：一步一頁 `modem-unplug` / `modem-connect` / `modem-plug` / `led-check`
 - 來源：使用者提供的簡報《qis_1207》（4 張，每張附 5 秒動畫影片）。**插圖和文字照簡報**：插圖用 inline SVG 重畫（`PPT_ART`，390 × 230，白色線稿數據機／ZenWiFi 方塊、灰色地板、牆上插座），用 SMIL 照影片的時間軸播放一次（計時圈之後持續轉），點插圖可從頭重播。
 - 流程：1_030 點型號 → **1_033 → 1_035 → 1_036 → 1_040** → 1_050。一步一頁，不倒數、不擋。
-- 共用版型（`setupStep()`）：導覽列 ‹ 返回、標題「Setup Guide」、右邊 ? 說明（→ `help`，待提供）；插圖（寬 390 pt）；藍色標題；分隔線；灰色說明；藍色膠囊按鈕。**簡報沒有步驟指示，所以拿掉原本的「n of 4」**。按鈕文字是完成後的狀態。
+- 共用版型（`setupStep()`）：導覽列 ‹ 返回、標題「Setup Guide」；**右邊不放 ? 說明**（說明頁尚未提供，先移除）；插圖（寬 390 pt）；藍色標題；分隔線；灰色說明；藍色膠囊按鈕。**簡報沒有步驟指示，所以拿掉原本的「n of 4」**。按鈕文字是完成後的狀態。
 
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖動畫（照簡報影片） | 按鈕 |
 |---|---|---|---|---|---|
@@ -301,7 +308,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.8 `1_080`–`1_110` 設定指南 `guide-1`～`guide-4`
 - Figma node：`802:285`、`802:266`、`802:246`、`802:221`
 - **淺色頁面**；4 頁共用同一個版型
-- 導覽列：左邊 ‹ 返回，標題「Setup Guide」（`--guide-title`，一般字重），右邊空心 ? 說明（→ `help`，待提供）
+- 導覽列：左邊 ‹ 返回，標題「Setup Guide」（`--guide-title`，一般字重），右邊不放 ? 說明（說明頁尚未提供，先移除）
   - 第 1 頁的返回 → `qr-scan` 1_060；第 2～4 頁回上一頁
 - 版面（由上而下）：
 
@@ -329,7 +336,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.9 `1_120` 安裝歡迎頁 `welcome`
 - Figma node：`757:192`
 - **淺色頁面**
-- 導覽列：左邊 ‹ 返回（回上一頁），標題「System Setup」（`--guide-title`，semibold），右邊空心 ? 說明（→ `help`，待提供）
+- 導覽列：左邊 ‹ 返回（回上一頁），標題「System Setup」（`--guide-title`，semibold），右邊不放 ? 說明（說明頁尚未提供，先移除）
 
 | 元件 | 規格 | 動作 |
 |---|---|---|
@@ -585,6 +592,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_010 | 啟動頁 `opening` | 打開 App 的第一個畫面，選擇「設定新網路」或「管理已連接的路由器」 |
 | 1_020 | 選擇系列裝置 `series` | 選要設定的產品系列（無線路由器 / ZenWiFi / Lyra） |
 | 1_030 | 選擇 ZenWiFi 裝置 `series-zenwifi` | 從清單中點選要設定的 ZenWiFi 型號 |
+| 1_031 | 選擇無線路由器 `series-router` | 從清單中點選路由器型號；之後流程同 ZenWiFi，全部頁面深藍底 |
 | 1_033 | Step 1 拔下數據機電源 `modem-unplug` | 設定步驟 1：拔掉舊路由器和其他裝置，再拔數據機電源 |
 | 1_034 | E1 拔電等 3 分鐘 `modem-wait-off` | 未偵測到 WAN 第 1 步：拔掉數據機電源、再拔數據機上的網路線，等 3 分鐘，不倒數，按鈕 Off for 3 minutes 隨時可按 |
 | 1_035 | Step 2 連接網路線 `modem-connect` | 設定步驟 2：用網路線從數據機的 LAN 埠接到路由器的 WAN 埠 |

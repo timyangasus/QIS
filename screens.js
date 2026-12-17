@@ -12,7 +12,6 @@
     help: '<svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="#fff"/></svg>',
     qr: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M3 3h7v7H3zm2 2v3h3V5zm9-2h7v7h-7zm2 2v3h3V5zM3 14h7v7H3zm2 2v3h3v-3zm9-2h2v2h-2zm2 2h2v2h-2zm2-2h3v2h-3zm-4 4h2v3h-2zm4 0h3v3h-3z"/></svg>',
     wifiSolid: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M6 12.8a9 9 0 0 1 12 0"/><path d="M9.5 16.5a4 4 0 0 1 5 0"/><circle cx="12" cy="19.6" r="1.4" fill="currentColor" stroke="none"/></svg>',
-    helpOutline: '<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="11" stroke-width="1.4"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.8-2.7 2.3-2.7 3.9" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>',
     close: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
   };
 
@@ -149,7 +148,6 @@
     return `<header class="navbar navbar-guide">
       <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
       <h1 class="navbar-title navbar-title-bold">System Setup</h1>
-      <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
     </header>`;
   }
 
@@ -346,7 +344,6 @@
     <header class="navbar navbar-guide">
       <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
       <h1 class="navbar-title navbar-title-bold">System Setup</h1>
-      <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
     </header>`;
 
   const AIMESH_ICON = {
@@ -473,7 +470,6 @@
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
         <h1 class="navbar-title">Setup Guide</h1>
-        <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
       </header>
 
       <div class="guide-body">
@@ -768,8 +764,7 @@
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
         <h1 class="navbar-title">Setup Guide</h1>
-        ${guide ? '' : `<button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>`}
-      </header>
+              </header>
 
       <div class="guide-body">
         <div class="guide-illust step-illust">${art}</div>
@@ -809,13 +804,12 @@
   }
 
   // Guide page whose top picture is a carousel synced 1:1 with a numbered list (Setup Guide node page)
-  function stepCarousel({ illust, title, steps, next, label = 'I am ready', help = true }) {
+  function stepCarousel({ illust, title, steps, next, label = 'I am ready' }) {
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
         <h1 class="navbar-title">Setup Guide</h1>
-        ${help ? `<button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>` : ''}
-      </header>
+              </header>
 
       <div class="guide-body">
         <div class="guide-illust unplug-carousel">
@@ -1000,10 +994,43 @@
       `,
     },
     {
+      id: 'series-router',
+      back: 'series',
+      code: '1_031',
+      name: '選擇無線路由器',
+      description: '華碩無線路由器：從清單中點選型號；之後流程同 ZenWiFi（1_033 起），全部頁面改為深藍底',
+      theme: 'light',
+      flow: 'router',
+      render: () => `
+        <header class="navbar">
+          <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
+          <h1 class="navbar-title">華碩無線路由器</h1>
+        </header>
+
+        <div class="scroll-body">
+          <div class="model-grid">
+            ${[
+              ['RT-AX86U', 'router'],
+              ['GT-BE98', 'gaming'],
+              ['RT-BE96U', 'router-wide'],
+              ['TUF-AX5400', 'router'],
+              ['GT6', 'gaming-cube'],
+            ].map(([model, type]) => `
+              <button class="model-tile" data-go="modem-unplug" data-label="${model}">
+                <span class="model-img">${device(type)}</span>
+                <span class="model-name">${model}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `,
+    },
+    {
       id: 'series-zenwifi',
       back: 'series',
       code: '1_030',
       name: '選擇 ZenWiFi 裝置',
+      flow: 'zenwifi',
       description: '華碩 ZenWiFi 系列：從清單中點選要設定的 ZenWiFi 型號',
       figmaNode: '711:115',
       theme: 'light',
@@ -1043,7 +1070,7 @@
     },
     {
       id: 'modem-unplug',
-      back: 'series-zenwifi',
+      get back() { return window.QIS_FLOW === 'router' ? 'series-router' : 'series-zenwifi'; },
       code: '1_033',
       name: 'Step 1 拔下數據機電源',
       description: '設定步驟 1：先拔數據機電源，再拔掉舊路由器和其他裝置；按 Modem is unplugged',
@@ -1255,7 +1282,6 @@
         ],
         next: 'qr-intro',
         label: 'Done',
-        help: false,
       }),
       mount: el => mountStepCarousel(el, [6000, 6000]),
     },
@@ -1529,7 +1555,6 @@
         <header class="navbar navbar-guide">
           <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
           <h1 class="navbar-title">Setup Guide</h1>
-          <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
         </header>
 
         <div class="guide-body">
@@ -1555,7 +1580,6 @@
         <header class="navbar navbar-guide">
           <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
           <h1 class="navbar-title navbar-title-bold">System Setup</h1>
-          <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
         </header>
 
         <div class="welcome-body">
@@ -1578,7 +1602,6 @@
         <header class="navbar navbar-guide">
           <button class="navbar-btn navbar-btn-ink" data-go="back" aria-label="返回">${ICON.back}</button>
           <h1 class="navbar-title navbar-title-bold">System Setup</h1>
-          <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
         </header>
 
         <div class="wan-type-body">
@@ -1654,7 +1677,6 @@
         <header class="navbar navbar-guide">
           <button class="navbar-btn navbar-btn-ink" data-go="back" aria-label="返回">${ICON.back}</button>
           <h1 class="navbar-title navbar-title-bold">System Setup</h1>
-          <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
         </header>
 
         <div class="welcome-body">
@@ -2091,7 +2113,6 @@
         <header class="navbar navbar-guide">
           <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
           <h1 class="navbar-title">Setup Guide</h1>
-          <button class="navbar-btn navbar-btn-right" data-go="help" data-label="說明" aria-label="說明">${ICON.helpOutline}</button>
         </header>
         <div class="guide-body">
           <div class="guide-illust node-guide-illust">

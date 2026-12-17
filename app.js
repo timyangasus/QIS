@@ -160,7 +160,12 @@
     document.title = `QIS · ${s.name}`;
     updateDemoBar(s);
     screenEl.className = `screen screen-${s.id}`;
+    // Entry flow: ZenWiFi (white pages) or ASUS router (same pages on the dark-blue theme).
+    // Set by the model list screen (s.flow); kept for the rest of the setup, also across reloads
+    if (s.flow) sessionStorage.setItem('qis-flow', s.flow);
+    window.QIS_FLOW = sessionStorage.getItem('qis-flow') || 'zenwifi';
     deviceEl.dataset.theme = s.theme || 'dark';
+    deviceEl.dataset.flow = window.QIS_FLOW;
     // Real status bar takes the page background; the OS picks black or white text to match
     themeMeta.content = getComputedStyle(deviceEl).backgroundColor;
     screenEl.innerHTML = s.render();
