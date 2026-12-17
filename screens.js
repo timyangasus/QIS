@@ -439,7 +439,7 @@
       ${body}
       <div class="step-actions">
         <button class="btn-brand" data-go="back" data-label="Try Again">Try Again</button>
-        <button class="guide-link" data-go="feedback-consent" data-label="Report an Issue">Report an Issue</button>
+        <button class="guide-link" data-go="feedback-consent" data-label="Feedback">Feedback</button>
       </div>
     </div>`;
 
