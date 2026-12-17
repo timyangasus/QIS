@@ -312,3 +312,23 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：無
 - **完成狀態**：已完成（路由器尚無實拍圖，以暫代圖呈現）
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-17｜Report an Issue 改為 Feedback
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者要求所有「Report an Issue」都改成「Feedback」。
+- **完成項目**：
+  - 1_071／1_072 IP 錯誤頁的連結文字改為「Feedback」（目的地不變：1_345 → 1_350 → 回原頁）。
+  - SPEC 5.6a、5.7a、1_350 說明中的 Report an Issue 一併改為 Feedback，並註記原名稱。
+- **UE Flow 與互動原型成果**：流程不變，只改連結文字。
+- **AI 協助的工作內容**：搜尋全部出現位置並修改；預覽確認 1_071、1_072 顯示 Feedback；更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 0.25 小時（估算依據：文案修改與預覽確認 0.1h、規格文件更新 0.15h；以一位 UX 設計師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：[f33b3a0](https://github.com/timyangasus/QIS/commit/f33b3a0)
+  - Figma：無
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）
