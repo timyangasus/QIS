@@ -229,19 +229,18 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 手動 WiFi 連線 | 白色膠囊按鈕 + WiFi 圖示 | → `manual-wifi` 1_065（見 5.6a） |
 | ~~設定指南~~ | 已移除（2026-12-23）；Setup Guide 改由右上 ? 選單進入（見 5.5a） | — |
 
-### 5.5a `1_050` 的 ? 說明：選單、Setup Guide `1_052`–`1_055`、`1_057`、LED Guide `1_056`
+### 5.5a `1_050` 的 ? 說明：選單、Setup Guide `1_052`–`1_054`、LED Guide `1_056`
 - Figma node：`1867:942`（選單）、`1891:1333`（Setup Guide 5 頁 + LED Guide；原稿是 App 截圖）。LED Guide 插圖從原稿裁成小 JPG（`led-guide-device.jpg`）；Setup Guide 插圖已改成和設定步驟同風格的 inline SVG（原本的 `sg-*.jpg` 已刪除）。
 - **? 選單**：iOS action sheet，畫面（含狀態列）變暗，從下往上滑出。上方一組：Setup Guide → 1_052、LED Guide → 1_056；下方獨立的 Cancel（粗體）。按 Cancel 或暗色區域關閉。
-- **Setup Guide**：和設定步驟 1_033 / 1_035 / 1_036 / 1_040 同一套版型和簡報插圖（`setupStep(n, next, true)`），導覽列 ‹ 返回 + Setup Guide，沒有 ?；和設定步驟一樣沒有步驟指示。步驟圖寬 390 pt。
-- **1_051 What we’ll need（準備物品）已移除（2026-12-23）**：? 選單的 Setup Guide 直接進 1_052，1_052 的 ‹ 返回回 1_050；頁名改為 Setup Guide 1/5–5/5。
+- **Setup Guide**：和設定步驟 1_033 / 1_035 / 1_036 同一套版型和簡報插圖（`setupStep(n, next, true)`），導覽列 ‹ 返回 + Setup Guide，沒有 ?；和設定步驟一樣沒有步驟指示。步驟圖寬 390 pt。
+- **1_051 What we’ll need（準備物品）已移除（2026-12-23）**：? 選單的 Setup Guide 直接進 1_052，1_052 的 ‹ 返回回 1_050；頁名改為 Setup Guide 1/3–3/3。
+- **1_055（開啟路由器、確認燈號）與 1_057（Prepare Another Node 準備節點）已移除（2026-12-23）**：Setup Guide 只剩 1_052–1_054 三頁，1_054 按 Modem is ready 回到 1_050。燈號說明改由 ? 選單的 LED Guide 查看。
 
 | 頁碼 | 標題 | 內容 | 按鈕 |
 |---|---|---|---|
 | 1_052 | Unplug your modem’s power. | **同 1_033** | Modem is unplugged → 1_053 |
 | 1_053 | Connect modem to your router. | **同 1_035** | Cable connected → 1_054 |
-| 1_054 | Plug the modem back in. | **同 1_036** | Modem is ready → 1_055 |
-| 1_055 | Power on your router and check the LED light. | **同 1_040**，但沒有「It is not solid blue light.」連結——指南只是說明 | The light is solid blue → 1_057 |
-| 1_057 | Prepare Another Node | 兩張動畫輪播對應 2 條條列（可左右滑、點條列或圓點切換，沒碰的話自動換）：① 路由器（恆亮藍燈）在左，節點從右邊滑進來，接著出現藍色虛線雙箭頭和「≤ 3 m」標籤 ② 節點電源插頭（黃色箭頭推兩下）往上插進電源孔，燈號呼吸綠燈閃爍，約 2.5 秒後變恆亮藍燈並帶光暈。條列 1. Place your node(s) and router within a proper distance. 2. Power node(s) on and wait until you see a static blue light. … | Done → 回 1_050 |
+| 1_054 | Plug the modem back in. | **同 1_036** | Modem is ready → 回 1_050 |
 
 - **LED Guide 1_056**：導覽列只有標題 LED Guide；裝置圖；說明文字；7 列燈號（色塊 + 說明，列與列之間有分隔線）；白色膠囊 OK → 回上一頁。
   - 綠：starting up／藍：ready for setup／**藍色閃爍**：node syncing（原稿這格是空的，推測是截到閃爍熄滅的瞬間）／白：online／黃：連線弱／紅：沒有網路或節點斷線／**綠色呼吸**：mesh 最佳化中（含 DFS 雷達說明）。
@@ -603,12 +602,10 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_037 | E2 插回等 3 分半 `modem-wait-start` | 未偵測到 WAN 第 2 步：接回數據機網路線、插回電源，等 3.5 分鐘，不倒數，按鈕 Modem is ready 隨時可按，到 1_140 |
 | 1_040 | Step 4 開啟路由器、確認燈號 `led-check` | 設定步驟 4：打開路由器電源，看燈號從呼吸綠燈變成恆亮藍燈 |
 | 1_050 | QR Code 找裝置 `qr-intro` | 說明路由器上的 QR Code 在哪裡，選擇用相機掃描或手動連 WiFi |
-| 1_052 | Setup Guide 1/5 `setup-guide-2` | 同 1_033：拔下數據機電源 |
-| 1_053 | Setup Guide 2/5 `setup-guide-3` | 同 1_035：連接網路線 |
-| 1_054 | Setup Guide 3/5 `setup-guide-4` | 同 1_036：插回數據機電源 |
-| 1_055 | Setup Guide 4/5 `setup-guide-5` | 同 1_040：開啟路由器、確認燈號（沒有 not solid blue 連結） |
+| 1_052 | Setup Guide 1/3 `setup-guide-2` | 同 1_033：拔下數據機電源 |
+| 1_053 | Setup Guide 2/3 `setup-guide-3` | 同 1_035：連接網路線 |
+| 1_054 | Setup Guide 3/3 `setup-guide-4` | 同 1_036：插回數據機電源 |
 | 1_056 | LED Guide `led-guide` | 1_050 的 ? → LED Guide：路由器正面燈號顏色代表的狀態 |
-| 1_057 | Setup Guide 5/5 `setup-guide-6` | 準備節點：放在 3 公尺內，開機等呼吸綠燈變恆亮藍燈（動畫輪播），Done 回 1_050 |
 | 1_060 | 啟用相機掃描 `qr-scan` | 把相機對準路由器上的 QR Code，掃到後系統詢問是否加入路由器的 Wi-Fi |
 | 1_065 | 手動 WiFi 連線 `manual-wifi` | 請使用者到手機 Wi‑Fi 設定連上路由器預設 SSID 後回 App；App 持續搜尋，IP mismatch 時跳出彈窗 A / B（Got it 留在本頁） |
 | 1_070 | 偵測路由器 `detecting` | 加入路由器的 Wi-Fi 後，App 正在搜尋 ASUS 路由器（約 2 秒後跳出判斷：正常／手機 IP mismatch） |

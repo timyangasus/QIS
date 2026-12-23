@@ -1340,42 +1340,7 @@ button {
 .ip-error-icon { margin: 96px 0 30px; }
 .ip-error-steps li { cursor: default; }
 
-/* ── Setup Guide 節點頁：圖片輪播對應條列 ── */
-.unplug-carousel { display: block; height: 290px; margin-top: 30px; }
-
-.unplug-track {
-  height: 100%;
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.unplug-track::-webkit-scrollbar { display: none; }
-
-.unplug-slide {
-  flex: 0 0 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  scroll-snap-align: center;
-}
-
-.unplug-slide svg { width: 360px; max-width: 100%; height: auto; }
-
-.unplug-dots { display: flex; gap: 10px; margin: 6px 0 18px; }
-
-.unplug-dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #c9dcf3;
-  cursor: pointer;
-  transition: background .2s;
-}
-
-.unplug-dots i.on { background: var(--brand); }
-
+/* ── 編號條列（1_071 / 1_072 IP 錯誤頁使用）── */
 .unplug-steps {
   width: 327px;
   margin-top: 24px;
@@ -3162,7 +3127,6 @@ button {
 /* ── ASUS router entry (data-flow="router"): the light screens redrawn on the dark-blue palette.
    Overrides only the hard-coded light colors; product images, LED swatches, iOS system UI
    (alerts, Settings mock, camera labels) and white pill buttons stay as they are. ── */
-#device[data-theme="light"][data-flow="router"] .unplug-dots i { background: #1f4275; }
 #device[data-theme="light"][data-flow="router"] .unplug-steps li::before { background: #142d52; }
 #device[data-theme="light"][data-flow="router"] .unplug-steps li.on { color: #ffffff; }
 #device[data-theme="light"][data-flow="router"] .progress { background: #142d52; }

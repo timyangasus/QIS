@@ -653,77 +653,7 @@
   PPT_ART.plugTimer = PPT_ART.plug + PPT_TIMER(144, 52, '3:30', 3.1);
   const pptArt = svg => `<svg viewBox="0 0 390 230" width="390" height="230" aria-hidden="true">${svg}</svg>`;
 
-  // Setup Guide node page: ZenWiFi cubes, floor line and the push-in power plug
-  const UNPLUG_FLOOR = '<rect x="26" y="300" width="370" height="8" rx="4" fill="#ececef"/>';
-  const PLUGIN_ROUTER = (ledOn) => `
-      <rect x="40" y="124" width="172" height="156" rx="20" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      <rect x="48" y="130" width="156" height="14" rx="7" fill="#f2f3f5"/>
-      <rect x="116" y="200" width="20" height="5" rx="2.5" fill="#d0d4da">${ledOn || ''}</rect>
-      <rect x="92" y="242" width="104" height="24" rx="4" fill="#e9ebef"/>
-      <circle cx="106" cy="254" r="5.5" fill="#fff" stroke="#b9bfc7" stroke-width="2"/>
-      <rect x="120" y="248" width="14" height="12" rx="2" fill="#f5c84c"/>
-      <rect x="140" y="248" width="14" height="12" rx="2" fill="#f5c84c"/>
-      <rect x="166" y="247" width="16" height="14" rx="2" fill="#3aa0e0"/>`;
-  // Power plug pointing up at a power jack: starts 40 below, nudge arrow beside it, pushes in at 1.5 s
-  const PLUGIN_POWER_PLUG = (x, y) => `
-    <g transform="translate(${x} ${y + 40})">
-      <animateTransform attributeName="transform" type="translate" from="${x} ${y + 40}" to="${x} ${y}" begin="1.5s" dur=".5s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-      <path d="M0 22 V120" stroke="#aab1ba" stroke-width="4" stroke-linecap="round"/>
-      <rect x="-4" y="-9" width="3" height="10" rx="1" fill="#a9b0b9"/>
-      <rect x="1" y="-9" width="3" height="10" rx="1" fill="#a9b0b9"/>
-      <rect x="-11" y="0" width="22" height="24" rx="6" fill="#d3d7dd"/>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" from="0" to="1" begin=".2s" dur=".3s" fill="freeze"/>
-      <animate attributeName="opacity" from="1" to="0" begin="1.4s" dur=".3s" fill="freeze"/>
-      <g transform="translate(${x - 30} ${y + 52})">
-        <animateTransform attributeName="transform" type="translate" values="${x - 30} ${y + 52};${x - 30} ${y + 42};${x - 30} ${y + 52};${x - 30} ${y + 42};${x - 30} ${y + 52}" begin=".3s" dur="1.1s" fill="freeze"/>
-        <path d="M0 0 V-30" stroke="#f5c84c" stroke-width="6" stroke-linecap="round"/>
-        <path d="M-10 -22 L0 -34 L10 -22" fill="none" stroke="#f5c84c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-    </g>`;
-
-  // Setup Guide node page: router (left, solid blue) and a node, both ZenWiFi cubes scaled from PLUGIN_ROUTER
-  const NODE_CUBE = (x, led = '', extra = '') => `
-      <g transform="translate(${x} 76)"><g transform="scale(.8)">${PLUGIN_ROUTER(led)}${extra}</g></g>`;
-  const NODE_BLUE = '<set attributeName="fill" to="#3aa0e0" begin="0s" fill="freeze"/>';
-  const NODE_ILLUST = [
-    // 1. Node slides in next to the router, then a "within 3 m" distance marker appears
-    `<svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      ${UNPLUG_FLOOR}
-      ${NODE_CUBE(-22, NODE_BLUE)}
-      <g transform="translate(330 0)" opacity=".4">
-        <animateTransform attributeName="transform" type="translate" from="330 0" to="230 0" begin=".3s" dur=".9s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-        <animate attributeName="opacity" from=".4" to="1" begin=".3s" dur=".9s" fill="freeze"/>
-        ${NODE_CUBE(0)}
-      </g>
-      <g opacity="0">
-        <animate attributeName="opacity" from="0" to="1" begin="1.4s" dur=".4s" fill="freeze"/>
-        <path d="M160 176 H252" stroke="#0b4fb3" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
-        <path d="M168 168 L158 176 L168 184 M244 168 L254 176 L244 184" fill="none" stroke="#0b4fb3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="178" y="138" width="56" height="26" rx="13" fill="#0b4fb3"/>
-        <text x="206" y="156" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">≤ 3 m</text>
-      </g>
-    </svg>`,
-    // 2. Plug the node in: it breathes green while starting up, then turns solid blue
-    `<svg viewBox="0 0 422 340" width="422" height="340" aria-hidden="true">
-      <defs><filter id="node-glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>
-      ${UNPLUG_FLOOR}
-      ${NODE_CUBE(-22, NODE_BLUE)}
-      ${NODE_CUBE(230, `
-        <set attributeName="fill" to="#5ee250" begin="2.1s" fill="freeze"/>
-        <animate attributeName="opacity" values="1;.25;1" dur="1.2s" begin="2.1s" end="4.5s" repeatCount="indefinite"/>
-        <set attributeName="fill" to="#3aa0e0" begin="4.5s" fill="freeze"/>`, `
-        <ellipse cx="126" cy="202" rx="26" ry="9" fill="#5ee250" opacity="0" filter="url(#node-glow)">
-          <animate attributeName="opacity" values=".9;.15;.9" dur="1.2s" begin="2.1s" end="4.5s" repeatCount="indefinite"/>
-          <set attributeName="fill" to="#3aa0e0" begin="4.5s" fill="freeze"/>
-          <set attributeName="opacity" to=".75" begin="4.5s" fill="freeze"/>
-        </ellipse>
-        ${PLUGIN_POWER_PLUG(106, 259)}`)}
-    </svg>`,
-  ];
-
-  // Setup steps (from 1_030) and Setup Guide 1_052–1_055: one step per page (qis_1207 deck)
+  // Setup steps (from 1_030) and Setup Guide 1_052–1_054: one step per page (qis_1207 deck)
   const SETUP_STEPS = [
     {
       art: pptArt(PPT_ART.unplug),
@@ -796,66 +726,6 @@
     box.addEventListener('click', replay);
     return () => box.removeEventListener('click', replay);
   }
-
-  // Guide page whose top picture is a carousel synced 1:1 with a numbered list (Setup Guide node page)
-  function stepCarousel({ illust, title, steps, next, label = 'I am ready' }) {
-    return `
-      <header class="navbar navbar-guide">
-        <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
-        <h1 class="navbar-title">Setup Guide</h1>
-              </header>
-
-      <div class="guide-body">
-        <div class="guide-illust unplug-carousel">
-          <div class="unplug-track">${illust.map(svg => `<div class="unplug-slide">${svg}</div>`).join('')}</div>
-        </div>
-        <div class="unplug-dots">${illust.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
-        <h2 class="guide-title">${title}</h2>
-        <ol class="unplug-steps">${steps.map((t, i) => `<li class="${i ? '' : 'on'}">${t}</li>`).join('')}</ol>
-        <button class="btn-brand" data-go="${next}" data-label="${label}">${label}</button>
-      </div>
-    `;
-  }
-
-  // Swipe the picture or tap a step/dot; it also advances by itself until the user touches it.
-  // `holds` is how long each slide stays (ms), timed to its animation, counted from when it shows
-  function mountStepCarousel(el, holds) {
-    const track = el.querySelector('.unplug-track');
-    const dots = [...el.querySelectorAll('.unplug-dots i')];
-    const steps = [...el.querySelectorAll('.unplug-steps li')];
-    const slides = [...el.querySelectorAll('.unplug-slide')];
-    let cur = 0, auto = true, timer;
-    const schedule = () => {
-      clearTimeout(timer);
-      if (auto) timer = setTimeout(() => show((cur + 1) % steps.length), holds[cur]);
-    };
-    const mark = i => {
-      cur = i;
-      // A fresh copy restarts SMIL everywhere (setCurrentTime alone doesn't reliably rewind in Safari)
-      const svg = slides[i].querySelector('svg');
-      svg.replaceWith(svg.cloneNode(true));
-      dots.forEach((d, j) => d.classList.toggle('on', j === i));
-      steps.forEach((s, j) => s.classList.toggle('on', j === i));
-      schedule();
-    };
-    const show = i => {
-      if (i === cur) return mark(i);
-      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
-    };
-    track.addEventListener('scroll', () => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      if (i !== cur) mark(i);
-    });
-    schedule();
-    const stopAuto = () => { auto = false; clearTimeout(timer); };
-    track.addEventListener('pointerdown', stopAuto);
-    steps.forEach((s, i) => s.addEventListener('click', () => { stopAuto(); show(i); }));
-    dots.forEach((d, i) => d.addEventListener('click', () => { stopAuto(); show(i); }));
-    return stopAuto;
-  }
-
-
-
 
   // ── 1_370 網路診斷 (ported from Network-Diagnostic) ──
   const DIAG_STEPS = [
@@ -1206,8 +1076,8 @@
       id: 'setup-guide-2',
       back: 'qr-intro',
       code: '1_052',
-      name: 'Setup Guide 1/5',
-      description: '1_050 的 ? → Setup Guide 1/5：同 1_033 步驟 1，拔下數據機電源',
+      name: 'Setup Guide 1/3',
+      description: '1_050 的 ? → Setup Guide 1/3：同 1_033 步驟 1，拔下數據機電源',
       theme: 'light',
       render: () => setupStep(0, 'setup-guide-3', true),
       mount: mountStepArt,
@@ -1216,8 +1086,8 @@
       id: 'setup-guide-3',
       back: 'setup-guide-2',
       code: '1_053',
-      name: 'Setup Guide 2/5',
-      description: 'Setup Guide 2/5：同 1_035 步驟 2，連接網路線',
+      name: 'Setup Guide 2/3',
+      description: 'Setup Guide 2/3：同 1_035 步驟 2，連接網路線',
       theme: 'light',
       render: () => setupStep(1, 'setup-guide-4', true),
       mount: mountStepArt,
@@ -1226,40 +1096,11 @@
       id: 'setup-guide-4',
       back: 'setup-guide-3',
       code: '1_054',
-      name: 'Setup Guide 3/5',
-      description: 'Setup Guide 3/5：同 1_036 步驟 3，插回數據機電源',
+      name: 'Setup Guide 3/3',
+      description: 'Setup Guide 3/3：同 1_036 步驟 3，插回數據機電源',
       theme: 'light',
-      render: () => setupStep(2, 'setup-guide-5', true),
+      render: () => setupStep(2, 'qr-intro', true),
       mount: mountStepArt,
-    },
-    {
-      id: 'setup-guide-5',
-      back: 'setup-guide-4',
-      code: '1_055',
-      name: 'Setup Guide 4/5',
-      description: 'Setup Guide 4/5：同 1_040 步驟 4，開啟路由器、確認燈號（沒有 not solid blue 連結）',
-      theme: 'light',
-      render: () => setupStep(3, 'setup-guide-6', true),
-      mount: mountStepArt,
-    },
-    {
-      id: 'setup-guide-6',
-      back: 'setup-guide-5',
-      code: '1_057',
-      name: 'Setup Guide 5/5',
-      description: 'Setup Guide 5/5：準備節點，放在路由器 3 公尺內，開機等呼吸綠燈變恆亮藍燈，Done 回 1_050',
-      theme: 'light',
-      render: () => stepCarousel({
-        illust: NODE_ILLUST,
-        title: 'Prepare Another Node',
-        steps: [
-          'Place your node(s) and router within a proper distance.',
-          'Power node(s) on and wait until you see a static blue light. Your node(s) will automatically connect to your router afterwards.',
-        ],
-        next: 'qr-intro',
-        label: 'Done',
-      }),
-      mount: el => mountStepCarousel(el, [6000, 6000]),
     },
     {
       id: 'led-guide',
