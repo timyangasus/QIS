@@ -357,18 +357,19 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
 
 ---
 
-## 2026-12-23｜GitHub Pages 根網址轉址
+## 2026-12-23｜GitHub Pages 根網址轉址、資源版本號
 
 - **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
-- **需求與工作目的**：使用者開 https://timyangasus.github.io/QIS/ 出現 404（入口檔為 QIS_index.html，Pages 找不到 index.html），要求加轉址。
+- **需求與工作目的**：使用者開 https://timyangasus.github.io/QIS/ 出現 404（入口檔為 QIS_index.html，Pages 找不到 index.html），要求加轉址；之後又發現推送後線上仍顯示已移除的 1_057（瀏覽器暫存舊版 JS，Pages 快取 10 分鐘）。
 - **完成項目**：新增只負責轉址的 index.html，自動導到 QIS_index.html（保留 # 頁面錨點）；原入口檔名不變。
+  - QIS_index.html 的 CSS／JS 加上 ?v= 版本號，更新後瀏覽器會立即載入新版。
 - **UE Flow 與互動原型成果**：PM 可直接開根網址進入原型。
 - **AI 協助的工作內容**：測試各網址狀態找出 404 原因；新增轉址檔，push 後確認根網址可正常轉到原型。
 - **實際工作時間**：未紀錄
-- **傳統作業預估工時**：約 0.25 小時（估算依據：排查 404 原因 0.15h、新增轉址並確認 0.1h；以一位前端工程師的一般作業流程估算）
+- **傳統作業預估工時**：約 0.5 小時（估算依據：排查 404 原因 0.15h、新增轉址並確認 0.1h、排查快取問題並加版本號 0.25h；以一位前端工程師的一般作業流程估算）
 - **相關連結**：
   - Issue：無
-  - Commit：[5c9b400](https://github.com/timyangasus/QIS/commit/5c9b400)
+  - Commit：[5c9b400](https://github.com/timyangasus/QIS/commit/5c9b400)、[70c0c11](https://github.com/timyangasus/QIS/commit/70c0c11)
   - Figma：無
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
