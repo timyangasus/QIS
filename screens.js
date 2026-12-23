@@ -1204,7 +1204,6 @@
           <div class="qr-actions">
             <button class="pill-btn" data-go="qr-scan">${ICON.qr}<span>啟用相機和掃描</span></button>
             <button class="pill-btn" data-go="manual-wifi" data-label="手動 WiFi 連線">${ICON.wifiSolid}<span>手動 WiFi 連線</span></button>
-            <button class="text-link text-link-small" data-go="setup-guide">設定指南</button>
           </div>
         </div>
 

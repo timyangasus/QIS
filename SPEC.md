@@ -227,7 +227,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 說明 | 「在您的 ASUS 路由器上可以找到 QR Code。」＋ 1. 在可拆除的透明塑膠環上。 2. 在背面/底部的標籤上。（16 pt） | — |
 | 啟用相機和掃描 | 白色膠囊按鈕 + QR 圖示 | → `qr-scan` 1_060（主要流程） |
 | 手動 WiFi 連線 | 白色膠囊按鈕 + WiFi 圖示 | → `manual-wifi` 1_065（見 5.6a） |
-| 設定指南 | 小文字連結 | → `setup-guide` 1_051 |
+| ~~設定指南~~ | 已移除（2026-12-23）；Setup Guide 改由右上 ? 選單進入（見 5.5a） | — |
 
 ### 5.5a `1_050` 的 ? 說明：選單、Setup Guide `1_051`–`1_055`、`1_057`、LED Guide `1_056`
 - Figma node：`1867:942`（選單）、`1891:1333`（Setup Guide 5 頁 + LED Guide；原稿是 App 截圖）。LED Guide 插圖從原稿裁成小 JPG（`led-guide-device.jpg`）；Setup Guide 插圖已改成和設定步驟同風格的 inline SVG（原本的 `sg-*.jpg` 已刪除）。
