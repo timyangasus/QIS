@@ -723,33 +723,6 @@
     </svg>`,
   ];
 
-  // 1_051 What we'll need: flat drawings of the four items, popping in one by one
-  const NEED_ITEMS = [
-    ['Modem', `
-      <rect x="66" y="16" width="10" height="94" rx="5" fill="#e6e8ec"/>
-      <rect x="40" y="10" width="32" height="102" rx="8" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      <rect x="47" y="22" width="10" height="8" rx="2" fill="#c9ced5"/>
-      <rect x="47" y="34" width="10" height="8" rx="2" fill="#f5c84c"/>
-      <rect x="47" y="46" width="10" height="8" rx="2" fill="#f5c84c"/>
-      <rect x="47" y="58" width="10" height="8" rx="2" fill="#3aa0e0"/>
-      <circle cx="52" cy="96" r="4" fill="#fff" stroke="#b9bfc7" stroke-width="2"/>`],
-    ['Router', `
-      <rect x="14" y="26" width="92" height="84" rx="13" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      <rect x="20" y="31" width="80" height="9" rx="4.5" fill="#f2f3f5"/>
-      <rect x="51" y="68" width="18" height="4" rx="2" fill="#3aa0e0"/>`],
-    ['Power cord', `
-      <rect x="18" y="36" width="44" height="48" rx="9" fill="#fff" stroke="#d9dce1" stroke-width="2"/>
-      <rect x="28" y="26" width="5" height="11" rx="1.5" fill="#a9b0b9"/>
-      <rect x="47" y="26" width="5" height="11" rx="1.5" fill="#a9b0b9"/>
-      <path d="M40 84 C 40 104 70 104 76 84 S 96 56 96 40" fill="none" stroke="#aab1ba" stroke-width="4" stroke-linecap="round"/>
-      <rect x="90" y="24" width="12" height="18" rx="3" fill="#d3d7dd"/>
-      <rect x="94" y="16" width="4" height="9" rx="1" fill="#a9b0b9"/>`],
-    ['Ethernet cord', `
-      <path d="M26 92 C 10 60 44 34 60 52 S 74 94 92 72 S 104 40 96 30" fill="none" stroke="#1f86d6" stroke-width="5" stroke-linecap="round"/>
-      <rect x="18" y="90" width="16" height="20" rx="3" fill="#1f86d6"/><rect x="21" y="104" width="10" height="6" fill="#0b4fb3"/>
-      <rect x="88" y="12" width="16" height="20" rx="3" fill="#1f86d6"/><rect x="91" y="12" width="10" height="6" fill="#0b4fb3"/>`],
-  ];
-
   // Setup steps (from 1_030) and Setup Guide 1_052–1_055: one step per page (qis_1207 deck)
   const SETUP_STEPS = [
     {
@@ -1210,7 +1183,7 @@
         <div class="action-sheet" data-sheet="close">
           <div class="action-sheet-panel">
             <div class="action-sheet-group">
-              <button class="action-sheet-btn" data-go="setup-guide">Setup Guide</button>
+              <button class="action-sheet-btn" data-go="setup-guide-2">Setup Guide</button>
               <button class="action-sheet-btn" data-go="led-guide">LED Guide</button>
             </div>
             <button class="action-sheet-btn action-sheet-cancel" data-sheet="close">Cancel</button>
@@ -1230,37 +1203,11 @@
       },
     },
     {
-      id: 'setup-guide',
-      back: 'qr-intro',
-      code: '1_051',
-      name: 'Setup Guide 1/6',
-      description: '1_050 的 ? → Setup Guide 1/6：準備物品（數據機、路由器、電源線、網路線），四樣東西依序浮現',
-      theme: 'light',
-      render: () => `
-        <header class="navbar navbar-guide">
-          <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
-          <h1 class="navbar-title">Setup Guide</h1>
-        </header>
-
-        <div class="guide-body">
-          <div class="guide-illust">
-            <ul class="sg-need">
-              ${NEED_ITEMS.map(([label, art], i) => `
-                <li style="--i:${i}"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">${art}</svg><span>${label}</span></li>`).join('')}
-            </ul>
-          </div>
-          <h2 class="guide-title">What we’ll need</h2>
-          <p class="guide-desc">Find these in your ASUS router’s packaging. You’ll only need one router for now if you have more than one device. More can be set up later.</p>
-          <button class="btn-brand" data-go="setup-guide-2" data-label="Next">Next</button>
-        </div>
-      `,
-    },
-    {
       id: 'setup-guide-2',
-      back: 'setup-guide',
+      back: 'qr-intro',
       code: '1_052',
-      name: 'Setup Guide 2/6',
-      description: 'Setup Guide 2/6：同 1_033 步驟 1，拔下數據機電源',
+      name: 'Setup Guide 1/5',
+      description: '1_050 的 ? → Setup Guide 1/5：同 1_033 步驟 1，拔下數據機電源',
       theme: 'light',
       render: () => setupStep(0, 'setup-guide-3', true),
       mount: mountStepArt,
@@ -1269,8 +1216,8 @@
       id: 'setup-guide-3',
       back: 'setup-guide-2',
       code: '1_053',
-      name: 'Setup Guide 3/6',
-      description: 'Setup Guide 3/6：同 1_035 步驟 2，連接網路線',
+      name: 'Setup Guide 2/5',
+      description: 'Setup Guide 2/5：同 1_035 步驟 2，連接網路線',
       theme: 'light',
       render: () => setupStep(1, 'setup-guide-4', true),
       mount: mountStepArt,
@@ -1279,8 +1226,8 @@
       id: 'setup-guide-4',
       back: 'setup-guide-3',
       code: '1_054',
-      name: 'Setup Guide 4/6',
-      description: 'Setup Guide 4/6：同 1_036 步驟 3，插回數據機電源',
+      name: 'Setup Guide 3/5',
+      description: 'Setup Guide 3/5：同 1_036 步驟 3，插回數據機電源',
       theme: 'light',
       render: () => setupStep(2, 'setup-guide-5', true),
       mount: mountStepArt,
@@ -1289,8 +1236,8 @@
       id: 'setup-guide-5',
       back: 'setup-guide-4',
       code: '1_055',
-      name: 'Setup Guide 5/6',
-      description: 'Setup Guide 5/6：同 1_040 步驟 4，開啟路由器、確認燈號（沒有 not solid blue 連結）',
+      name: 'Setup Guide 4/5',
+      description: 'Setup Guide 4/5：同 1_040 步驟 4，開啟路由器、確認燈號（沒有 not solid blue 連結）',
       theme: 'light',
       render: () => setupStep(3, 'setup-guide-6', true),
       mount: mountStepArt,
@@ -1299,8 +1246,8 @@
       id: 'setup-guide-6',
       back: 'setup-guide-5',
       code: '1_057',
-      name: 'Setup Guide 6/6',
-      description: 'Setup Guide 6/6：準備節點，放在路由器 3 公尺內，開機等呼吸綠燈變恆亮藍燈，Done 回 1_050',
+      name: 'Setup Guide 5/5',
+      description: 'Setup Guide 5/5：準備節點，放在路由器 3 公尺內，開機等呼吸綠燈變恆亮藍燈，Done 回 1_050',
       theme: 'light',
       render: () => stepCarousel({
         illust: NODE_ILLUST,

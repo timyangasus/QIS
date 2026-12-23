@@ -2342,34 +2342,6 @@ button {
   font-weight: 600;
 }
 
-/* ── 1_051–1_055 Setup Guide（1_050 的 ?） ── */
-.sg-need {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 128px);
-  gap: 8px 40px;
-  margin-top: 6px;
-}
-
-.sg-need li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--brand);
-}
-
-.sg-need { margin-top: 40px; gap: 14px 56px; grid-template-columns: repeat(2, 104px); }
-
-.sg-need svg { width: 96px; height: 96px; }
-
-.sg-need li { animation: sg-need-in .45s ease-out both; animation-delay: calc(var(--i) * .25s + .15s); }
-
-@keyframes sg-need-in {
-  from { opacity: 0; transform: translateY(12px) scale(.92); }
-}
-
 /* ── 1_056 LED Guide ── */
 .led-guide-body {
   flex: 1;
