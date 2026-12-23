@@ -335,20 +335,21 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
 
 ---
 
-## 2026-12-23｜1_050 移除「設定指南」連結
+## 2026-12-23｜1_050 移除「設定指南」連結、移除 1_051
 
 - **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
-- **需求與工作目的**：使用者要求移除 1_050 掃描 QR Code 頁下方的「設定指南」文字連結。
+- **需求與工作目的**：使用者要求移除 1_050 掃描 QR Code 頁下方的「設定指南」文字連結；之後再要求移除 1_051（What we’ll need 準備物品頁）。
 - **完成項目**：
   - 1_050 拿掉「設定指南」小文字連結；Setup Guide 仍可從右上 ? 選單進入（1_051 起流程不變）。
   - SPEC 5.5 元件表標註此連結已移除。
-- **UE Flow 與互動原型成果**：1_050 只剩「啟用相機和掃描」與「手動 WiFi 連線」兩個選擇；Setup Guide 入口集中在 ? 選單。
+  - 移除 1_051 What we’ll need 頁與其插圖、樣式；? 選單的 Setup Guide 改直接進 1_052，1_052 的 ‹ 返回改回 1_050；Setup Guide 頁名改為 1/5–5/5。SPEC 5.5a 與頁碼表同步。
+- **UE Flow 與互動原型成果**：1_050 只剩「啟用相機和掃描」與「手動 WiFi 連線」兩個選擇；Setup Guide 入口集中在 ? 選單，從拔電源步驟（1_052）開始。
 - **AI 協助的工作內容**：同步遠端後修改；預覽確認連結已消失、? 選單仍有 Setup Guide；更新 SPEC 與本紀錄，commit 並 push。
 - **實際工作時間**：未紀錄
-- **傳統作業預估工時**：約 0.25 小時（估算依據：頁面修改與預覽確認 0.1h、規格文件更新 0.15h；以一位 UX 設計師的一般作業流程估算）
+- **傳統作業預估工時**：約 0.75 小時（估算依據：頁面修改、移除頁面與預覽確認 0.4h、規格文件更新 0.35h；以一位 UX 設計師的一般作業流程估算）
 - **相關連結**：
   - Issue：無
-  - Commit：[a1743bc](https://github.com/timyangasus/QIS/commit/a1743bc)
+  - Commit：[a1743bc](https://github.com/timyangasus/QIS/commit/a1743bc)、[7cb7dd2](https://github.com/timyangasus/QIS/commit/7cb7dd2)
   - Figma：無
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
