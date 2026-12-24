@@ -417,7 +417,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
   - **Cancel** → 待提供
 
 ### 5.11b 韌體更新 `1_171`–`1_174`、`1_176`
-- 來源：Figma ⚙️ Prelink_renew 的 setup_FW_1–5（App 截圖）與判斷「需要FW 更新」。改用原型現有版面（同 1_170：產品圖、標題、進度條／說明），按鈕用藍色 Update＋文字連結 Maybe Later（同 1_120 Get Started／Advanced Settings 位置）。
+- 來源：Figma ⚙️ Prelink_renew 的 1_171–1_176（原 setup_FW_1–5，App 截圖）與判斷「需要FW 更新」。改用原型現有版面（同 1_170：產品圖、標題、進度條／說明），按鈕用藍色 Update＋文字連結 Maybe Later（同 1_120 Get Started／Advanced Settings 位置）。
 - 更新、套用期間**沒有 ‹ 返回**（Figma 也沒有）；說明頁原本的 ? 不放。
 - 進度頁 DEMO 都約 3 秒跑完自動往下；Figma 標的實際時間寫在頁面說明（2 分 20 秒、1 分 25 秒、1–3 秒）。
 

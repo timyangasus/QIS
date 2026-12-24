@@ -459,3 +459,25 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1950-181
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-24｜Figma 流程 frame 名稱統一為頁碼
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：Figma ⚙️ Prelink_renew 的畫面 frame 名稱不一致（14 張都叫 summary_2、10 張 WAN Type_advanced4、錯字 accoun tbinding），使用者要求統一，格式定為原型頁碼；備註如因改名不一致一併修正。
+- **完成項目**：
+  - 80 張畫面 frame 改名為頁碼（例：setup_detecting → 1_070、QIS_qrcode → 1_050）。
+  - 同一頁的不同狀態加流水號（例：1_125-2…1_125-6、1_230-2…1_230-5、1_300-2…1_300-4）；手動彈窗用 1_065-A／1_065-B。
+  - 原型沒有的畫面標「非原型_」（config_transfer、mobile_network、mesh_activating、account_binding_1／2、FW_1／2）。
+  - 檢查 Figma 畫布上的備註文字：都沒有引用舊 frame 名稱，不需修改；SPEC 5.11b 與 screens.js 註解中的舊名 setup_FW_1–5 改為 1_171–1_176。
+- **UE Flow 與互動原型成果**：Figma 流程圖與原型、SPEC 使用同一套頁碼，方便對照。
+- **AI 協助的工作內容**：盤點頁面上所有 frame，做出編號縮圖總表逐張比對原型頁面內容，批次改名，檢查重複與備註文字；更新 SPEC 與本紀錄。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 2 小時（估算依據：80 張畫面逐張對照頁碼 1.5h、改名與檢查備註 0.5h；以一位 UX 設計師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：本紀錄所在 commit
+  - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）

@@ -172,7 +172,7 @@
     </header>`;
   }
 
-  // ── Firmware update (Figma setup_FW_1–5): no back button while the router is busy ──
+  // ── Firmware update (Figma frames 1_171–1_176): no back button while the router is busy ──
   const fwHeader = (title = 'System Setup') => `<header class="navbar navbar-guide">
       <h1 class="navbar-title navbar-title-bold">${title}</h1>
     </header>`;
