@@ -396,3 +396,26 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-24｜補上韌體（FW）更新流程
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者詢問 Figma 中的「需要 FW 更新」流程；比對後發現原型沒有韌體更新頁，使用者要求 Figma 上兩處都補上。
+- **完成項目**：
+  - ① 1_170 套用設定跑完後新增判斷「需要 FW 更新？」：No → 1_175；Yes → 1_171 New Firmware Available。Update → 1_172 Firmware Update → 1_176；Maybe Later → 1_173 Setting up your network → 1_174 Reactivate Network → 1_176。1_176 Connect to your WiFi（轉圈）→ 1_175。
+  - ② 1_230 設定摘要按 Finish（僅有網路的單台／多台分支）新增判斷「FW 更新？」：No → 1_280／1_290；Yes → 1_231 New Firmware Available → Update → 1_232 Firmware Update → 1_280／1_290（Maybe Later 直接前往）。
+  - 進度頁 DEMO 約 3 秒自動往下，頁面說明註記 Figma 標示的實際時間；更新期間不放返回鍵。
+  - DEMO 判斷重新編號（fwApply 3、internet 4、nodeCount 5、mobile 6、fwFinish 7、diagnosis 8）。
+  - SPEC 新增 5.11b，更新 1_170、1_230 說明、判斷表與頁碼表。
+- **UE Flow 與互動原型成果**：設定流程補上兩個韌體檢查點與 7 個新頁；ZenWiFi 與無線路由器（藍底）入口都適用。Figma 帳號綁定頁原型尚未製作，已在 SPEC 註記。
+- **AI 協助的工作內容**：讀取 Figma 節點座標與連線推出 FW 流程走向（Update／Maybe Later 兩條路徑、兩處檢查點）；實作頁面與判斷；預覽實際走完 Yes／No、Update／Maybe Later 各路徑並截圖確認白底、藍底版面；更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 6 小時（估算依據：Figma 流程判讀 1h、7 頁 UI 設計 2h、前端頁面與判斷實作 2h、規格文件更新 1h；以一位 UX 設計師加一位前端工程師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：[dd003db](https://github.com/timyangasus/QIS/commit/dd003db)
+  - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）
