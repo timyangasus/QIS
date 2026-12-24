@@ -172,6 +172,42 @@
     </header>`;
   }
 
+  // ── Firmware update (Figma setup_FW_1–5): no back button while the router is busy ──
+  const fwHeader = (title = 'System Setup') => `<header class="navbar navbar-guide">
+      <h1 class="navbar-title navbar-title-bold">${title}</h1>
+    </header>`;
+  // Where 1_230 Finish goes once online (single router → home, mesh → AiMesh topology)
+  const finishTarget = () => (FINISH === 'mesh' ? 'aimesh-topology' : 'home');
+  function fwAvailable(update, later) {
+    return `
+      ${fwHeader()}
+      <div class="welcome-body">
+        ${productImg('apply-device', 'assets/zenwifi-device.png', 166, 202, 'ZenWiFi 路由器')}
+        <h2 class="apply-title">New Firmware Available</h2>
+        <hr class="fw-divider">
+        <p class="fw-desc">We strongly recommend updating to the latest firmware now for a better and more secure experience, including the newest features and stability enhancements.</p>
+        <button class="btn-brand welcome-start fw-update" data-go="${update}" data-label="Update">Update</button>
+        <button class="guide-link welcome-advanced fw-later" ${later} data-label="Maybe Later">Maybe Later</button>
+      </div>
+    `;
+  }
+  // Progress page that moves on by itself when the bar is full (demo length, not the real 1–2 min)
+  function fwProgress({ title, desc, nav }) {
+    return `
+      ${fwHeader(nav)}
+      <div class="welcome-body">
+        ${productImg('apply-device', 'assets/zenwifi-device.png', 166, 202, 'ZenWiFi 路由器')}
+        <h2 class="apply-title">${title}</h2>
+        <div class="progress apply-progress fw-progress" role="progressbar" aria-label="${title}"><span class="progress-fill"></span></div>
+        <p class="apply-status">${desc}</p>
+      </div>
+    `;
+  }
+  const fwAuto = next => () => {
+    const timer = setTimeout(() => location.replace(`#${typeof next === 'function' ? next() : next}`), 3200);
+    return () => clearTimeout(timer);
+  };
+
   // ── 1_210 completion: confetti shapes, burst out from behind the router ──
   const CONFETTI_SHAPE = {
     tri: '<svg viewBox="0 0 20 20" width="20" height="20"><path d="M10 2l8 15H2z" fill="currentColor"/></svg>',
@@ -1731,7 +1767,7 @@
       back: 'setup-account',
       code: '1_170',
       name: '套用設定',
-      description: '套用設定：路由器正在套用剛才的 WiFi 和帳號設定',
+      description: '套用設定：路由器正在套用剛才的 WiFi 和帳號設定；跑完跳出判斷「需要 FW 更新？」',
       figmaNode: '757:176',
       theme: 'light',
       render: () => `
@@ -1744,9 +1780,62 @@
         </div>
       `,
       mount: () => {
-        const timer = setTimeout(() => location.replace('#join-wifi'), 3200);
+        const timer = setTimeout(() => window.QIS_decide('fwApply'), 3200);
         return () => clearTimeout(timer);
       },
+    },
+    {
+      id: 'fw-available',
+      code: '1_171',
+      name: 'FW 有新版本',
+      description: '需要 FW 更新 = Yes：New Firmware Available，建議現在更新；Update → 1_172，Maybe Later → 1_173',
+      theme: 'light',
+      render: () => fwAvailable('fw-updating', 'data-go="fw-applying"'),
+    },
+    {
+      id: 'fw-updating',
+      code: '1_172',
+      name: 'FW 更新中',
+      description: 'Firmware Update：更新中請勿關機、勿拔 WAN 線（實際約 2 分 20 秒，DEMO 約 3 秒），跑完 → 1_176',
+      theme: 'light',
+      render: () => fwProgress({ title: 'Firmware Update', desc: 'Keep your router powered on and do not remove your WAN cable during the update process.' }),
+      mount: fwAuto('fw-connect'),
+    },
+    {
+      id: 'fw-applying',
+      code: '1_173',
+      name: 'FW 稍後：套用設定',
+      description: 'Maybe Later：Setting up your network，繼續套用設定（DEMO 約 3 秒），跑完 → 1_174',
+      theme: 'light',
+      render: () => fwProgress({ title: 'Setting up your network', desc: 'Now applying your settings.' }),
+      mount: fwAuto('fw-reactivate'),
+    },
+    {
+      id: 'fw-reactivate',
+      code: '1_174',
+      name: 'FW 稍後：重新啟用網路',
+      description: 'Reactivate Network：需要幾分鐘（實際約 1 分 25 秒，DEMO 約 3 秒），跑完 → 1_176',
+      theme: 'light',
+      render: () => fwProgress({ title: 'Reactivate Network', desc: 'It takes a few minutes to complete the process.' }),
+      mount: fwAuto('fw-connect'),
+    },
+    {
+      id: 'fw-connect',
+      code: '1_176',
+      name: 'FW 後連回 WiFi',
+      description: 'Connect to your WiFi：路由器重新啟動後，手機要連回新的 WiFi（實際 1–3 秒），接著 → 1_175 加入新的 Wi-Fi',
+      theme: 'light',
+      render: () => `
+        ${fwHeader('Setup Guide')}
+        <div class="welcome-body">
+          ${productImg('apply-device', 'assets/zenwifi-device.png', 166, 202, 'ZenWiFi 路由器')}
+          <h2 class="apply-title">Connect to your WiFi</h2>
+          <hr class="fw-divider">
+          <p class="fw-desc fw-connect-desc">Connect to your new WiFi network:<br><b>${esc(FORM.ssid)}</b></p>
+          <span class="wan-type-spinner fw-spinner">${Array.from({ length: 12 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</span>
+        </div>
+      `,
+      mount: fwAuto('join-wifi'),
     },
     {
       id: 'join-wifi',
@@ -1890,8 +1979,8 @@
         const wifi = band => row(SUMMARY_ICON.wifi(band, '#1b74e4'), [['WiFi Name', band === '2G' ? FORM.ssid : `${FORM.ssid}_${band}`], ['WiFi Password', FORM.wifiPassword]]);
         // Where Finish / Next goes depends on the branch that led here
         const [label, target] = {
-          single: ['Finish', 'data-go="home"'],
-          mesh: ['Finish', 'data-go="aimesh-topology"'],
+          single: ['Finish', 'data-decide="fwFinish"'],
+          mesh: ['Finish', 'data-decide="fwFinish"'],
           mobile: ['Next', 'data-go="no-internet"'],
           offline: ['Finish', 'data-go="home-offline"'],
         }[FINISH];
@@ -1923,6 +2012,24 @@
         </div>
       `;
       },
+    },
+    {
+      id: 'fw-final-available',
+      back: 'summary',
+      code: '1_231',
+      name: 'FW 有新版本（完成前）',
+      description: '1_230 Finish 後判斷 FW 更新 = Yes：New Firmware Available；Update → 1_232，Maybe Later → 首頁 1_280／AiMesh 拓撲',
+      theme: 'light',
+      render: () => fwAvailable('fw-final-updating', `data-go="${finishTarget()}"`),
+    },
+    {
+      id: 'fw-final-updating',
+      code: '1_232',
+      name: 'FW 更新中（完成前）',
+      description: 'Firmware Update（實際約 1 分 10 秒，DEMO 約 3 秒），跑完 → 首頁 1_280／AiMesh 拓撲',
+      theme: 'light',
+      render: () => fwProgress({ title: 'Firmware Update', desc: 'Keep your router powered on and do not remove your WAN cable during the update process.' }),
+      mount: fwAuto(finishTarget),
     },
     {
       id: 'home',
@@ -2379,9 +2486,29 @@
         { label: 'No · 仍未偵測到 WAN（跳出提示，留在 1_125）', short: 'No', value: 'no', action: showWanAlert },
       ],
     },
+    // 1_170 settings applied → is there newer firmware? (Figma: 需要FW 更新)
+    fwApply: {
+      index: 3,
+      label: 'FW（套用後）',
+      title: '需要 FW 更新？',
+      options: [
+        { label: 'Yes', short: 'Yes', value: 'yes', action: () => location.replace('#fw-available') },
+        { label: 'No', short: 'No', value: 'no', action: () => location.replace('#join-wifi') },
+      ],
+    },
+    // 1_230 Finish (only when online) → firmware check again before the app home (Figma: FW 更新, before account binding)
+    fwFinish: {
+      index: 7,
+      label: 'FW（完成前）',
+      title: 'FW 更新？',
+      options: [
+        { label: 'Yes', short: 'Yes', value: 'yes', to: 'fw-final-available' },
+        { label: 'No', short: 'No', value: 'no', get to() { return finishTarget(); } },
+      ],
+    },
     // After AiMesh (1_200). Picked again from the demo bar, each one also replays the step it decides
     internet: {
-      index: 3,
+      index: 4,
       label: 'Internet',
       title: 'Internet Connected?（link internet = 2 & ping 通 internet）',
       options: [
@@ -2390,7 +2517,7 @@
       ],
     },
     nodeCount: {
-      index: 4,
+      index: 5,
       label: '節點台數',
       title: 'node 台數？',
       options: [
@@ -2401,7 +2528,7 @@
       ],
     },
     mobile: {
-      index: 5,
+      index: 6,
       label: '行動網路',
       title: 'Mobile 行動網路？',
       options: [
@@ -2410,7 +2537,7 @@
       ],
     },
     diagnosis: {
-      index: 6,
+      index: 8,
       label: '診斷',
       title: '網路診斷結果？',
       options: [

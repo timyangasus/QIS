@@ -406,7 +406,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_140 | 建立 WiFi 網路 `setup-ssid` | `757:185` | WiFi 圖示；Create WiFi Network；SSID（可清除）、密碼（強度）、□ Separate WiFi network | Next → 1_150（SSID 空白或密碼太弱時不能按）；返回 → 1_120 |
 | 1_150 | 建立 IoT 網路 `setup-iot` | `757:182` | 房子+齒輪圖示；Create Iot Network；說明 IoT／舊裝置可能和 WiFi 7 不相容；IoT SSID、密碼 | Next → 1_160；Set Up Later（淺藍文字，佔 Next 下方 62px，讓 Next 和 1_140 同高）→ 1_160 |
 | 1_160 | 設定登入帳號 `setup-account` | `757:179` | 人像圖示；Set up Local Login Account；Username、Password（強度）、Confirm Password | Next → 1_170；兩次密碼不一致時顯示紅字「Passwords do not match.」且不能按 |
-| 1_170 | 套用設定 `setup-apply` | `757:176` | ‹ 返回（→ 1_160）；裝置圖（`assets/zenwifi-device.png`，166 × 202）；Setting up your network（`--brand`）；進度條 3 秒；Now applying your settings. | 約 3 秒後自動 → 1_175 |
+| 1_170 | 套用設定 `setup-apply` | `757:176` | ‹ 返回（→ 1_160）；裝置圖（`assets/zenwifi-device.png`，166 × 202）；Setting up your network（`--brand`）；進度條 3 秒；Now applying your settings. | 約 3 秒後跳出判斷「需要 FW 更新？」（見 5.11b）：No → 1_175；Yes → 1_171 |
 
 ### 5.11a `1_175` 加入新的 Wi-Fi `join-wifi`
 - Figma node：`1867:1018`（原稿是截圖）。
@@ -415,6 +415,24 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - 畫面變暗，跳出模擬的 iOS 系統提示（沿用 1_060 的 `.ios-alert`）：“ASUS Router” Wants to Join Wi-Fi Network “<1_140 的 SSID>”?（原稿的範例是 asus1234）
   - **Join** → 1_180 AiMesh 建立中
   - **Cancel** → 待提供
+
+### 5.11b 韌體更新 `1_171`–`1_174`、`1_176`、`1_231`–`1_232`
+- 來源：Figma ⚙️ Prelink_renew 的 setup_FW_1–5（App 截圖）與兩個判斷「需要FW 更新」「FW 更新」。改用原型現有版面（同 1_170：產品圖、標題、進度條／說明），按鈕用藍色 Update＋文字連結 Maybe Later（同 1_120 Get Started／Advanced Settings 位置）。
+- 更新、套用期間**沒有 ‹ 返回**（Figma 也沒有）；說明頁原本的 ? 不放。
+- 進度頁 DEMO 都約 3 秒跑完自動往下；Figma 標的實際時間寫在頁面說明（2 分 20 秒、1 分 25 秒、1–3 秒、1 分 10 秒）。
+
+**① 套用設定之後**（1_170 跑完 → 判斷「需要 FW 更新？」）
+- No → 1_175 加入新的 Wi-Fi（原本的流程）。
+- Yes → **1_171 New Firmware Available**：說明 We strongly recommend updating to the latest firmware now for a better and more secure experience, including the newest features and stability enhancements.
+  - **Update** → **1_172 Firmware Update**（Keep your router powered on and do not remove your WAN cable during the update process.）→ **1_176**
+  - **Maybe Later** → **1_173 Setting up your network**（Now applying your settings.）→ **1_174 Reactivate Network**（It takes a few minutes to complete the process.）→ **1_176**
+- **1_176 Connect to your WiFi**（導覽列 Setup Guide）：Connect to your new WiFi network: ＋ 1_140 設的 WiFi 名稱＋轉圈 → 1_175。
+
+**② 設定完成之後**（1_230 Finish，只在有網路的單台／多台分支 → 判斷「FW 更新？」）
+- No → 原本去處（單台 1_280 首頁／多台 1_290 AiMesh 拓撲）。
+- Yes → **1_231 New Firmware Available**（同 1_171）：Update → **1_232 Firmware Update** → 原本去處；Maybe Later → 原本去處。
+- 沒網路的分支（行動網路 Yes／No）不檢查 FW，按鈕照舊。
+- Figma 在這之後還有帳號綁定（account binding）頁，原型尚未製作。
 
 ### 5.12 `1_180`–`1_200` AiMesh 建立中 `mesh-1`～`mesh-3`
 - Figma node：`803:414`、`803:400`、`803:383`
@@ -482,7 +500,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - 文字 16 pt `#555`，每列兩行；區塊標題 17 pt `#222`；分隔線寬 386。
 - Figma 原稿的密碼都是 `12345678`，原型改成顯示實際填的值。
 - 5G / 6G 名稱照 Figma 加上後綴（即使沒勾 Separate WiFi network）；之後可以依勾選狀態決定要不要分開顯示。
-- 按鈕依分支變化（見 5.13）：單台 **Finish** → 1_280；多台 **Finish** → 1_290；行動網路 Yes **Next** → 1_340；行動網路 No **Finish** → 1_360
+- 按鈕依分支變化（見 5.13）：單台 **Finish** → 判斷「FW 更新？」→ 1_280；多台 **Finish** → 判斷「FW 更新？」→ 1_290（見 5.11b）；行動網路 Yes **Next** → 1_340；行動網路 No **Finish** → 1_360
 - 單台以外，三入組圖下方多一行「Setup complete」（20 pt `--brand`）
 
 ### 5.15 `1_280` 首頁 `home`
@@ -596,10 +614,12 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | WAN Detected?（選項只寫 Yes／No） | Yes → `wan-detecting` 1_130；No → `wan-guide-1` 1_121（見 5.9b） |
 | 2 | `wanInternet` | 1_130 進度條跑完（約 2.2 秒） | Internet available? | 正常 → `setup-ssid` 1_140；No Internet → `wan-type` 1_125（手動選 WAN Type）；US SKU（沒有偵測到 WAN、要不到 IP）→ `modem-wait-off` 1_034 E1（見 5.3b） |
 | 2b | `wanDetect`（和 `wanInternet` 在不同支線，不會同時出現） | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
-| 3 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
-| 4 | `nodeCount` | 接在 `internet` 後面（Yes、No 都會問） | node 台數？ | 有網路：0 台 → `internet-live` 1_210；≥ 1 台 · 節點優化中（藍線）/ 連線品質待優化（黃線）/ 節點沒有回應（灰線）→ `internet-live-mesh` 1_220（Trouble shooting 看這個狀態）。沒網路：0 台 → 判斷 `mobile`；≥ 1 台 → `node-status` 1_300 |
-| 5 | `mobile` | 燈號頁 1_310／1_320／1_330 按 Next（沒網路），或 node 台數選 0 台 | Mobile 行動網路？ | Yes → `summary` 1_230（Next → 1_340）；No → `summary` 1_230（Finish → 1_360） |
-| 6 | `diagnosis` | 1_370 點「連線檢查」 | 網路診斷結果？ | 7 種情境（都正常／不穩／有錯誤／錯誤＋不穩／DNS 異常／Ping 不穩＋DNS 異常／Ping 異常＋DNS 異常），選完在 1_370 重新診斷 |
+| 3 | `fwApply` | 1_170 進度條跑完（約 3.2 秒） | 需要 FW 更新？ | Yes → `fw-available` 1_171；No → `join-wifi` 1_175（見 5.11b） |
+| 4 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
+| 5 | `nodeCount` | 接在 `internet` 後面（Yes、No 都會問） | node 台數？ | 有網路：0 台 → `internet-live` 1_210；≥ 1 台 · 節點優化中（藍線）/ 連線品質待優化（黃線）/ 節點沒有回應（灰線）→ `internet-live-mesh` 1_220（Trouble shooting 看這個狀態）。沒網路：0 台 → 判斷 `mobile`；≥ 1 台 → `node-status` 1_300 |
+| 6 | `mobile` | 燈號頁 1_310／1_320／1_330 按 Next（沒網路），或 node 台數選 0 台 | Mobile 行動網路？ | Yes → `summary` 1_230（Next → 1_340）；No → `summary` 1_230（Finish → 1_360） |
+| 7 | `fwFinish` | 1_230 按 Finish（只有單台／多台有網路分支） | FW 更新？ | Yes → `fw-final-available` 1_231；No → 1_280 首頁／1_290 AiMesh 拓撲（見 5.11b） |
+| 8 | `diagnosis` | 1_370 點「連線檢查」 | 網路診斷結果？ | 7 種情境（都正常／不穩／有錯誤／錯誤＋不穩／DNS 異常／Ping 不穩＋DNS 異常／Ping 異常＋DNS 異常），選完在 1_370 重新診斷 |
 
 - 正式 App 會自動偵測，不會有這個面板；它只是讓展示時可以切換不同情況。
 
@@ -643,6 +663,11 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_150 | 建立 IoT 網路 `setup-iot` | 為 IoT／舊裝置另建一個 WiFi，可稍後再設 |
 | 1_160 | 設定登入帳號 `setup-account` | 設定路由器管理介面的帳號和密碼 |
 | 1_170 | 套用設定 `setup-apply` | 路由器正在套用剛才的 WiFi 和帳號設定（約 3 秒後自動跳下一頁） |
+| 1_171 | FW 有新版本 `fw-available` | 需要 FW 更新 = Yes：Update → 1_172，Maybe Later → 1_173 |
+| 1_172 | FW 更新中 `fw-updating` | Firmware Update 進度條，跑完 → 1_176 |
+| 1_173 | FW 稍後：套用設定 `fw-applying` | Setting up your network 進度條，跑完 → 1_174 |
+| 1_174 | FW 稍後：重新啟用網路 `fw-reactivate` | Reactivate Network 進度條，跑完 → 1_176 |
+| 1_176 | FW 後連回 WiFi `fw-connect` | Connect to your WiFi＋轉圈，接著 → 1_175 |
 | 1_175 | 加入新的 Wi-Fi `join-wifi` | 設定套用後路由器換成新的 WiFi 名稱，系統詢問是否加入，按 Join 繼續建立 AiMesh |
 | 1_180 | AiMesh 建立中 1/3 `mesh-1` | 建立 AiMesh 網路：路由器和節點開始連線 |
 | 1_190 | AiMesh 建立中 2/3 `mesh-2` | AiMesh 最佳化：節點自動加入網路 |
@@ -650,6 +675,8 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_210 | 完成：網路已連線 `internet-live` | 有網路、node 0 台：網際網路已連線（有完成動畫），按 Next 看設定摘要 |
 | 1_220 | 網路已連線：繼續檢查節點 `internet-live-mesh` | 有網路、node ≥ 1 台：網路已連線，接著檢查節點；Trouble shooting 看節點狀態 |
 | 1_230 | 設定摘要 `summary` | 列出剛設定好的 WiFi 名稱／密碼、登入帳號和 IoT 訪客網路；按鈕依分支接到不同頁 |
+| 1_231 | FW 有新版本（完成前）`fw-final-available` | 1_230 Finish 判斷 FW 更新 = Yes：Update → 1_232，Maybe Later → 1_280／1_290 |
+| 1_232 | FW 更新中（完成前）`fw-final-updating` | Firmware Update 進度條，跑完 → 1_280／1_290 |
 | 1_280 | 首頁 `home` | 設定完成後進入 App 首頁，顯示路由器資訊和即時上傳／下載流量 |
 | 1_290 | AiMesh 拓撲 `aimesh-topology` | 多台：設定完成後進入 App 的 AiMesh 頁，顯示路由器和節點的連線 |
 | 1_300 | AiMesh 節點連線狀態 `node-status` | 每台節點的狀況（已就緒／優化中／連線品質待優化／沒有回應） |
