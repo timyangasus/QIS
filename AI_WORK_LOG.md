@@ -373,3 +373,25 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：無
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-24｜Get Started 拆成兩次判斷、補上 WAN 未偵測引導頁
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者比對 Figma（⚙️ Prelink_renew）後指出：Get Started 之後應先判斷 WAN Detected，No 時有一段設定指南（接線、重啟數據機、設定節點、重新嘗試／進階設定）；Yes 才進 1_130，再判斷 Internet available（No 才到 E1/E2）。原型原本把兩次合成一次三選一，且 WAN 未偵測時直接跳 1_125。
+- **完成項目**：
+  - DEMO 判斷 `wan` 改為 WAN Detected? Yes／No；新增判斷 `wanInternet`（1_130 進度條跑完後跳出）：正常 → 1_140、No → 1_034 E1。
+  - 新增 1_121 接網路線、1_122 拔數據機電源、1_123 插回電源、1_124 設定節點（新畫路由器與節點「≥ 1 m」動畫插圖，含 See LED Guide 連結）、1_126 重新嘗試頁（Try Again 再判斷 WAN、Advanced Settings → 1_125）。版型沿用新版 Setup Guide；舊版「重啟數據機」一頁兩步拆成兩頁。
+  - 1_125 改由 1_126 Advanced Settings 進入。
+  - SPEC 新增 5.9b，更新 5.3b、5.9a、判斷表與頁碼表；QIS_index.html 資源版本號更新。
+- **UE Flow 與互動原型成果**：1_120 → WAN Detected（No → 1_121–1_124 → 1_126 → Try Again 迴圈或 1_125；Yes → 1_130）→ Internet available（正常 → 1_140；No → 1_034 E1 → 1_037 E2 → 1_140）。ZenWiFi 與無線路由器（藍底）入口都適用。
+- **AI 協助的工作內容**：讀取 Figma 頁面比對舊版截圖與流程；實作判斷拆分與 5 個新頁、繪製節點插圖；預覽實際走完兩條支線並截圖確認白底、藍底版面；更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 6 小時（估算依據：Figma 流程比對 0.5h、新版 5 頁 UI 與節點插圖 2.5h、前端判斷拆分與頁面實作 2h、規格文件更新 1h；以一位 UX 設計師加一位前端工程師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：[1aac8b0](https://github.com/timyangasus/QIS/commit/1aac8b0)
+  - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）
