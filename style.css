@@ -3216,3 +3216,6 @@ button {
 #device[data-theme="light"][data-flow="router"] #screen img { border-radius: 12px; }
 /* Dark-blue SVG redraws take the place of the guide / mesh / node photos */
 .guide-illust:not(.step-illust) > svg { display: block; max-width: 100%; height: auto; align-self: flex-start; overflow: visible; }
+
+/* ── 1_124 設定節點：LED Guide 連結緊接在說明下方 ── */
+.guide-link.wan-guide-led { margin-top: 14px; font-size: 15px; }

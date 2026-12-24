@@ -204,7 +204,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 ### 5.3b 未偵測到 WAN：`1_034` E1 / `1_037` E2 `modem-wait-off` / `modem-wait-start`
 - 來源：使用者提供的原型《QIS pre-setup prototype》（Error handle），從原本 4 頁（1_033 → 1_034 → 1_036 → 1_037）**合併成 2 頁**；拔電、插回的說明直接寫在等待頁上。
-- 流程：1_120 Get Started → DEMO 判斷 WAN 選 **2 沒有偵測到 WAN、要不到 IP、US SKU** → **1_034 E1（拔電等 3 分鐘）** → **1_037 E2（插回等 3.5 分鐘）** → 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
+- 流程：1_120 Get Started → 判斷 WAN Detected 選 **Yes** → 1_130 偵測網路 → 判斷 Internet available 選 **No（沒有偵測到 WAN、要不到 IP、US SKU）** → **1_034 E1（拔電等 3 分鐘）** → **1_037 E2（插回等 3.5 分鐘）** → 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
 - 版型（`waitPage()`）：導覽列同 Setup Guide；**不顯示步驟指示**（原「Step 1 of 2 / Step 2 of 2」已移除，和 QIS 其他頁一致）；**簡報插圖**（同 5.3a 的 `PPT_ART`）；下面是標題、說明和按鈕。**沒有倒數**（插圖裡的計時圈只是示意，不會倒數）。
 
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖（簡報） | 按鈕 |
@@ -351,13 +351,28 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 ### 5.9a `1_125` 選擇網路連線類型 `wan-type`（沒有偵測到 WAN）
 - Figma node：`1867:563`（預設）、`1867:600`（展開 Special options）、`1867:774`（Detecting...）。三張是同一頁的不同狀態。
-- 進入：1_120 Get Started → DEMO 判斷 WAN 選 **3 沒有偵測到 WAN**。
+- 進入：WAN Detected = No 引導結束頁 1_126 按 **Advanced Settings**（見 5.9b）。2026-12-24 起不再從 1_120 直接進入。
 - 導覽列：‹ 返回（→ 1_120）+ System Setup（粗體）+ ?。
 - 「請選擇您的網路連線類型（WAN Type）」；藍色小標 Wan Type；三個單選（有分隔線）：DHCP（Default，預設選取）／PPPoE／Static IP，每個下方有一行灰色說明。
 - **Special options**：點一下展開／收合（箭頭翻轉），展開後是 Phone Modem：iPhone／Android 單選（和上面同一組），下方灰字 No wired internet service, but mobile hotspot is available.
 - **Next**（藍色）→ 1_140。
 - **Auto Detect**（藍色粗體文字）→ 畫面中央跳出黑色圓角方塊（轉圈 + Detecting...），約 1.8 秒後跳出 **DEMO 流程判斷：Auto Detect**（見 6.2）：Yes → 1_140；No → 留在 1_125，跳出 iOS 提示（Figma `1867:771`）。
 - **No 的提示**：畫面變暗，中央白色圓角卡片：標題「連線無線路由器」；灰字「無法偵測到您的 WAN 狀態。請檢查網路線是否已插入路由器的 WAN 連接埠和數據機的連接埠。若皆已插入，請將網路線拔下然後重新插入，或使用其他網路線嘗試連線。」；灰色膠囊按鈕「確定」→ 關閉提示，留在 1_125 讓使用者手動選 WAN Type。
+
+### 5.9b `1_121`–`1_124`、`1_126` WAN Detected = No 引導 `wan-guide-1`～`wan-guide-4`、`wan-retry`
+- 來源：Figma ⚙️ Prelink_renew「WAN Detected → No」那一排（舊版 App 截圖：連線無線路由器、重啟數據機、設定節點、ZenWiFi BT8 重新嘗試／進階設定）。改用新版 Setup Guide 版型與簡報插圖（`wanGuidePage()`，同 1_052–1_054）；舊版「重啟數據機」一頁兩步拆成拔電、插回兩頁。
+- **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **WAN Detected?** Yes → 1_130；No → 1_121。② 1_130 進度條跑完 → **Internet available?** 正常 → 1_140；No（沒有偵測到 WAN、要不到 IP、US SKU）→ 1_034 E1（見 5.3b）。
+
+| 頁碼 | 標題 | 內容 | 按鈕 |
+|---|---|---|---|
+| 1_121 | Connect modem to your router. | 插圖同 1_035；We couldn’t detect a cable in your router’s WAN port. Use a network cable from the modem’s LAN port to your router’s WAN port. | Cable connected → 1_122 |
+| 1_122 | Restart your modem. | 插圖同 1_033（拔插頭）；Unplug the power cable from your modem. | Modem is unplugged → 1_123 |
+| 1_123 | Plug the modem back in. | 插圖同 1_036；Reconnect the power cable and wait until the modem is ready. | Modem is ready → 1_124 |
+| 1_124 | Set up your node(s). | 新畫插圖：左邊路由器（藍燈），節點從右邊滑進來，中間出現「≥ 1 m」標示；1. During setup, place your ZenWiFi BT8 router and node(s) in the same room, at least 1 m apart. 2. Make sure all devices are powered on and ready for setup. Your node(s) will connect to the router automatically.；See LED Guide 連結 → 1_056 | Next → 1_126 |
+| 1_126 | System Setup（版面同 1_120） | 產品圖＋機型名稱 | **Try Again** → 再判斷一次 WAN Detected；**Advanced Settings** → 1_125 |
+
+- 導覽列：‹ 返回 + Setup Guide（1_126 是 System Setup）；1_121 的 ‹ 回 1_120。
+- 無線路由器入口（藍底）同樣適用，機型名稱換成所選型號。
 
 ### 5.10 `1_130` 偵測網路連線 `wan-detecting`（WAN Detected = Yes）
 - Figma node：`757:189`
@@ -578,8 +593,9 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | # | 名稱 | 在哪一頁觸發 | 問題 | 選項 → 頁面 |
 |---|---|---|---|---|
 | 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 1.5 秒後（彈窗 Got it 後再 1.5 秒） | 1_070 / 1_065 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（Try Again／‹ 前 2 次回 1_060、第 3 次起回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
-| 1 | `wan` | 1_120 按 Get Started | WAN 偵測結果？ | 1 正常 → `wan-detecting` 1_130；2 沒有偵測到 WAN、要不到 IP、US SKU → `modem-wait-off` 1_034 E1（見 5.3b）；3 沒有偵測到 WAN → `wan-type` 1_125 |
-| 2 | `wanDetect` | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
+| 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | WAN Detected?（WAN 埠有沒有接到網路線） | Yes → `wan-detecting` 1_130；No → `wan-guide-1` 1_121（見 5.9b） |
+| 2 | `wanInternet` | 1_130 進度條跑完（約 2.2 秒） | Internet available? | 正常 → `setup-ssid` 1_140；No · 沒有偵測到 WAN、要不到 IP、US SKU → `modem-wait-off` 1_034 E1（見 5.3b） |
+| 2b | `wanDetect`（和 `wanInternet` 在不同支線，不會同時出現） | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
 | 3 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
 | 4 | `nodeCount` | 接在 `internet` 後面（Yes、No 都會問） | node 台數？ | 有網路：0 台 → `internet-live` 1_210；≥ 1 台 · 節點優化中（藍線）/ 連線品質待優化（黃線）/ 節點沒有回應（灰線）→ `internet-live-mesh` 1_220（Trouble shooting 看這個狀態）。沒網路：0 台 → 判斷 `mobile`；≥ 1 台 → `node-status` 1_300 |
 | 5 | `mobile` | 燈號頁 1_310／1_320／1_330 按 Next（沒網路），或 node 台數選 0 台 | Mobile 行動網路？ | Yes → `summary` 1_230（Next → 1_340）；No → `summary` 1_230（Finish → 1_360） |
@@ -615,9 +631,14 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_090 | 設定指南 2/4 `guide-2` | 保持距離：AiMesh 裝置之間距離 3 公尺以內 |
 | 1_100 | 設定指南 3/4 `guide-3` | 避免干擾：遠離使用 2.4GHz 頻段的家電和裝置 |
 | 1_110 | 設定指南 4/4 `guide-4` | 開啟節點電源：節點會自動尋找 AiMesh 路由器，連線時燈號閃藍燈 |
-| 1_120 | 安裝歡迎頁 `welcome` | 顯示偵測到的機型 ZenWiFi BT8，按 Get Started 開始設定 |
-| 1_125 | 選擇網路連線類型 `wan-type` | 沒有偵測到 WAN：選擇 WAN Type，或按 Auto Detect 再偵測一次（偵測到就到 1_140） |
-| 1_130 | 偵測網路連線 `wan-detecting` | 已偵測到 WAN（網路線已接），正在檢查網際網路連線狀態（約 2 秒後自動跳下一頁） |
+| 1_120 | 安裝歡迎頁 `welcome` | 顯示偵測到的機型 ZenWiFi BT8，按 Get Started → 判斷 WAN Detected |
+| 1_121 | WAN 未偵測 1/4 `wan-guide-1` | 接網路線（數據機 LAN → 路由器 WAN） |
+| 1_122 | WAN 未偵測 2/4 `wan-guide-2` | 重啟數據機：拔電源 |
+| 1_123 | WAN 未偵測 3/4 `wan-guide-3` | 重啟數據機：插回電源 |
+| 1_124 | WAN 未偵測 4/4 `wan-guide-4` | 設定節點：同一房間、至少相距 1 公尺；See LED Guide |
+| 1_125 | 選擇網路連線類型 `wan-type` | 從 1_126 Advanced Settings 進入：選擇 WAN Type，或按 Auto Detect 再偵測一次（偵測到就到 1_140） |
+| 1_126 | WAN 未偵測 重新嘗試 `wan-retry` | Try Again 再判斷 WAN Detected；Advanced Settings → 1_125 |
+| 1_130 | 偵測網路連線 `wan-detecting` | 已偵測到 WAN（網路線已接），正在檢查網際網路連線狀態（約 2 秒後跳出判斷 Internet available） |
 | 1_140 | 建立 WiFi 網路 `setup-ssid` | 設定主要 WiFi 的名稱（SSID）和密碼 |
 | 1_150 | 建立 IoT 網路 `setup-iot` | 為 IoT／舊裝置另建一個 WiFi，可稍後再設 |
 | 1_160 | 設定登入帳號 `setup-account` | 設定路由器管理介面的帳號和密碼 |
