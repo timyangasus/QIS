@@ -437,3 +437,25 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：無
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-24｜Figma 補上手機 IP mismatch 流程
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：手機 IP mismatch 流程只在原型與 SPEC 裡有，使用者的 Figma 流程圖（⚙️ Prelink_renew）還沒有，使用者要求補進 Figma。
+- **完成項目**：
+  - QR 入口：Detecting（1_070）下方新增判斷菱形「IP mismatch」，第 1 次 → 1_071 Page A、第 2 次起 → 1_072 Page B。
+  - 手動入口：手動 WiFi 連線（1_065）下方新增彈窗 A（第 1 次）、彈窗 B（第 2 次起）兩張畫面。
+  - 流程線、標籤、菱形沿用 Figma 既有的樣式（綠色箭頭線、「Yes」標籤、判斷菱形複製後改字）。
+  - 加上文字註記：Try Again／‹ 前 2 次回 1_060、第 3 次起回 1_050；Feedback → 1_345 → 1_350 後回原頁；手動 Got it 留在原頁；QR 與手動的錯誤次數分開計算。
+- **UE Flow 與互動原型成果**：Figma 流程圖補齊 IP mismatch 的 QR 與手動兩個入口，和原型、SPEC 一致。
+- **AI 協助的工作內容**：讀取 Figma 節點座標找出空位；依原型 HTML／CSS 以可編輯圖層重建 1_071、1_072 頁面（文字、按鈕、SVG 圖示），1_065 彈窗以既有 1_065 畫面加上遮罩與可編輯彈窗卡片；截圖確認版面。Figma 內 SF Pro 因 Apple 字型授權尚未同意無法使用，英文改用 Inter、中文註記用 Noto Sans TC。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 2 小時（估算依據：4 張畫面繪製 1.2h、流程線與判斷註記 0.5h、檢查對齊 0.3h；以一位 UX 設計師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：本紀錄所在 commit（僅文件）
+  - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1950-181
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）
