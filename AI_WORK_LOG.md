@@ -419,3 +419,21 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-24｜IP 判斷選項文字簡化
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者以為手機 IP mismatch 流程沒加進原型；實測確認流程已存在且照規格運作，原因是判斷選項文字過長像說明。使用者要求簡化成「正常／IP mismatch」。
+- **完成項目**：DEMO 判斷「1_070 / 1_065 偵測結果？」選項改為「正常」「IP mismatch」，次數規則留在 SPEC 判斷表。
+- **UE Flow 與互動原型成果**：流程不變（QR：第 1 次 1_071、第 2 次起 1_072，Try Again 前 2 次回 1_060、第 3 次起回 1_050；手動 1_065：彈窗，Got it 留在原頁）。
+- **AI 協助的工作內容**：在預覽連續觸發 4 次 IP mismatch 與手動入口，確認流程正確；修改選項文字、更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 0.5 小時（估算依據：流程實測 0.3h、文字修改與規格更新 0.2h；以一位 UX 設計師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：[b228546](https://github.com/timyangasus/QIS/commit/b228546)
+  - Figma：無
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）
