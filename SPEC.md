@@ -593,7 +593,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | # | 名稱 | 在哪一頁觸發 | 問題 | 選項 → 頁面 |
 |---|---|---|---|---|
 | 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 1.5 秒後（彈窗 Got it 後再 1.5 秒） | 1_070 / 1_065 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（Try Again／‹ 前 2 次回 1_060、第 3 次起回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
-| 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | WAN Detected?（WAN 埠有沒有接到網路線） | Yes → `wan-detecting` 1_130；No → `wan-guide-1` 1_121（見 5.9b） |
+| 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | WAN Detected?（選項只寫 Yes／No） | Yes → `wan-detecting` 1_130；No → `wan-guide-1` 1_121（見 5.9b） |
 | 2 | `wanInternet` | 1_130 進度條跑完（約 2.2 秒） | Internet available? | 正常 → `setup-ssid` 1_140；No Internet → `wan-type` 1_125（手動選 WAN Type）；US SKU（沒有偵測到 WAN、要不到 IP）→ `modem-wait-off` 1_034 E1（見 5.3b） |
 | 2b | `wanDetect`（和 `wanInternet` 在不同支線，不會同時出現） | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
 | 3 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |

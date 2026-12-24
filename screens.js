@@ -2353,10 +2353,10 @@
     wan: {
       index: 1,
       label: 'WAN',
-      title: 'WAN Detected?（路由器 WAN 埠有沒有接到網路線）',
+      title: 'WAN Detected?',
       options: [
-        { label: 'Yes · 偵測到 WAN（接著到 1_130 檢查網際網路）', short: 'Yes', value: 'yes', to: 'wan-detecting' },
-        { label: 'No · 沒有偵測到 WAN（設定指南 1_121 起）', short: 'No', value: 'no', to: 'wan-guide-1' },
+        { label: 'Yes', short: 'Yes', value: 'yes', to: 'wan-detecting' },
+        { label: 'No', short: 'No', value: 'no', to: 'wan-guide-1' },
       ],
     },
     // 1_130 progress bar done → can the router reach the Internet?
