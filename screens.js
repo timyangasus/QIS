@@ -2433,8 +2433,8 @@
       label: '路由器偵測',
       title: '1_070 / 1_065 偵測結果？',
       options: [
-        { label: '正常 · 找到路由器', short: '正常', value: 'ok', action: () => location.replace('#guide-1') },
-        { label: '手機 IP mismatch（QR：第 1 次 → Page A、第 2 次起 → Page B，Try Again 前 2 次回 1_060、第 3 次起回 1_050 循環；手動 1_065：彈窗 A / B，Got it 留在原頁）', short: 'IP mismatch', value: 'mismatch', action: ipMismatch },
+        { label: '正常', short: '正常', value: 'ok', action: () => location.replace('#guide-1') },
+        { label: 'IP mismatch', short: 'IP mismatch', value: 'mismatch', action: ipMismatch },
       ],
     },
     wan: {
