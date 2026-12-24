@@ -1539,7 +1539,7 @@
       back: 'welcome',
       code: '1_125',
       name: '選擇網路連線類型',
-      description: '沒有偵測到 WAN：請使用者選擇 WAN Type（DHCP／PPPoE／Static IP），或按 Auto Detect 再偵測一次',
+      description: 'No Internet（1_130 判斷）或 1_126 Advanced Settings 進入：請使用者選擇 WAN Type（DHCP／PPPoE／Static IP），或按 Auto Detect 再偵測一次',
       figmaNode: '1867:563',
       theme: 'light',
       render: () => `
@@ -2366,7 +2366,8 @@
       title: 'Internet available?（1_130 偵測結果）',
       options: [
         { label: '正常 · 可以上網', short: '正常', value: 'ok', action: () => location.replace('#setup-ssid') },
-        { label: 'No · 沒有偵測到 WAN、要不到 IP、US SKU（→ 1_034 E1）', short: '要不到 IP、US SKU', value: 'no-ip-us', action: () => location.replace('#modem-wait-off') },
+        { label: 'No Internet · 選擇 WAN Type（→ 1_125）', short: 'No Internet', value: 'no-internet', action: () => location.replace('#wan-type') },
+        { label: 'US SKU · 沒有偵測到 WAN、要不到 IP（→ 1_034 E1）', short: 'US SKU', value: 'no-ip-us', action: () => location.replace('#modem-wait-off') },
       ],
     },
     wanDetect: {

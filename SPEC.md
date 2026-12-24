@@ -204,7 +204,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 ### 5.3b 未偵測到 WAN：`1_034` E1 / `1_037` E2 `modem-wait-off` / `modem-wait-start`
 - 來源：使用者提供的原型《QIS pre-setup prototype》（Error handle），從原本 4 頁（1_033 → 1_034 → 1_036 → 1_037）**合併成 2 頁**；拔電、插回的說明直接寫在等待頁上。
-- 流程：1_120 Get Started → 判斷 WAN Detected 選 **Yes** → 1_130 偵測網路 → 判斷 Internet available 選 **No（沒有偵測到 WAN、要不到 IP、US SKU）** → **1_034 E1（拔電等 3 分鐘）** → **1_037 E2（插回等 3.5 分鐘）** → 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
+- 流程：1_120 Get Started → 判斷 WAN Detected 選 **Yes** → 1_130 偵測網路 → 判斷 Internet available 選 **US SKU（沒有偵測到 WAN、要不到 IP）** → **1_034 E1（拔電等 3 分鐘）** → **1_037 E2（插回等 3.5 分鐘）** → 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
 - 版型（`waitPage()`）：導覽列同 Setup Guide；**不顯示步驟指示**（原「Step 1 of 2 / Step 2 of 2」已移除，和 QIS 其他頁一致）；**簡報插圖**（同 5.3a 的 `PPT_ART`）；下面是標題、說明和按鈕。**沒有倒數**（插圖裡的計時圈只是示意，不會倒數）。
 
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖（簡報） | 按鈕 |
@@ -351,7 +351,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 ### 5.9a `1_125` 選擇網路連線類型 `wan-type`（沒有偵測到 WAN）
 - Figma node：`1867:563`（預設）、`1867:600`（展開 Special options）、`1867:774`（Detecting...）。三張是同一頁的不同狀態。
-- 進入：WAN Detected = No 引導結束頁 1_126 按 **Advanced Settings**（見 5.9b）。2026-12-24 起不再從 1_120 直接進入。
+- 進入：① 1_130 判斷 Internet available 選 **No Internet**；② WAN Detected = No 引導結束頁 1_126 按 **Advanced Settings**（見 5.9b）。2026-12-24 起不再從 1_120 直接進入。
 - 導覽列：‹ 返回（→ 1_120）+ System Setup（粗體）+ ?。
 - 「請選擇您的網路連線類型（WAN Type）」；藍色小標 Wan Type；三個單選（有分隔線）：DHCP（Default，預設選取）／PPPoE／Static IP，每個下方有一行灰色說明。
 - **Special options**：點一下展開／收合（箭頭翻轉），展開後是 Phone Modem：iPhone／Android 單選（和上面同一組），下方灰字 No wired internet service, but mobile hotspot is available.
@@ -361,7 +361,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 ### 5.9b `1_121`–`1_124`、`1_126` WAN Detected = No 引導 `wan-guide-1`～`wan-guide-4`、`wan-retry`
 - 來源：Figma ⚙️ Prelink_renew「WAN Detected → No」那一排（舊版 App 截圖：連線無線路由器、重啟數據機、設定節點、ZenWiFi BT8 重新嘗試／進階設定）。改用新版 Setup Guide 版型與簡報插圖（`wanGuidePage()`，同 1_052–1_054）；舊版「重啟數據機」一頁兩步拆成拔電、插回兩頁。
-- **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **WAN Detected?** Yes → 1_130；No → 1_121。② 1_130 進度條跑完 → **Internet available?** 正常 → 1_140；No（沒有偵測到 WAN、要不到 IP、US SKU）→ 1_034 E1（見 5.3b）。
+- **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **WAN Detected?** Yes → 1_130；No → 1_121。② 1_130 進度條跑完 → **Internet available?** 三個情境：正常 → 1_140；**No Internet** → 1_125 選 WAN Type；**US SKU**（沒有偵測到 WAN、要不到 IP）→ 1_034 E1（見 5.3b）。
 
 | 頁碼 | 標題 | 內容 | 按鈕 |
 |---|---|---|---|
@@ -594,7 +594,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 |---|---|---|---|---|
 | 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 1.5 秒後（彈窗 Got it 後再 1.5 秒） | 1_070 / 1_065 偵測結果？ | 正常 → `guide-1` 1_080；手機 IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（Try Again／‹ 前 2 次回 1_060、第 3 次起回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
 | 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | WAN Detected?（WAN 埠有沒有接到網路線） | Yes → `wan-detecting` 1_130；No → `wan-guide-1` 1_121（見 5.9b） |
-| 2 | `wanInternet` | 1_130 進度條跑完（約 2.2 秒） | Internet available? | 正常 → `setup-ssid` 1_140；No · 沒有偵測到 WAN、要不到 IP、US SKU → `modem-wait-off` 1_034 E1（見 5.3b） |
+| 2 | `wanInternet` | 1_130 進度條跑完（約 2.2 秒） | Internet available? | 正常 → `setup-ssid` 1_140；No Internet → `wan-type` 1_125（手動選 WAN Type）；US SKU（沒有偵測到 WAN、要不到 IP）→ `modem-wait-off` 1_034 E1（見 5.3b） |
 | 2b | `wanDetect`（和 `wanInternet` 在不同支線，不會同時出現） | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
 | 3 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
 | 4 | `nodeCount` | 接在 `internet` 後面（Yes、No 都會問） | node 台數？ | 有網路：0 台 → `internet-live` 1_210；≥ 1 台 · 節點優化中（藍線）/ 連線品質待優化（黃線）/ 節點沒有回應（灰線）→ `internet-live-mesh` 1_220（Trouble shooting 看這個狀態）。沒網路：0 台 → 判斷 `mobile`；≥ 1 台 → `node-status` 1_300 |
@@ -636,7 +636,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_122 | WAN 未偵測 2/4 `wan-guide-2` | 重啟數據機：拔電源 |
 | 1_123 | WAN 未偵測 3/4 `wan-guide-3` | 重啟數據機：插回電源 |
 | 1_124 | WAN 未偵測 4/4 `wan-guide-4` | 設定節點：同一房間、至少相距 1 公尺；See LED Guide |
-| 1_125 | 選擇網路連線類型 `wan-type` | 從 1_126 Advanced Settings 進入：選擇 WAN Type，或按 Auto Detect 再偵測一次（偵測到就到 1_140） |
+| 1_125 | 選擇網路連線類型 `wan-type` | 1_130 判斷 No Internet，或 1_126 Advanced Settings 進入：選擇 WAN Type，或按 Auto Detect 再偵測一次（偵測到就到 1_140） |
 | 1_126 | WAN 未偵測 重新嘗試 `wan-retry` | Try Again 再判斷 WAN Detected；Advanced Settings → 1_125 |
 | 1_130 | 偵測網路連線 `wan-detecting` | 已偵測到 WAN（網路線已接），正在檢查網際網路連線狀態（約 2 秒後跳出判斷 Internet available） |
 | 1_140 | 建立 WiFi 網路 `setup-ssid` | 設定主要 WiFi 的名稱（SSID）和密碼 |
