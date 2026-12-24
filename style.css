@@ -3220,7 +3220,7 @@ button {
 /* ── 1_124 設定節點：LED Guide 連結緊接在說明下方 ── */
 .guide-link.wan-guide-led { margin-top: 14px; font-size: 15px; }
 
-/* ── 1_171–1_176、1_231–1_232 韌體更新（Figma setup_FW_1–5） ── */
+/* ── 1_171–1_176 韌體更新（Figma setup_FW_1–5） ── */
 .fw-divider { width: 306px; margin: 16px 0 0; border: 0; border-top: 1px solid var(--divider, #d9dbe0); }
 .fw-desc { width: 306px; margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--guide-desc); }
 .fw-connect-desc { text-align: center; }
