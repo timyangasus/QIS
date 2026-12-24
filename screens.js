@@ -176,6 +176,8 @@
   const fwHeader = (title = 'System Setup') => `<header class="navbar navbar-guide">
       <h1 class="navbar-title navbar-title-bold">${title}</h1>
     </header>`;
+  // 1_230 Finish on the single-router branch checks firmware, then goes to the app home
+  const finishTarget = () => 'home';
   function fwAvailable(update, later) {
     return `
       ${fwHeader()}
@@ -202,7 +204,7 @@
     `;
   }
   const fwAuto = next => () => {
-    const timer = setTimeout(() => location.replace(`#${next}`), 3200);
+    const timer = setTimeout(() => location.replace(`#${typeof next === 'function' ? next() : next}`), 3200);
     return () => clearTimeout(timer);
   };
 
@@ -1977,7 +1979,7 @@
         const wifi = band => row(SUMMARY_ICON.wifi(band, '#1b74e4'), [['WiFi Name', band === '2G' ? FORM.ssid : `${FORM.ssid}_${band}`], ['WiFi Password', FORM.wifiPassword]]);
         // Where Finish / Next goes depends on the branch that led here
         const [label, target] = {
-          single: ['Finish', 'data-go="home"'],
+          single: ['Finish', 'data-decide="fwFinish"'],
           mesh: ['Finish', 'data-go="aimesh-topology"'],
           mobile: ['Next', 'data-go="no-internet"'],
           offline: ['Finish', 'data-go="home-offline"'],
@@ -2010,6 +2012,24 @@
         </div>
       `;
       },
+    },
+    {
+      id: 'fw-final-available',
+      back: 'summary',
+      code: '1_231',
+      name: 'FW 有新版本（完成前）',
+      description: '單台：1_230 Finish 後判斷 FW 更新 = Yes：New Firmware Available；Update → 1_232，Maybe Later → 首頁 1_280',
+      theme: 'light',
+      render: () => fwAvailable('fw-final-updating', `data-go="${finishTarget()}"`),
+    },
+    {
+      id: 'fw-final-updating',
+      code: '1_232',
+      name: 'FW 更新中（完成前）',
+      description: 'Firmware Update（實際約 1 分 10 秒，DEMO 約 3 秒），跑完 → 首頁 1_280',
+      theme: 'light',
+      render: () => fwProgress({ title: 'Firmware Update', desc: 'Keep your router powered on and do not remove your WAN cable during the update process.' }),
+      mount: fwAuto(finishTarget),
     },
     {
       id: 'home',
@@ -2476,6 +2496,16 @@
         { label: 'No', short: 'No', value: 'no', action: () => location.replace('#join-wifi') },
       ],
     },
+    // 1_230 Finish, single router (online, 0 nodes) → firmware check before the app home (Figma: FW 更新, before account binding)
+    fwFinish: {
+      index: 7,
+      label: 'FW（完成前）',
+      title: 'FW 更新？',
+      options: [
+        { label: 'Yes', short: 'Yes', value: 'yes', to: 'fw-final-available' },
+        { label: 'No', short: 'No', value: 'no', get to() { return finishTarget(); } },
+      ],
+    },
     // After AiMesh (1_200). Picked again from the demo bar, each one also replays the step it decides
     internet: {
       index: 4,
@@ -2507,7 +2537,7 @@
       ],
     },
     diagnosis: {
-      index: 7,
+      index: 8,
       label: '診斷',
       title: '網路診斷結果？',
       options: [
