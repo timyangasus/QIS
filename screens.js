@@ -693,27 +693,6 @@
   PPT_ART.unplugTimer = PPT_ART.unplug + PPT_TIMER(195, 84, '3:00', 2);
   // E2 1_037: same plug-in clip, then the 3:30 min timer pops in
   PPT_ART.plugTimer = PPT_ART.plug + PPT_TIMER(144, 52, '3:30', 3.1);
-  // 1_124 Set up your node(s): router (solid blue) on the left, a node slides in, then an "at least 1 m" marker
-  const PPT_CUBE_FRONT = led => `
-    <text x="47.5" y="78" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1" fill="#b9b9b9">ASUS</text>
-    <rect x="37" y="85" width="21" height="3.5" rx="1.75" fill="${led}"/>`;
-  PPT_ART.nodes = `
-    ${PPT_FLOOR()}
-    ${PPT_CUBE(62, 112, 95, 91, PPT_CUBE_FRONT('#006cdf'))}
-    <text x="109.5" y="228" text-anchor="middle" font-size="12" font-weight="600" fill="#8a8a8a">Router</text>
-    <g opacity="0">
-      <set attributeName="opacity" to="1" begin=".3s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" values="90 0;0 0" begin=".3s" dur=".9s" calcMode="spline" keySplines=".2 .8 .3 1" keyTimes="0;1" fill="freeze"/>
-      ${PPT_CUBE(233, 112, 95, 91, PPT_CUBE_FRONT('#006cdf'))}
-      <text x="280.5" y="228" text-anchor="middle" font-size="12" font-weight="600" fill="#8a8a8a">Node</text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" from="0" to="1" begin="1.4s" dur=".35s" fill="freeze"/>
-      <path d="M166 150 H224" stroke="#006cdf" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M172 144 L165 150 L172 156 M218 144 L225 150 L218 156" fill="none" stroke="#006cdf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="166" y="114" width="58" height="24" rx="12" fill="#006cdf"/>
-      <text x="195" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">≥ 1 m</text>
-    </g>`;
   const pptArt = svg => `<svg viewBox="0 0 390 230" width="390" height="230" aria-hidden="true">${svg}</svg>`;
 
   // Setup steps (from 1_030) and Setup Guide 1_052–1_054: one step per page (qis_1207 deck)
@@ -777,26 +756,6 @@
         <div class="step-actions">
           <button class="btn-brand" data-go="${next}" data-label="${label}">${label}</button>
           ${lights && !guide ? '<button class="guide-link" data-go="led-not-blue">It is not solid blue light.</button>' : ''}
-        </div>
-      </div>
-    `;
-  }
-
-  // 1_121–1_124 WAN not detected: same Setup Guide layout as setupStep, with its own copy
-  function wanGuidePage({ art, title, desc, label, next, extra = '' }) {
-    return `
-      <header class="navbar navbar-guide">
-        <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
-        <h1 class="navbar-title">Setup Guide</h1>
-      </header>
-
-      <div class="guide-body">
-        <div class="guide-illust step-illust">${pptArt(art)}</div>
-        <h2 class="guide-title">${title}</h2>
-        <p class="guide-desc">${desc}</p>
-        ${extra}
-        <div class="step-actions">
-          <button class="btn-brand" data-go="${next}" data-label="${label}">${label}</button>
         </div>
       </div>
     `;
@@ -1492,71 +1451,6 @@
           <button class="guide-link welcome-advanced" data-go="advanced-settings">Advanced Settings</button>
         </div>
       `,
-    },
-    {
-      id: 'wan-guide-1',
-      back: 'welcome',
-      code: '1_121',
-      name: 'WAN 未偵測 1/4 接網路線',
-      description: 'Cable Unplugged = No 第 1 頁：用網路線把數據機的 LAN 埠接到路由器的 WAN 埠',
-      theme: 'light',
-      render: () => wanGuidePage({
-        art: PPT_ART.cable,
-        title: 'Connect modem to your router.',
-        desc: 'We couldn’t detect a cable in your router’s WAN port. Use a network cable from the modem’s LAN port to your router’s WAN port.',
-        label: 'Cable connected',
-        next: 'wan-guide-2',
-      }),
-      mount: mountStepArt,
-    },
-    {
-      id: 'wan-guide-2',
-      back: 'wan-guide-1',
-      code: '1_122',
-      name: 'WAN 未偵測 2/4 拔數據機電源',
-      description: 'Cable Unplugged = No 第 2 頁：重啟數據機（一）拔下數據機電源線',
-      theme: 'light',
-      render: () => wanGuidePage({
-        art: PPT_ART.unplug,
-        title: 'Restart your modem.',
-        desc: 'Unplug the power cable from your modem.',
-        label: 'Modem is unplugged',
-        next: 'wan-guide-3',
-      }),
-      mount: mountStepArt,
-    },
-    {
-      id: 'wan-guide-3',
-      back: 'wan-guide-2',
-      code: '1_123',
-      name: 'WAN 未偵測 3/4 插回數據機電源',
-      description: 'Cable Unplugged = No 第 3 頁：重啟數據機（二）插回電源線，等數據機啟動',
-      theme: 'light',
-      render: () => wanGuidePage({
-        art: PPT_ART.plug,
-        title: 'Plug the modem back in.',
-        desc: 'Reconnect the power cable and wait until the modem is ready.',
-        label: 'Modem is ready',
-        next: 'wan-guide-4',
-      }),
-      mount: mountStepArt,
-    },
-    {
-      id: 'wan-guide-4',
-      back: 'wan-guide-3',
-      code: '1_124',
-      name: 'WAN 未偵測 4/4 設定節點',
-      description: 'Cable Unplugged = No 第 4 頁：路由器和節點放在同一房間、至少相距 1 公尺，全部開機待命；可看 LED Guide',
-      theme: 'light',
-      render: () => wanGuidePage({
-        art: PPT_ART.nodes,
-        title: 'Set up your node(s).',
-        desc: `1. During setup, place your ${productName()} router and node(s) in the same room, at least 1 m apart.<br><br>2. Make sure all devices are powered on and ready for setup. Your node(s) will connect to the router automatically.`,
-        extra: '<button class="guide-link wan-guide-led" data-go="led-guide">See LED Guide</button>',
-        label: 'Next',
-        next: 'wan-retry',
-      }),
-      mount: mountStepArt,
     },
     {
       id: 'wan-retry',

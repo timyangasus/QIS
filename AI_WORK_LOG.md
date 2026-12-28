@@ -543,3 +543,21 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-28｜刪除 1_121–1_124
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：Cable Unplugged = No 改走 1_033 → 1_035 → 1_036 → 1_126 後，1_121–1_124 已沒有入口，使用者要求刪除。
+- **完成項目**：刪除 1_121–1_124 四頁（wan-guide-1～4）與只給它們用的程式（wanGuidePage、節點擺放插圖 PPT_ART.nodes）和樣式；SPEC 5.9b 改寫為新流程，頁碼表移除這四頁。
+- **UE Flow 與互動原型成果**：Cable Unplugged = No 的流程只剩共用的三個設定步驟加 1_126，沒有多餘頁面。
+- **AI 協助的工作內容**：確認沒有其他頁面引用後刪除；預覽重走 No → 1_033 → 1_035 → 1_036 → 1_126，確認沒有錯誤訊息，舊網址會回到啟動頁；更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 0.5 小時（估算依據：刪除與引用檢查 0.2h、流程測試與規格更新 0.3h；以一位前端工程師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：本紀錄所在 commit
+  - Figma：無
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）

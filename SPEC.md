@@ -359,20 +359,11 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - **Auto Detect**（藍色粗體文字）→ 畫面中央跳出黑色圓角方塊（轉圈 + Detecting...），約 1.8 秒後跳出 **DEMO 流程判斷：Auto Detect**（見 6.2）：Yes → 1_140；No → 留在 1_125，跳出 iOS 提示（Figma `1867:771`）。
 - **No 的提示**：畫面變暗，中央白色圓角卡片：標題「連線無線路由器」；灰字「無法偵測到您的 WAN 狀態。請檢查網路線是否已插入路由器的 WAN 連接埠和數據機的連接埠。若皆已插入，請將網路線拔下然後重新插入，或使用其他網路線嘗試連線。」；灰色膠囊按鈕「確定」→ 關閉提示，留在 1_125 讓使用者手動選 WAN Type。
 
-### 5.9b `1_121`–`1_124`、`1_126` Cable Unplugged = No 引導 `wan-guide-1`～`wan-guide-4`、`wan-retry`
-- 來源：Figma ⚙️ Prelink_renew「Cable Unplugged → No」那一排（舊版 App 截圖：連線無線路由器、重啟數據機、設定節點、ZenWiFi BT8 重新嘗試／進階設定）。改用新版 Setup Guide 版型與簡報插圖（`wanGuidePage()`，同 1_052–1_054）；舊版「重啟數據機」一頁兩步拆成拔電、插回兩頁。
-- **2026-12-28 改接**（照 Figma）：Cable Unplugged = No 改走開頭的設定步驟 **1_033 → 1_035 → 1_036**，1_036 按 Modem is ready → **1_126**（不再進 1_121–1_124）。從這裡進來時 1_033 的 ‹ 回 1_120、1_126 的 ‹ 回 1_036；從 1_030／1_031 正常進入時照舊（1_036 → 1_040）。1_121–1_124 目前沒有入口。
+### 5.9b Cable Unplugged = No：`1_033` → `1_035` → `1_036` → `1_126` `wan-retry`
+- 來源：Figma ⚙️ Prelink_renew「Cable Unplugged → No」那一排。2026-12-28 起照 Figma 重用開頭的設定步驟 1_033、1_035、1_036；原本的 1_121–1_124（接網路線、重啟數據機兩頁、設定節點）已刪除。
 - **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **Cable Unplugged** Yes → 1_130；No → 1_033。② 1_130 進度條跑完 → **Internet available?** 三個情境：正常 → 1_140；**No Internet（Auto WAN Detect + Link_internet ≠ 2）** → 1_125 選 WAN Type；**US SKU**（沒有偵測到 WAN、要不到 IP）→ 1_034 E1（見 5.3b）。
-
-| 頁碼 | 標題 | 內容 | 按鈕 |
-|---|---|---|---|
-| 1_121 | Connect modem to your router. | 插圖同 1_035；We couldn’t detect a cable in your router’s WAN port. Use a network cable from the modem’s LAN port to your router’s WAN port. | Cable connected → 1_122 |
-| 1_122 | Restart your modem. | 插圖同 1_033（拔插頭）；Unplug the power cable from your modem. | Modem is unplugged → 1_123 |
-| 1_123 | Plug the modem back in. | 插圖同 1_036；Reconnect the power cable and wait until the modem is ready. | Modem is ready → 1_124 |
-| 1_124 | Set up your node(s). | 新畫插圖：左邊路由器（藍燈），節點從右邊滑進來，中間出現「≥ 1 m」標示；1. During setup, place your ZenWiFi BT8 router and node(s) in the same room, at least 1 m apart. 2. Make sure all devices are powered on and ready for setup. Your node(s) will connect to the router automatically.；See LED Guide 連結 → 1_056 | Next → 1_126 |
-| 1_126 | System Setup（版面同 1_120） | 產品圖＋機型名稱 | **Try Again** → 再判斷一次 Cable Unplugged；**Advanced Settings** → 1_125 |
-
-- 導覽列：‹ 返回 + Setup Guide（1_126 是 System Setup）；1_121 的 ‹ 回 1_120。
+- 1_033 → 1_035 → 1_036 的畫面與按鈕同 5.3a；從 Cable Unplugged = No 進來時，1_036 按 **Modem is ready** → 1_126，1_033 的 ‹ 回 1_120。從 1_030／1_031 正常進入時照舊（1_036 → 1_040、1_033 ‹ 回裝置列表）。
+- **1_126**（System Setup，版面同 1_120）：產品圖＋機型名稱；**Try Again** → 再判斷一次 Cable Unplugged；**Advanced Settings** → 1_125；‹ 回 1_036。
 - 無線路由器入口（藍底）同樣適用，機型名稱換成所選型號。
 
 ### 5.10 `1_130` 偵測網路連線 `wan-detecting`（Cable Unplugged = Yes）
@@ -654,10 +645,6 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_100 | 設定指南 3/4 `guide-3` | 避免干擾：遠離使用 2.4GHz 頻段的家電和裝置 |
 | 1_110 | 設定指南 4/4 `guide-4` | 開啟節點電源：節點會自動尋找 AiMesh 路由器，連線時燈號閃藍燈 |
 | 1_120 | 安裝歡迎頁 `welcome` | 顯示偵測到的機型 ZenWiFi BT8，按 Get Started → 判斷 Cable Unplugged |
-| 1_121 | WAN 未偵測 1/4 `wan-guide-1` | 接網路線（數據機 LAN → 路由器 WAN） |
-| 1_122 | WAN 未偵測 2/4 `wan-guide-2` | 重啟數據機：拔電源 |
-| 1_123 | WAN 未偵測 3/4 `wan-guide-3` | 重啟數據機：插回電源 |
-| 1_124 | WAN 未偵測 4/4 `wan-guide-4` | 設定節點：同一房間、至少相距 1 公尺；See LED Guide |
 | 1_125 | 選擇網路連線類型 `wan-type` | 1_130 判斷 No Internet，或 1_126 Advanced Settings 進入：選擇 WAN Type，或按 Auto Detect 再偵測一次（偵測到就到 1_140） |
 | 1_126 | WAN 未偵測 重新嘗試 `wan-retry` | Try Again 再判斷 Cable Unplugged；Advanced Settings → 1_125 |
 | 1_130 | 偵測網路連線 `wan-detecting` | 已偵測到 WAN（網路線已接），正在檢查網際網路連線狀態（約 2 秒後跳出判斷 Internet available） |
