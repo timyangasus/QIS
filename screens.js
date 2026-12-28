@@ -726,8 +726,11 @@
   // guide: inside the 1_050 Setup Guide (no ? button, no "not solid blue" link)
   function setupStep(n, next, guide = false) {
     const { art, title, desc, lights } = SETUP_STEPS[n];
-    // Setup Guide (? menu, 1_052–1_054) only explains: Next, and I am ready on its last page
-    const label = guide ? (next === 'qr-intro' ? 'I am ready' : 'Next') : SETUP_STEPS[n].label;
+    // Setup Guide (? menu, 1_052–1_054) and the Cable Plugged? = No re-run of 1_033–1_036 use
+    // Next, and I am ready on the last page; the normal setup steps keep their own labels
+    const label = guide || CABLE_RETRY
+      ? (next === 'qr-intro' || next === 'wan-retry' ? 'I am ready' : 'Next')
+      : SETUP_STEPS[n].label;
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>

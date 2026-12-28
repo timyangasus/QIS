@@ -363,7 +363,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 ### 5.9b Cable Plugged = No：`1_033` → `1_035` → `1_036` → `1_126` `wan-retry`
 - 來源：Figma ⚙️ Prelink_renew「Cable Unplugged → No」那一排（原型判斷名稱照分支意思改為 Cable Plugged?：有插線 Yes 往下設定、沒插 No 引導接線）。2026-12-28 起照 Figma 重用開頭的設定步驟 1_033、1_035、1_036；原本的 1_121–1_124（接網路線、重啟數據機兩頁、設定節點）已刪除。
 - **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **Cable Plugged** Yes → 1_130；No → 1_033。② 1_130 進度條跑完 → **Internet available?** 三個情境：正常 → 1_140；**No Internet（Auto WAN Detect + Link_internet ≠ 2）** → 1_125 選 WAN Type；**US SKU**（沒有偵測到 WAN、要不到 IP）→ 1_034 E1（見 5.3b）。
-- 1_033 → 1_035 → 1_036 的畫面與按鈕同 5.3a；從 Cable Plugged = No 進來時，1_036 按 **Modem is ready** → 1_126，1_033 的 ‹ 回 1_120。從 1_030／1_031 正常進入時照舊（1_036 → 1_040、1_033 ‹ 回裝置列表）。
+- 1_033 → 1_035 → 1_036 的畫面同 5.3a，按鈕同 Setup Guide：**Next → Next → I am ready**（2026-12-28）；從 Cable Plugged = No 進來時，1_036 按 **Modem is ready** → 1_126，1_033 的 ‹ 回 1_120。從 1_030／1_031 正常進入時照舊（1_036 → 1_040、1_033 ‹ 回裝置列表）。
 - **1_126**（System Setup，版面同 1_120）：產品圖＋機型名稱；**Try Again** → 再判斷一次 Cable Plugged；**Advanced Settings** → 1_125；‹ 回 1_036。
 - 無線路由器入口（藍底）同樣適用，機型名稱換成所選型號。
 

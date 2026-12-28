@@ -597,3 +597,21 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：無
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-28｜Cable Plugged? = No 的三步按鈕改為 Next／Next／I am ready
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：1_120 之後 Cable Plugged? 選 No 走的 1_033 → 1_035 → 1_036，使用者要求按鈕同 Setup Guide：Next、Next、I am ready。
+- **完成項目**：從 Cable Plugged? = No 進入時，1_033、1_035 按鈕為 Next，1_036 為 I am ready（→ 1_126）；從 1_030／1_031 正常設定進入時維持 Modem is unplugged／Cable connected／Modem is ready；SPEC 5.9b 同步。
+- **UE Flow 與互動原型成果**：重新檢查網路線的三步與 Setup Guide 用語一致，正常設定步驟不受影響。
+- **AI 協助的工作內容**：調整共用版型的按鈕文字條件，預覽分別走過重新檢查與正常設定兩條路確認文字與去處；更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 0.3 小時（估算依據：條件修改 0.1h、兩條流程測試與規格更新 0.2h；以一位前端工程師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：本紀錄所在 commit
+  - Figma：無
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）
