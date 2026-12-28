@@ -586,7 +586,7 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
 
 - **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
 - **需求與工作目的**：1_050 ? 選單進入的 Setup Guide 只是說明，使用者要求按鈕改為 Next，最後一頁為 I am ready。
-- **完成項目**：1_052、1_053 按鈕改為 Next，1_054 改為 I am ready（回 1_050）；設定步驟 1_033／1_035／1_036 共用同一版型，按鈕文字維持原樣；SPEC 5.5a 同步。
+- **完成項目**：1_052、1_053 按鈕改為 Next，1_054 改為 I am ready（回 1_050）；追加：設定步驟 1_033 按鈕也改為 Next（Modem is unplugged → Next），1_035／1_036 維持 Cable connected／Modem is ready；SPEC 5.3a、5.5a 同步。
 - **UE Flow 與互動原型成果**：Setup Guide 的按鈕文字符合「說明」性質，流程去處不變。
 - **AI 協助的工作內容**：修改共用版型的按鈕文字邏輯，預覽確認 Setup Guide 三頁與設定步驟 1_033 的按鈕；更新 SPEC 與本紀錄，commit 並 push。
 - **實際工作時間**：未紀錄

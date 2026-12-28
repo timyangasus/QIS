@@ -191,7 +191,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖動畫（照簡報影片） | 按鈕 |
 |---|---|---|---|---|---|
-| 1_033 | 1 | Unplug your modem’s power. | Unplug the power cable from your cable or DSL modem. Then disconnect your old router and any other devices from the modem. | `unplug`：數據機背面（藍色 WAN + 3 個黃色 LAN 孔、電源孔），插頭從牆上插座拔出、往下掉（0.5–1.8 秒）；**不顯示計時圈**（此步不需等待） | Modem is unplugged → 1_035 |
+| 1_033 | 1 | Unplug your modem’s power. | Unplug the power cable from your cable or DSL modem. Then disconnect your old router and any other devices from the modem. | `unplug`：數據機背面（藍色 WAN + 3 個黃色 LAN 孔、電源孔），插頭從牆上插座拔出、往下掉（0.5–1.8 秒）；**不顯示計時圈**（此步不需等待） | Next → 1_035 |
 | 1_035 | 2 | Connect modem to your router. | Use a network cable from the modem’s LAN port to your router’s WAN port. | `cable`：左邊路由器背面、右邊數據機背面；網路頭插在數據機 LAN 孔，跳出黃色「Modem LAN」標籤（0.9 秒）→ 網路線從架子下方畫到路由器（1.4–2.7 秒）→ 跳出藍色「Router WAN」標籤 | Cable connected → 1_036 |
 | 1_036 | 3 | Plug the modem back in. | Reconnect the power cable and wait until the modem is ready. | `plug`：數據機正面（燈條 5 顆燈），插頭推進插座（0.4–1.2 秒）→ 上方小轉圈、燈號依序亮綠 → 綠色勾勾（2.7 秒）；**不顯示計時圈** | Modem is ready → 1_040 |
 | 1_040 | 4 | Power on your router and check the LED light. | 燈號說明（照簡報，色塊之間沒有箭頭）：綠色呼吸色塊 `#01feaf` **Breathing Green** / Your router is starting up. Please wait until the light becomes solid. → 藍色色塊 `#006cdf` **Solid Blue** / Ready for setup. | `power`：ZenWiFi 方塊正面（ASUS 字樣）、電源已插上，藍色對話泡泡跳出 ON 開關，燈號呼吸綠 → 2.6 秒變恆亮藍 | The light is solid blue → 1_050；下方文字連結 It is not solid blue light. → `led-not-blue`（待提供） |
@@ -234,7 +234,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - **? 選單**：iOS action sheet，畫面（含狀態列）變暗，從下往上滑出。上方一組：Setup Guide → 1_052、LED Guide → 1_056；下方獨立的 Cancel（粗體）。按 Cancel 或暗色區域關閉。
 - **Setup Guide**：和設定步驟 1_033 / 1_035 / 1_036 同一套版型和簡報插圖（`setupStep(n, next, true)`），導覽列 ‹ 返回 + Setup Guide，沒有 ?；和設定步驟一樣沒有步驟指示。步驟圖寬 390 pt。
 - **1_051 What we’ll need（準備物品）已移除（2026-12-23）**：? 選單的 Setup Guide 直接進 1_052，1_052 的 ‹ 返回回 1_050；頁名改為 Setup Guide 1/3–3/3。
-- **按鈕文字（2026-12-28）**：Setup Guide 只是說明，按鈕改為 **Next**，最後一頁 1_054 為 **I am ready**（設定步驟 1_033–1_036 的按鈕維持 Modem is unplugged／Cable connected／Modem is ready）。
+- **按鈕文字（2026-12-28）**：Setup Guide 只是說明，按鈕改為 **Next**，最後一頁 1_054 為 **I am ready**（設定步驟 1_033–1_036 的1_033 也改為 Next，1_035／1_036 維持 Cable connected／Modem is ready）。
 - **1_055（開啟路由器、確認燈號）與 1_057（Prepare Another Node 準備節點）已移除（2026-12-23）**：Setup Guide 只剩 1_052–1_054 三頁，1_054 按 I am ready 回到 1_050。燈號說明改由 ? 選單的 LED Guide 查看。
 
 | 頁碼 | 標題 | 內容 | 按鈕 |
