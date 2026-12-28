@@ -701,7 +701,7 @@
       art: pptArt(PPT_ART.unplug),
       title: 'Unplug your modem’s power.',
       desc: 'Unplug the power cable from your cable or DSL modem. Then disconnect your old router and any other devices from the modem.',
-      label: 'Next',
+      label: 'Modem is unplugged',
     },
     {
       art: pptArt(PPT_ART.cable),
@@ -992,7 +992,7 @@
       get back() { return CABLE_RETRY ? 'welcome' : window.QIS_FLOW === 'router' ? 'series-router' : 'series-zenwifi'; },
       code: '1_033',
       name: 'Step 1 拔下數據機電源',
-      description: '設定步驟 1：先拔數據機電源，再拔掉舊路由器和其他裝置；按 Next',
+      description: '設定步驟 1：先拔數據機電源，再拔掉舊路由器和其他裝置；按 Modem is unplugged',
       theme: 'light',
       render: () => setupStep(0, 'modem-connect'),
       mount: mountStepArt,
