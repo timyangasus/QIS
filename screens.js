@@ -498,9 +498,10 @@
   let NODE_STATE = 'optimising';
   // 1_230 product image: one BT8 when only the router is set up (node 台數 0), else the 3-pack
   let SINGLE_DEVICE = true;
-  // FW check (RD): run once after 1_170. If 1_171 showed there (Update or Maybe Later), it is not asked
-  // again; if it did not show, it is asked once after the 1_230 summary instead (single or mesh)
-  let FW_SHOWN = false;
+  // FW check (RD): run once after 1_170. 1_171 shown there (Update or Maybe Later) or already up to date
+  // → not asked again. Not checked because there was no Internet yet → asked once after the 1_230
+  // summary instead (single or mesh). FW_PENDING: still to be checked after the summary
+  let FW_PENDING = true;
   const finishTarget = () => ({ single: 'home', mesh: 'aimesh-topology' }[FINISH]);
   // Each node state has its own light guide after 1_300: optimising → 1_310 (blinking blue),
   // weak → 1_320 (yellow), not responding → 1_330 (power on)
@@ -1699,7 +1700,7 @@
       description: '需要 FW 更新 = Yes：New Firmware Available，建議現在更新；Update → 1_172，Maybe Later → 1_173',
       theme: 'light',
       render: () => fwAvailable('fw-updating', 'data-go="fw-applying"'),
-      mount: () => { FW_SHOWN = true; },
+      mount: () => { FW_PENDING = false; },
     },
     {
       id: 'fw-updating',
@@ -1887,8 +1888,8 @@
         const row = (icon, lines) => `<li class="summary-row">${icon}<span>${lines.map(([k, v]) => `${k} : <b>${esc(v)}</b>`).join('<br>')}</span></li>`;
         const wifi = band => row(SUMMARY_ICON.wifi(band, '#1b74e4'), [['WiFi Name', band === '2G' ? FORM.ssid : `${FORM.ssid}_${band}`], ['WiFi Password', FORM.wifiPassword]]);
         // Where Finish / Next goes depends on the branch that led here
-        // Single / mesh: FW not shown after 1_170 → Finish asks 需要 FW 更新？ first (1_231)
-        const finishGo = to => FW_SHOWN ? `data-go="${to}"` : 'data-decide="fwFinish"';
+        // Single / mesh: FW not checked after 1_170 (no Internet) → Finish asks 需要 FW 更新？ first (1_231)
+        const finishGo = to => FW_PENDING ? 'data-decide="fwFinish"' : `data-go="${to}"`;
         const [label, target] = {
           single: ['Finish', finishGo('home')],
           mesh: ['Finish', finishGo('aimesh-topology')],
@@ -1928,10 +1929,10 @@
       id: 'fw-available-finish',
       code: '1_231',
       name: 'FW 有新版本（摘要後）',
-      description: '1_170 之後沒有跳出 FW 更新時，1_230 摘要按 Finish 才檢查（單台、多台都會）：需要 FW 更新 = Yes → New Firmware Available；Update → 1_232，Maybe Later → 首頁／AiMesh 拓撲',
+      description: '1_170 之後因為沒有網路無法檢查 FW 時，1_230 摘要按 Finish 才檢查（單台、多台都會）：需要 FW 更新 = Yes → New Firmware Available；Update → 1_232，Maybe Later → 首頁／AiMesh 拓撲',
       theme: 'light',
       render: () => fwAvailable('fw-updating-finish', `data-go="${finishTarget() || 'home'}"`),
-      mount: () => { FW_SHOWN = true; },
+      mount: () => { FW_PENDING = false; },
     },
     {
       id: 'fw-updating-finish',
@@ -2406,8 +2407,9 @@
       label: 'FW（套用後）',
       title: '需要 FW 更新？',
       options: [
-        { label: 'Yes', short: 'Yes', value: 'yes', action: () => { FW_SHOWN = true; location.replace('#fw-available'); } },
-        { label: 'No', short: 'No', value: 'no', action: () => { FW_SHOWN = false; location.replace('#join-wifi'); } },
+        { label: 'Yes · 有新版本', short: 'Yes', value: 'yes', action: () => { FW_PENDING = false; location.replace('#fw-available'); } },
+        { label: 'No · 已是最新版本', short: 'No', value: 'no', action: () => { FW_PENDING = false; location.replace('#join-wifi'); } },
+        { label: '無法檢查 · 沒有網路（摘要後再檢查）', short: '無法檢查', value: 'unchecked', action: () => { FW_PENDING = true; location.replace('#join-wifi'); } },
       ],
     },
     // After AiMesh (1_200). Picked again from the demo bar, each one also replays the step it decides
@@ -2440,11 +2442,11 @@
         { label: 'No', short: 'No', value: 'no', to: 'summary', action: () => { FINISH = 'offline'; } },
       ],
     },
-    // 1_230 Finish, only when 1_171 did not show after 1_170 (single or mesh)
+    // 1_230 Finish, only when FW could not be checked after 1_170 (single or mesh)
     fwFinish: {
       index: 7,
       label: 'FW（摘要後）',
-      title: '需要 FW 更新？（1_170 後沒跳出過）',
+      title: '需要 FW 更新？（1_170 後無法檢查）',
       options: [
         { label: 'Yes', short: 'Yes', value: 'yes', action: () => location.replace('#fw-available-finish') },
         { label: 'No', short: 'No', value: 'no', action: () => location.replace(`#${finishTarget() || 'home'}`) },

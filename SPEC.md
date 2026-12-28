@@ -422,8 +422,11 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - **1_176 Connect to your WiFi**（導覽列 Setup Guide）：Connect to your new WiFi network: ＋ 1_140 設的 WiFi 名稱＋轉圈 → 1_175。
 
 **摘要之後**（2026-12-28 與 RD 確認，取代 12-24 的「摘要後不檢查」）
-- FW 更新只在 1_170 之後執行一次。只要 1_171 有跳出過（按 Update 或 Maybe Later 都算），後面不會再問。
-- 1_170 之後**沒有**跳出 1_171 時，1_230 設定摘要按 **Finish** 才問「需要 FW 更新？」，單台、多台都會問（尚未連網的 Next／Finish 不問）。
+- FW 更新只在 1_170 之後執行一次。1_170 之後的判斷有三種結果：
+  - **Yes · 有新版本** → 1_171（按 Update 或 Maybe Later 都算檢查過），後面不會再問。
+  - **No · 已是最新版本** → 1_175，後面不會再問。
+  - **無法檢查 · 沒有網路**（還沒連上網，跑不出 FW 提示）→ 1_175，後面在摘要時再檢查。（2026-12-28 新增，名稱待 RD 確認）
+- 1_170 之後**無法檢查**時，1_230 設定摘要按 **Finish** 才問「需要 FW 更新？」，單台、多台都會問（尚未連網的 Next／Finish 不問）。
   - No → 原本的去處（單台 1_280 首頁；多台 1_290 AiMesh 拓撲）。
   - Yes → **1_231 New Firmware Available**（同 1_171 版面）：**Update** → **1_232 Firmware Update**（DEMO 約 3 秒）→ 原本的去處；**Maybe Later** → 直接到原本的去處。
 - Figma：1_231、1_232（原 非原型_FW_1／2）。Figma 在這之後接帳號綁定（非原型_account_binding），原型沒有做帳號綁定，直接到首頁／AiMesh 拓撲。
@@ -608,11 +611,11 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | Cable Plugged?（選項只寫 Yes／No；2026-12-28 由 WAN Detected? 改名；Figma 菱形寫 Cable Plugged，原型照分支意思改為 Cable Plugged?） | Yes → `wan-detecting` 1_130；No → `modem-unplug` 1_033 → 1_035 → 1_036 → 1_126（見 5.9b） |
 | 2 | `wanInternet` | 1_130 進度條跑完（約 2.2 秒） | Internet available? | 正常 → `setup-ssid` 1_140；No Internet → `wan-type` 1_125（手動選 WAN Type）；US SKU（沒有偵測到 WAN、要不到 IP）→ `modem-wait-off` 1_034 E1（見 5.3b） |
 | 2b | `wanDetect`（和 `wanInternet` 在不同支線，不會同時出現） | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
-| 3 | `fwApply` | 1_170 進度條跑完（約 3.2 秒） | 需要 FW 更新？ | Yes → `fw-available` 1_171；No → `join-wifi` 1_175（見 5.11b） |
+| 3 | `fwApply` | 1_170 進度條跑完（約 3.2 秒） | 需要 FW 更新？ | Yes（有新版本）→ `fw-available` 1_171；No（已是最新）→ `join-wifi` 1_175；無法檢查（沒有網路）→ 1_175，摘要時再問（見 5.11b） |
 | 4 | `internet` | 1_200 跑完或按 Run in background | Internet Connected?（link internet = 2 & ping 通 internet） | Yes、No 都接判斷 `nodeCount` |
 | 5 | `nodeCount` | 接在 `internet` 後面（Yes、No 都會問） | node 台數？ | 有網路：0 台 → `internet-live` 1_210；≥ 1 台 · 節點優化中（藍線）/ 連線品質待優化（黃線）/ 節點沒有回應（灰線）→ `internet-live-mesh` 1_220（Trouble shooting 看這個狀態）。沒網路：0 台 → 判斷 `mobile`；≥ 1 台 → `node-status` 1_300 |
 | 6 | `mobile` | 燈號頁 1_310／1_320／1_330 按 Next（沒網路），或 node 台數選 0 台 | Mobile 行動網路？ | Yes → `summary` 1_230（Next → 1_340）；No → `summary` 1_230（Finish → 1_360） |
-| 7 | `fwFinish` | 1_230 按 Finish（單台／多台），且 1_170 後沒跳出 1_171 | 需要 FW 更新？（1_170 後沒跳出過） | Yes → 1_231；No → 首頁／AiMesh 拓撲（見 5.11b） |
+| 7 | `fwFinish` | 1_230 按 Finish（單台／多台），且 1_170 後選「無法檢查」 | 需要 FW 更新？（1_170 後無法檢查） | Yes → 1_231；No → 首頁／AiMesh 拓撲（見 5.11b） |
 | 8 | `diagnosis` | 1_370 點「連線檢查」 | 網路診斷結果？ | 7 種情境（都正常／不穩／有錯誤／錯誤＋不穩／DNS 異常／Ping 不穩＋DNS 異常／Ping 異常＋DNS 異常），選完在 1_370 重新診斷 |
 
 - 正式 App 會自動偵測，不會有這個面板；它只是讓展示時可以切換不同情況。
@@ -658,7 +661,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_173 | FW 稍後：套用設定 `fw-applying` | Setting up your network 進度條，跑完 → 1_174 |
 | 1_174 | FW 稍後：重新啟用網路 `fw-reactivate` | Reactivate Network 進度條，跑完 → 1_176 |
 | 1_176 | FW 後連回 WiFi `fw-connect` | Connect to your WiFi＋轉圈，接著 → 1_175 |
-| 1_231 | FW 有新版本（摘要後）`fw-available-finish` | 1_170 後沒跳出 FW 時，摘要 Finish 才檢查；Update → 1_232，Maybe Later → 首頁／拓撲 |
+| 1_231 | FW 有新版本（摘要後）`fw-available-finish` | 1_170 後無法檢查 FW（沒有網路）時，摘要 Finish 才檢查；Update → 1_232，Maybe Later → 首頁／拓撲 |
 | 1_232 | FW 更新中（摘要後）`fw-updating-finish` | Firmware Update 進度條，跑完 → 首頁／AiMesh 拓撲 |
 | 1_175 | 加入新的 Wi-Fi `join-wifi` | 設定套用後路由器換成新的 WiFi 名稱，系統詢問是否加入，按 Join 繼續建立 AiMesh |
 | 1_180 | AiMesh 建立中 1/3 `mesh-1` | 建立 AiMesh 網路：路由器和節點開始連線 |
