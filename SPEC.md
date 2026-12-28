@@ -234,13 +234,14 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - **? 選單**：iOS action sheet，畫面（含狀態列）變暗，從下往上滑出。上方一組：Setup Guide → 1_052、LED Guide → 1_056；下方獨立的 Cancel（粗體）。按 Cancel 或暗色區域關閉。
 - **Setup Guide**：和設定步驟 1_033 / 1_035 / 1_036 同一套版型和簡報插圖（`setupStep(n, next, true)`），導覽列 ‹ 返回 + Setup Guide，沒有 ?；和設定步驟一樣沒有步驟指示。步驟圖寬 390 pt。
 - **1_051 What we’ll need（準備物品）已移除（2026-12-23）**：? 選單的 Setup Guide 直接進 1_052，1_052 的 ‹ 返回回 1_050；頁名改為 Setup Guide 1/3–3/3。
-- **1_055（開啟路由器、確認燈號）與 1_057（Prepare Another Node 準備節點）已移除（2026-12-23）**：Setup Guide 只剩 1_052–1_054 三頁，1_054 按 Modem is ready 回到 1_050。燈號說明改由 ? 選單的 LED Guide 查看。
+- **按鈕文字（2026-12-28）**：Setup Guide 只是說明，按鈕改為 **Next**，最後一頁 1_054 為 **I am ready**（設定步驟 1_033–1_036 的按鈕維持 Modem is unplugged／Cable connected／Modem is ready）。
+- **1_055（開啟路由器、確認燈號）與 1_057（Prepare Another Node 準備節點）已移除（2026-12-23）**：Setup Guide 只剩 1_052–1_054 三頁，1_054 按 I am ready 回到 1_050。燈號說明改由 ? 選單的 LED Guide 查看。
 
 | 頁碼 | 標題 | 內容 | 按鈕 |
 |---|---|---|---|
-| 1_052 | Unplug your modem’s power. | **同 1_033** | Modem is unplugged → 1_053 |
-| 1_053 | Connect modem to your router. | **同 1_035** | Cable connected → 1_054 |
-| 1_054 | Plug the modem back in. | **同 1_036** | Modem is ready → 回 1_050 |
+| 1_052 | Unplug your modem’s power. | **同 1_033** | **Next** → 1_053 |
+| 1_053 | Connect modem to your router. | **同 1_035** | **Next** → 1_054 |
+| 1_054 | Plug the modem back in. | **同 1_036** | **I am ready** → 回 1_050 |
 
 - **LED Guide 1_056**：導覽列只有標題 LED Guide；裝置圖；說明文字；7 列燈號（色塊 + 說明，列與列之間有分隔線）；白色膠囊 OK → 回上一頁。
   - 綠：starting up／藍：ready for setup／**藍色閃爍**：node syncing（原稿這格是空的，推測是截到閃爍熄滅的瞬間）／白：online／黃：連線弱／紅：沒有網路或節點斷線／**綠色呼吸**：mesh 最佳化中（含 DFS 雷達說明）。

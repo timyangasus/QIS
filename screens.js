@@ -725,7 +725,9 @@
 
   // guide: inside the 1_050 Setup Guide (no ? button, no "not solid blue" link)
   function setupStep(n, next, guide = false) {
-    const { art, title, desc, lights, label } = SETUP_STEPS[n];
+    const { art, title, desc, lights } = SETUP_STEPS[n];
+    // Setup Guide (? menu, 1_052–1_054) only explains: Next, and I am ready on its last page
+    const label = guide ? (next === 'qr-intro' ? 'I am ready' : 'Next') : SETUP_STEPS[n].label;
     return `
       <header class="navbar navbar-guide">
         <button class="navbar-btn" data-go="back" aria-label="返回">${ICON.back}</button>
