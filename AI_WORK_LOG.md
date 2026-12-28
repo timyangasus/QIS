@@ -522,3 +522,24 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-28｜Cable Unplugged = No 改接 1_033 → 1_035 → 1_036 → 1_126
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者依 Figma 調整：Cable Unplugged 選 No 時，改走開頭的拔電、接線、插電三步（1_033、1_035、1_036），1_036 按 Modem is ready 接到 1_126 重新嘗試。
+- **完成項目**：
+  - 判斷 Cable Unplugged = No 改去 1_033；記錄這次是重新檢查網路線，1_036 的 Modem is ready 改接 1_126，從 1_030／1_031 正常進入時仍接 1_040。
+  - 返回鍵：重新檢查時 1_033 ‹ 回 1_120；1_126 ‹ 回 1_036。
+  - SPEC 5.9b 與判斷表更新；1_121–1_124 目前沒有入口（待使用者決定是否刪除）。
+- **UE Flow 與互動原型成果**：Cable Unplugged = No 的引導與 Figma 一致，重用開頭三個設定步驟。
+- **AI 協助的工作內容**：實作流程旗標與分支去處，在預覽走過 No → 1_033 → 1_035 → 1_036 → 1_126 → 返回 → Try Again → Yes → 1_130，並確認正常設定流程 1_036 仍接 1_040；更新 SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 1 小時（估算依據：分支與返回規則實作 0.5h、流程測試 0.3h、規格更新 0.2h；以一位前端工程師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：本紀錄所在 commit
+  - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）

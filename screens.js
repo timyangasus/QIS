@@ -485,6 +485,10 @@
   // when picked again from the demo bar on another page)
   let WAN_ALERT_PENDING = false;
 
+  // Cable Unplugged = No (1_120 / 1_126): re-run the modem steps 1_033 → 1_035 → 1_036, then 1_126.
+  // Cleared when the steps are entered from the device lists (1_030 / 1_031) or the check passes
+  let CABLE_RETRY = false;
+
   // After AiMesh (1_200): Internet Connected? → node 台數 (same options either way; see nodeCountAction).
   // INTERNET: answer to Internet Connected?; FINISH: which branch the 1_230 summary closes;
   // NODE_STATE: which 1_300 node status is shown — 'optimising' (moving blue line), 'weak' (yellow line,
@@ -973,6 +977,7 @@
           const t = e.target.closest('.model-tile');
           if (t) sessionStorage.setItem('qis-model', JSON.stringify({ name: t.dataset.label, type: t.dataset.type }));
         };
+        CABLE_RETRY = false;
         el.addEventListener('click', pick, true);
         return () => el.removeEventListener('click', pick, true);
       },
@@ -985,6 +990,7 @@
       flow: 'zenwifi',
       description: '華碩 ZenWiFi 系列：從清單中點選要設定的 ZenWiFi 型號',
       figmaNode: '711:115',
+      mount: () => { CABLE_RETRY = false; },
       theme: 'light',
       render: () => `
         <header class="navbar">
@@ -1022,7 +1028,7 @@
     },
     {
       id: 'modem-unplug',
-      get back() { return window.QIS_FLOW === 'router' ? 'series-router' : 'series-zenwifi'; },
+      get back() { return CABLE_RETRY ? 'welcome' : window.QIS_FLOW === 'router' ? 'series-router' : 'series-zenwifi'; },
       code: '1_033',
       name: 'Step 1 拔下數據機電源',
       description: '設定步驟 1：先拔數據機電源，再拔掉舊路由器和其他裝置；按 Modem is unplugged',
@@ -1047,7 +1053,8 @@
       name: 'Step 3 插回數據機電源',
       description: '設定步驟 3：插回數據機電源，等數據機就緒；按 Modem is ready',
       theme: 'light',
-      render: () => setupStep(2, 'led-check'),
+      // Normal setup → 1_040; Cable Unplugged = No → 1_126 Try Again
+      render: () => setupStep(2, CABLE_RETRY ? 'wan-retry' : 'led-check'),
       mount: mountStepArt,
     },
     {
@@ -1553,7 +1560,7 @@
     },
     {
       id: 'wan-retry',
-      back: 'wan-guide-4',
+      back: 'modem-plug',
       code: '1_126',
       name: 'WAN 未偵測 重新嘗試',
       description: 'Cable Unplugged = No 引導結束：Try Again 再偵測一次 WAN（同 1_120 的判斷）；Advanced Settings 到 1_125 手動選 WAN Type',
@@ -2470,8 +2477,8 @@
       label: 'Cable',
       title: 'Cable Unplugged',
       options: [
-        { label: 'Yes', short: 'Yes', value: 'yes', to: 'wan-detecting' },
-        { label: 'No', short: 'No', value: 'no', to: 'wan-guide-1' },
+        { label: 'Yes', short: 'Yes', value: 'yes', to: 'wan-detecting', action: () => { CABLE_RETRY = false; } },
+        { label: 'No', short: 'No', value: 'no', to: 'modem-unplug', action: () => { CABLE_RETRY = true; } },
       ],
     },
     // 1_130 progress bar done → can the router reach the Internet?

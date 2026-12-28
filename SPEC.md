@@ -361,7 +361,8 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 ### 5.9b `1_121`–`1_124`、`1_126` Cable Unplugged = No 引導 `wan-guide-1`～`wan-guide-4`、`wan-retry`
 - 來源：Figma ⚙️ Prelink_renew「Cable Unplugged → No」那一排（舊版 App 截圖：連線無線路由器、重啟數據機、設定節點、ZenWiFi BT8 重新嘗試／進階設定）。改用新版 Setup Guide 版型與簡報插圖（`wanGuidePage()`，同 1_052–1_054）；舊版「重啟數據機」一頁兩步拆成拔電、插回兩頁。
-- **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **Cable Unplugged** Yes → 1_130；No → 1_121。② 1_130 進度條跑完 → **Internet available?** 三個情境：正常 → 1_140；**No Internet（Auto WAN Detect + Link_internet ≠ 2）** → 1_125 選 WAN Type；**US SKU**（沒有偵測到 WAN、要不到 IP）→ 1_034 E1（見 5.3b）。
+- **2026-12-28 改接**（照 Figma）：Cable Unplugged = No 改走開頭的設定步驟 **1_033 → 1_035 → 1_036**，1_036 按 Modem is ready → **1_126**（不再進 1_121–1_124）。從這裡進來時 1_033 的 ‹ 回 1_120、1_126 的 ‹ 回 1_036；從 1_030／1_031 正常進入時照舊（1_036 → 1_040）。1_121–1_124 目前沒有入口。
+- **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **Cable Unplugged** Yes → 1_130；No → 1_033。② 1_130 進度條跑完 → **Internet available?** 三個情境：正常 → 1_140；**No Internet（Auto WAN Detect + Link_internet ≠ 2）** → 1_125 選 WAN Type；**US SKU**（沒有偵測到 WAN、要不到 IP）→ 1_034 E1（見 5.3b）。
 
 | 頁碼 | 標題 | 內容 | 按鈕 |
 |---|---|---|---|
@@ -612,7 +613,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | # | 名稱 | 在哪一頁觸發 | 問題 | 選項 → 頁面 |
 |---|---|---|---|---|
 | 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 1.5 秒後（彈窗 Got it 後再 1.5 秒） | 1_070 / 1_065 偵測結果？（選項只寫「正常」「IP mismatch」，次數規則不寫在按鈕上） | 正常 → `guide-1` 1_080；IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（Try Again／‹ 前 2 次回 1_060、第 3 次起回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
-| 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | Cable Unplugged（選項只寫 Yes／No；2026-12-28 由 Cable Unplugged? 改名） | Yes → `wan-detecting` 1_130；No → `wan-guide-1` 1_121（見 5.9b） |
+| 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | Cable Unplugged（選項只寫 Yes／No；2026-12-28 由 WAN Detected? 改名） | Yes → `wan-detecting` 1_130；No → `modem-unplug` 1_033 → 1_035 → 1_036 → 1_126（見 5.9b） |
 | 2 | `wanInternet` | 1_130 進度條跑完（約 2.2 秒） | Internet available? | 正常 → `setup-ssid` 1_140；No Internet → `wan-type` 1_125（手動選 WAN Type）；US SKU（沒有偵測到 WAN、要不到 IP）→ `modem-wait-off` 1_034 E1（見 5.3b） |
 | 2b | `wanDetect`（和 `wanInternet` 在不同支線，不會同時出現） | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
 | 3 | `fwApply` | 1_170 進度條跑完（約 3.2 秒） | 需要 FW 更新？ | Yes → `fw-available` 1_171；No → `join-wifi` 1_175（見 5.11b） |
