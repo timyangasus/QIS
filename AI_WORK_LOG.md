@@ -504,3 +504,21 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1898-2427
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-28｜判斷名稱改為 Cable Unplugged、No Internet 條件
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者在 Figma 更新了判斷名稱，要求原型同步：1_120 Get Started 的判斷改名為「Cable Unplugged」；1_130 Internet available 的 No Internet 情境加上條件「Auto WAN Detect + Link_internet ≠ 2」。
+- **完成項目**：DEMO 判斷 wan 標題 WAN Detected? → Cable Unplugged（選項 Yes／No、去處不變）；wanInternet 的 No Internet 選項加上條件文字；1_121–1_126 頁面說明與 SPEC（5.3b、5.9a、5.9b、5.10、判斷表、頁碼表）同步改名。
+- **UE Flow 與互動原型成果**：判斷名稱與 Figma 一致，流程去處未變。
+- **AI 協助的工作內容**：找出原型與 SPEC 中所有舊名稱並替換，預覽確認判斷標題顯示正確；更新本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 0.5 小時（估算依據：名稱替換與規格同步 0.3h、預覽確認 0.2h；以一位 UX 設計師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：本紀錄所在 commit
+  - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）

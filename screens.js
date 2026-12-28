@@ -1491,7 +1491,7 @@
       back: 'welcome',
       code: '1_121',
       name: 'WAN 未偵測 1/4 接網路線',
-      description: 'WAN Detected = No 第 1 頁：用網路線把數據機的 LAN 埠接到路由器的 WAN 埠',
+      description: 'Cable Unplugged = No 第 1 頁：用網路線把數據機的 LAN 埠接到路由器的 WAN 埠',
       theme: 'light',
       render: () => wanGuidePage({
         art: PPT_ART.cable,
@@ -1507,7 +1507,7 @@
       back: 'wan-guide-1',
       code: '1_122',
       name: 'WAN 未偵測 2/4 拔數據機電源',
-      description: 'WAN Detected = No 第 2 頁：重啟數據機（一）拔下數據機電源線',
+      description: 'Cable Unplugged = No 第 2 頁：重啟數據機（一）拔下數據機電源線',
       theme: 'light',
       render: () => wanGuidePage({
         art: PPT_ART.unplug,
@@ -1523,7 +1523,7 @@
       back: 'wan-guide-2',
       code: '1_123',
       name: 'WAN 未偵測 3/4 插回數據機電源',
-      description: 'WAN Detected = No 第 3 頁：重啟數據機（二）插回電源線，等數據機啟動',
+      description: 'Cable Unplugged = No 第 3 頁：重啟數據機（二）插回電源線，等數據機啟動',
       theme: 'light',
       render: () => wanGuidePage({
         art: PPT_ART.plug,
@@ -1539,7 +1539,7 @@
       back: 'wan-guide-3',
       code: '1_124',
       name: 'WAN 未偵測 4/4 設定節點',
-      description: 'WAN Detected = No 第 4 頁：路由器和節點放在同一房間、至少相距 1 公尺，全部開機待命；可看 LED Guide',
+      description: 'Cable Unplugged = No 第 4 頁：路由器和節點放在同一房間、至少相距 1 公尺，全部開機待命；可看 LED Guide',
       theme: 'light',
       render: () => wanGuidePage({
         art: PPT_ART.nodes,
@@ -1556,7 +1556,7 @@
       back: 'wan-guide-4',
       code: '1_126',
       name: 'WAN 未偵測 重新嘗試',
-      description: 'WAN Detected = No 引導結束：Try Again 再偵測一次 WAN（同 1_120 的判斷）；Advanced Settings 到 1_125 手動選 WAN Type',
+      description: 'Cable Unplugged = No 引導結束：Try Again 再偵測一次 WAN（同 1_120 的判斷）；Advanced Settings 到 1_125 手動選 WAN Type',
       theme: 'light',
       render: () => `
         <header class="navbar navbar-guide">
@@ -2467,8 +2467,8 @@
     },
     wan: {
       index: 1,
-      label: 'WAN',
-      title: 'WAN Detected?',
+      label: 'Cable',
+      title: 'Cable Unplugged',
       options: [
         { label: 'Yes', short: 'Yes', value: 'yes', to: 'wan-detecting' },
         { label: 'No', short: 'No', value: 'no', to: 'wan-guide-1' },
@@ -2481,7 +2481,7 @@
       title: 'Internet available?（1_130 偵測結果）',
       options: [
         { label: '正常 · 可以上網', short: '正常', value: 'ok', action: () => location.replace('#setup-ssid') },
-        { label: 'No Internet · 選擇 WAN Type（→ 1_125）', short: 'No Internet', value: 'no-internet', action: () => location.replace('#wan-type') },
+        { label: 'No Internet（Auto WAN Detect + Link_internet ≠ 2）· 選擇 WAN Type（→ 1_125）', short: 'No Internet', value: 'no-internet', action: () => location.replace('#wan-type') },
         { label: 'US SKU · 沒有偵測到 WAN、要不到 IP（→ 1_034 E1）', short: 'US SKU', value: 'no-ip-us', action: () => location.replace('#modem-wait-off') },
       ],
     },
