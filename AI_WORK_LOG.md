@@ -561,3 +561,21 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：無
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-28｜判斷名稱改為 Cable Plugged?
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者指出「Cable Unplugged」與分支意思相反（Yes 往下設定、No 引導接線），要求只在原型改為「Cable Plugged?」，Figma 不動。
+- **完成項目**：DEMO 判斷 wan 標題改為 Cable Plugged?，去處不變；程式註解、1_126 說明與 SPEC 同步改名，SPEC 註明 Figma 菱形仍寫 Cable Unplugged。
+- **UE Flow 與互動原型成果**：判斷名稱與分支意思一致。
+- **AI 協助的工作內容**：替換原型與 SPEC 中的名稱並保留 Figma 對照說明；更新本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 0.2 小時（估算依據：名稱替換與規格同步；以一位 UX 設計師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：本紀錄所在 commit
+  - Figma：無（未修改）
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）

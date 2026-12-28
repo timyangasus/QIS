@@ -204,7 +204,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 ### 5.3b 未偵測到 WAN：`1_034` E1 / `1_037` E2 `modem-wait-off` / `modem-wait-start`
 - 來源：使用者提供的原型《QIS pre-setup prototype》（Error handle），從原本 4 頁（1_033 → 1_034 → 1_036 → 1_037）**合併成 2 頁**；拔電、插回的說明直接寫在等待頁上。
-- 流程：1_120 Get Started → 判斷 Cable Unplugged 選 **Yes** → 1_130 偵測網路 → 判斷 Internet available 選 **US SKU（沒有偵測到 WAN、要不到 IP）** → **1_034 E1（拔電等 3 分鐘）** → **1_037 E2（插回等 3.5 分鐘）** → 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
+- 流程：1_120 Get Started → 判斷 Cable Plugged 選 **Yes** → 1_130 偵測網路 → 判斷 Internet available 選 **US SKU（沒有偵測到 WAN、要不到 IP）** → **1_034 E1（拔電等 3 分鐘）** → **1_037 E2（插回等 3.5 分鐘）** → 1_140（不再判斷重啟後是否偵測到 WAN），接著照常走 1_150 → 1_160 → 1_170 → AiMesh 1_180–1_200，1_200 之後照常問「Internet Connected?」（見 5.13）。
 - 版型（`waitPage()`）：導覽列同 Setup Guide；**不顯示步驟指示**（原「Step 1 of 2 / Step 2 of 2」已移除，和 QIS 其他頁一致）；**簡報插圖**（同 5.3a 的 `PPT_ART`）；下面是標題、說明和按鈕。**沒有倒數**（插圖裡的計時圈只是示意，不會倒數）。
 
 | 頁碼 | 步驟 | 標題 | 說明 | 插圖（簡報） | 按鈕 |
@@ -351,7 +351,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 
 ### 5.9a `1_125` 選擇網路連線類型 `wan-type`（沒有偵測到 WAN）
 - Figma node：`1867:563`（預設）、`1867:600`（展開 Special options）、`1867:774`（Detecting...）。三張是同一頁的不同狀態。
-- 進入：① 1_130 判斷 Internet available 選 **No Internet**；② Cable Unplugged = No 引導結束頁 1_126 按 **Advanced Settings**（見 5.9b）。2026-12-24 起不再從 1_120 直接進入。
+- 進入：① 1_130 判斷 Internet available 選 **No Internet**；② Cable Plugged = No 引導結束頁 1_126 按 **Advanced Settings**（見 5.9b）。2026-12-24 起不再從 1_120 直接進入。
 - 導覽列：‹ 返回（→ 1_120）+ System Setup（粗體）+ ?。
 - 「請選擇您的網路連線類型（WAN Type）」；藍色小標 Wan Type；三個單選（有分隔線）：DHCP（Default，預設選取）／PPPoE／Static IP，每個下方有一行灰色說明。
 - **Special options**：點一下展開／收合（箭頭翻轉），展開後是 Phone Modem：iPhone／Android 單選（和上面同一組），下方灰字 No wired internet service, but mobile hotspot is available.
@@ -359,14 +359,14 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 - **Auto Detect**（藍色粗體文字）→ 畫面中央跳出黑色圓角方塊（轉圈 + Detecting...），約 1.8 秒後跳出 **DEMO 流程判斷：Auto Detect**（見 6.2）：Yes → 1_140；No → 留在 1_125，跳出 iOS 提示（Figma `1867:771`）。
 - **No 的提示**：畫面變暗，中央白色圓角卡片：標題「連線無線路由器」；灰字「無法偵測到您的 WAN 狀態。請檢查網路線是否已插入路由器的 WAN 連接埠和數據機的連接埠。若皆已插入，請將網路線拔下然後重新插入，或使用其他網路線嘗試連線。」；灰色膠囊按鈕「確定」→ 關閉提示，留在 1_125 讓使用者手動選 WAN Type。
 
-### 5.9b Cable Unplugged = No：`1_033` → `1_035` → `1_036` → `1_126` `wan-retry`
-- 來源：Figma ⚙️ Prelink_renew「Cable Unplugged → No」那一排。2026-12-28 起照 Figma 重用開頭的設定步驟 1_033、1_035、1_036；原本的 1_121–1_124（接網路線、重啟數據機兩頁、設定節點）已刪除。
-- **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **Cable Unplugged** Yes → 1_130；No → 1_033。② 1_130 進度條跑完 → **Internet available?** 三個情境：正常 → 1_140；**No Internet（Auto WAN Detect + Link_internet ≠ 2）** → 1_125 選 WAN Type；**US SKU**（沒有偵測到 WAN、要不到 IP）→ 1_034 E1（見 5.3b）。
-- 1_033 → 1_035 → 1_036 的畫面與按鈕同 5.3a；從 Cable Unplugged = No 進來時，1_036 按 **Modem is ready** → 1_126，1_033 的 ‹ 回 1_120。從 1_030／1_031 正常進入時照舊（1_036 → 1_040、1_033 ‹ 回裝置列表）。
-- **1_126**（System Setup，版面同 1_120）：產品圖＋機型名稱；**Try Again** → 再判斷一次 Cable Unplugged；**Advanced Settings** → 1_125；‹ 回 1_036。
+### 5.9b Cable Plugged = No：`1_033` → `1_035` → `1_036` → `1_126` `wan-retry`
+- 來源：Figma ⚙️ Prelink_renew「Cable Unplugged → No」那一排（原型判斷名稱照分支意思改為 Cable Plugged?：有插線 Yes 往下設定、沒插 No 引導接線）。2026-12-28 起照 Figma 重用開頭的設定步驟 1_033、1_035、1_036；原本的 1_121–1_124（接網路線、重啟數據機兩頁、設定節點）已刪除。
+- **Get Started 判斷兩次**（照 Figma 的先後）：① 1_120 按 Get Started → **Cable Plugged** Yes → 1_130；No → 1_033。② 1_130 進度條跑完 → **Internet available?** 三個情境：正常 → 1_140；**No Internet（Auto WAN Detect + Link_internet ≠ 2）** → 1_125 選 WAN Type；**US SKU**（沒有偵測到 WAN、要不到 IP）→ 1_034 E1（見 5.3b）。
+- 1_033 → 1_035 → 1_036 的畫面與按鈕同 5.3a；從 Cable Plugged = No 進來時，1_036 按 **Modem is ready** → 1_126，1_033 的 ‹ 回 1_120。從 1_030／1_031 正常進入時照舊（1_036 → 1_040、1_033 ‹ 回裝置列表）。
+- **1_126**（System Setup，版面同 1_120）：產品圖＋機型名稱；**Try Again** → 再判斷一次 Cable Plugged；**Advanced Settings** → 1_125；‹ 回 1_036。
 - 無線路由器入口（藍底）同樣適用，機型名稱換成所選型號。
 
-### 5.10 `1_130` 偵測網路連線 `wan-detecting`（Cable Unplugged = Yes）
+### 5.10 `1_130` 偵測網路連線 `wan-detecting`（Cable Plugged = Yes）
 - Figma node：`757:189`
 - 和 1_120 同一個版面（產品圖、機型名稱），差別：
   - 返回箭頭是深色 `--guide-ink`
@@ -604,7 +604,7 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | # | 名稱 | 在哪一頁觸發 | 問題 | 選項 → 頁面 |
 |---|---|---|---|---|
 | 0 | `ip` | 1_070 Detecting 轉約 2 秒後跳出；1_065 進頁約 1.5 秒後（彈窗 Got it 後再 1.5 秒） | 1_070 / 1_065 偵測結果？（選項只寫「正常」「IP mismatch」，次數規則不寫在按鈕上） | 正常 → `guide-1` 1_080；IP mismatch → 第 1 次 `ip-error-1` 1_071、第 2 次起 `ip-error-2` 1_072（Try Again／‹ 前 2 次回 1_060、第 3 次起回 1_050 循環，見 5.7a）；在 1_065 上是彈窗 A / B（見 5.6a） |
-| 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | Cable Unplugged（選項只寫 Yes／No；2026-12-28 由 WAN Detected? 改名） | Yes → `wan-detecting` 1_130；No → `modem-unplug` 1_033 → 1_035 → 1_036 → 1_126（見 5.9b） |
+| 1 | `wan` | 1_120 按 Get Started；1_126 按 Try Again | Cable Plugged?（選項只寫 Yes／No；2026-12-28 由 WAN Detected? 改名；Figma 菱形寫 Cable Plugged，原型照分支意思改為 Cable Plugged?） | Yes → `wan-detecting` 1_130；No → `modem-unplug` 1_033 → 1_035 → 1_036 → 1_126（見 5.9b） |
 | 2 | `wanInternet` | 1_130 進度條跑完（約 2.2 秒） | Internet available? | 正常 → `setup-ssid` 1_140；No Internet → `wan-type` 1_125（手動選 WAN Type）；US SKU（沒有偵測到 WAN、要不到 IP）→ `modem-wait-off` 1_034 E1（見 5.3b） |
 | 2b | `wanDetect`（和 `wanInternet` 在不同支線，不會同時出現） | 1_125 按 Auto Detect（Detecting... 轉約 1.8 秒後跳出） | Auto Detect：這次有偵測到 WAN 嗎？ | Yes → `setup-ssid` 1_140；No → 留在 1_125，跳出「連線無線路由器」提示，按確定關閉 |
 | 3 | `fwApply` | 1_170 進度條跑完（約 3.2 秒） | 需要 FW 更新？ | Yes → `fw-available` 1_171；No → `join-wifi` 1_175（見 5.11b） |
@@ -644,9 +644,9 @@ Figma：[QIS_Prelink](https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Pr
 | 1_090 | 設定指南 2/4 `guide-2` | 保持距離：AiMesh 裝置之間距離 3 公尺以內 |
 | 1_100 | 設定指南 3/4 `guide-3` | 避免干擾：遠離使用 2.4GHz 頻段的家電和裝置 |
 | 1_110 | 設定指南 4/4 `guide-4` | 開啟節點電源：節點會自動尋找 AiMesh 路由器，連線時燈號閃藍燈 |
-| 1_120 | 安裝歡迎頁 `welcome` | 顯示偵測到的機型 ZenWiFi BT8，按 Get Started → 判斷 Cable Unplugged |
+| 1_120 | 安裝歡迎頁 `welcome` | 顯示偵測到的機型 ZenWiFi BT8，按 Get Started → 判斷 Cable Plugged |
 | 1_125 | 選擇網路連線類型 `wan-type` | 1_130 判斷 No Internet，或 1_126 Advanced Settings 進入：選擇 WAN Type，或按 Auto Detect 再偵測一次（偵測到就到 1_140） |
-| 1_126 | WAN 未偵測 重新嘗試 `wan-retry` | Try Again 再判斷 Cable Unplugged；Advanced Settings → 1_125 |
+| 1_126 | WAN 未偵測 重新嘗試 `wan-retry` | Try Again 再判斷 Cable Plugged；Advanced Settings → 1_125 |
 | 1_130 | 偵測網路連線 `wan-detecting` | 已偵測到 WAN（網路線已接），正在檢查網際網路連線狀態（約 2 秒後跳出判斷 Internet available） |
 | 1_140 | 建立 WiFi 網路 `setup-ssid` | 設定主要 WiFi 的名稱（SSID）和密碼 |
 | 1_150 | 建立 IoT 網路 `setup-iot` | 為 IoT／舊裝置另建一個 WiFi，可稍後再設 |

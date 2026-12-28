@@ -485,7 +485,7 @@
   // when picked again from the demo bar on another page)
   let WAN_ALERT_PENDING = false;
 
-  // Cable Unplugged = No (1_120 / 1_126): re-run the modem steps 1_033 → 1_035 → 1_036, then 1_126.
+  // Cable Plugged = No (1_120 / 1_126): re-run the modem steps 1_033 → 1_035 → 1_036, then 1_126.
   // Cleared when the steps are entered from the device lists (1_030 / 1_031) or the check passes
   let CABLE_RETRY = false;
 
@@ -1012,7 +1012,7 @@
       name: 'Step 3 插回數據機電源',
       description: '設定步驟 3：插回數據機電源，等數據機就緒；按 Modem is ready',
       theme: 'light',
-      // Normal setup → 1_040; Cable Unplugged = No → 1_126 Try Again
+      // Normal setup → 1_040; Cable Plugged = No → 1_126 Try Again
       render: () => setupStep(2, CABLE_RETRY ? 'wan-retry' : 'led-check'),
       mount: mountStepArt,
     },
@@ -1457,7 +1457,7 @@
       back: 'modem-plug',
       code: '1_126',
       name: 'WAN 未偵測 重新嘗試',
-      description: 'Cable Unplugged = No 引導結束：Try Again 再偵測一次 WAN（同 1_120 的判斷）；Advanced Settings 到 1_125 手動選 WAN Type',
+      description: 'Cable Plugged = No 引導結束：Try Again 再偵測一次 WAN（同 1_120 的判斷）；Advanced Settings 到 1_125 手動選 WAN Type',
       theme: 'light',
       render: () => `
         <header class="navbar navbar-guide">
@@ -2369,7 +2369,7 @@
     wan: {
       index: 1,
       label: 'Cable',
-      title: 'Cable Unplugged',
+      title: 'Cable Plugged?',
       options: [
         { label: 'Yes', short: 'Yes', value: 'yes', to: 'wan-detecting', action: () => { CABLE_RETRY = false; } },
         { label: 'No', short: 'No', value: 'no', to: 'modem-unplug', action: () => { CABLE_RETRY = true; } },
