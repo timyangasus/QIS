@@ -494,6 +494,10 @@
   let NODE_STATE = 'optimising';
   // 1_230 product image: one BT8 when only the router is set up (node 台數 0), else the 3-pack
   let SINGLE_DEVICE = true;
+  // FW check (RD): run once after 1_170. If 1_171 showed there (Update or Maybe Later), it is not asked
+  // again; if it did not show, it is asked once after the 1_230 summary instead (single or mesh)
+  let FW_SHOWN = false;
+  const finishTarget = () => ({ single: 'home', mesh: 'aimesh-topology' }[FINISH]);
   // Each node state has its own light guide after 1_300: optimising → 1_310 (blinking blue),
   // weak → 1_320 (yellow), not responding → 1_330 (power on)
   const NODE_STATUS = {
@@ -1789,6 +1793,7 @@
       description: '需要 FW 更新 = Yes：New Firmware Available，建議現在更新；Update → 1_172，Maybe Later → 1_173',
       theme: 'light',
       render: () => fwAvailable('fw-updating', 'data-go="fw-applying"'),
+      mount: () => { FW_SHOWN = true; },
     },
     {
       id: 'fw-updating',
@@ -1976,9 +1981,11 @@
         const row = (icon, lines) => `<li class="summary-row">${icon}<span>${lines.map(([k, v]) => `${k} : <b>${esc(v)}</b>`).join('<br>')}</span></li>`;
         const wifi = band => row(SUMMARY_ICON.wifi(band, '#1b74e4'), [['WiFi Name', band === '2G' ? FORM.ssid : `${FORM.ssid}_${band}`], ['WiFi Password', FORM.wifiPassword]]);
         // Where Finish / Next goes depends on the branch that led here
+        // Single / mesh: FW not shown after 1_170 → Finish asks 需要 FW 更新？ first (1_231)
+        const finishGo = to => FW_SHOWN ? `data-go="${to}"` : 'data-decide="fwFinish"';
         const [label, target] = {
-          single: ['Finish', 'data-go="home"'],
-          mesh: ['Finish', 'data-go="aimesh-topology"'],
+          single: ['Finish', finishGo('home')],
+          mesh: ['Finish', finishGo('aimesh-topology')],
           mobile: ['Next', 'data-go="no-internet"'],
           offline: ['Finish', 'data-go="home-offline"'],
         }[FINISH];
@@ -2009,6 +2016,27 @@
           <button class="btn-brand setup-next" ${target}>${label}</button>
         </div>
       `;
+      },
+    },
+    {
+      id: 'fw-available-finish',
+      code: '1_231',
+      name: 'FW 有新版本（摘要後）',
+      description: '1_170 之後沒有跳出 FW 更新時，1_230 摘要按 Finish 才檢查（單台、多台都會）：需要 FW 更新 = Yes → New Firmware Available；Update → 1_232，Maybe Later → 首頁／AiMesh 拓撲',
+      theme: 'light',
+      render: () => fwAvailable('fw-updating-finish', `data-go="${finishTarget() || 'home'}"`),
+      mount: () => { FW_SHOWN = true; },
+    },
+    {
+      id: 'fw-updating-finish',
+      code: '1_232',
+      name: 'FW 更新中（摘要後）',
+      description: 'Firmware Update（摘要後）：更新中請勿關機、勿拔 WAN 線（DEMO 約 3 秒），跑完 → 首頁（單台）／AiMesh 拓撲（多台）',
+      theme: 'light',
+      render: () => fwProgress({ title: 'Firmware Update', desc: 'Keep your router powered on and do not remove your WAN cable during the update process.' }),
+      mount: () => {
+        const timer = setTimeout(() => location.replace(`#${finishTarget() || 'home'}`), 3200);
+        return () => clearTimeout(timer);
       },
     },
     {
@@ -2472,8 +2500,8 @@
       label: 'FW（套用後）',
       title: '需要 FW 更新？',
       options: [
-        { label: 'Yes', short: 'Yes', value: 'yes', action: () => location.replace('#fw-available') },
-        { label: 'No', short: 'No', value: 'no', action: () => location.replace('#join-wifi') },
+        { label: 'Yes', short: 'Yes', value: 'yes', action: () => { FW_SHOWN = true; location.replace('#fw-available'); } },
+        { label: 'No', short: 'No', value: 'no', action: () => { FW_SHOWN = false; location.replace('#join-wifi'); } },
       ],
     },
     // After AiMesh (1_200). Picked again from the demo bar, each one also replays the step it decides
@@ -2506,8 +2534,18 @@
         { label: 'No', short: 'No', value: 'no', to: 'summary', action: () => { FINISH = 'offline'; } },
       ],
     },
-    diagnosis: {
+    // 1_230 Finish, only when 1_171 did not show after 1_170 (single or mesh)
+    fwFinish: {
       index: 7,
+      label: 'FW（摘要後）',
+      title: '需要 FW 更新？（1_170 後沒跳出過）',
+      options: [
+        { label: 'Yes', short: 'Yes', value: 'yes', action: () => location.replace('#fw-available-finish') },
+        { label: 'No', short: 'No', value: 'no', action: () => location.replace(`#${finishTarget() || 'home'}`) },
+      ],
+    },
+    diagnosis: {
+      index: 8,
       label: '診斷',
       title: '網路診斷結果？',
       options: [

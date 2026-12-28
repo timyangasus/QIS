@@ -481,3 +481,26 @@ QIS Prelink 互動原型（ASUS ZenWiFi 快速設定流程，HTML / CSS / JS，�
   - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1867-416
 - **完成狀態**：已完成
 - **Release 狀態**：未 Release（互動原型階段）
+
+---
+
+## 2026-12-28｜FW 更新規則改為「1_170 沒跳出才在摘要後問」
+
+- **專案名稱**：QIS（ZenWiFi Prelink 快速設定原型）
+- **需求與工作目的**：使用者與 RD 確認 FW 更新規則：只在 1_170 之後執行一次；1_171 有跳出過（Update 或 Maybe Later）後面就不再問；1_170 後沒跳出時，才在設定摘要之後問，單台、多台都會問。原型原本摘要後不檢查，需依新規則補上。
+- **完成項目**：
+  - 原型記錄 1_171 是否跳出過；1_230 摘要（單台、多台）按 Finish 時，沒跳出過才跳判斷「需要 FW 更新？」。
+  - 新增 1_231 New Firmware Available（摘要後）、1_232 Firmware Update（摘要後）：Update → 1_232 → 首頁／AiMesh 拓撲；Maybe Later、No → 直接到首頁／AiMesh 拓撲。
+  - DEMO 判斷新增 fwFinish（index 7），diagnosis 改為 8。
+  - Figma：非原型_FW_1／2 改名 1_231／1_232；在「FW 更新」判斷旁加上條件備註，多台摘要 1_230-2 下方加備註說明多台也會問。
+  - SPEC 5.11b 改寫摘要後規則，更新判斷表與頁碼表。
+- **UE Flow 與互動原型成果**：FW 更新流程與 RD 規則一致，單台與多台行為統一。
+- **AI 協助的工作內容**：檢視 Figma 兩處 FW 流程並說明差異；實作條件判斷與 2 個新頁；在預覽走過 1_170 No／Yes × 單台／多台 × 摘要後 Yes（Update／Maybe Later）／No 各路徑；更新 Figma 備註、SPEC 與本紀錄，commit 並 push。
+- **實際工作時間**：未紀錄
+- **傳統作業預估工時**：約 3 小時（估算依據：規則釐清與流程判讀 0.5h、前端判斷與頁面實作 1.5h、Figma 備註與規格更新 1h；以一位 UX 設計師加一位前端工程師的一般作業流程估算）
+- **相關連結**：
+  - Issue：無
+  - Commit：本紀錄所在 commit
+  - Figma：https://www.figma.com/design/pejDijDlBnLq4IXmC5ub71/QIS_Prelink?node-id=1898-2427
+- **完成狀態**：已完成
+- **Release 狀態**：未 Release（互動原型階段）
